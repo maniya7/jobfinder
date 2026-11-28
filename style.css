@@ -1,0 +1,949 @@
+/* ===== style.css (maniya) ===== */
+@font-face {
+    font-family: "iranyeka";
+    src: url("iranyekanwebregular.b95439c1.26xpsrtw74cat.woff");
+    font-weight: 600;
+}
+
+@font-face {
+    font-family: "iranyekabold";
+    src: url("iranyekanwebextrabold.9346e9a2.0tj0e3_kjr7s4.woff");
+    font-weight: 800;     
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family:  "iranyeka", Arial, sans-serif;
+    background: #ffffff;
+    color: #17143b;
+}
+
+
+.header {
+    width: 95%;
+    height: 75px;
+    margin: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 25px;
+
+    background: white;
+
+    border-radius: 20px;
+
+    box-shadow: 0 5px 25px rgba(80, 55, 180, 0.08);
+
+    position: fixed;
+
+    top: 15px;
+    left: 2.5%;
+
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+
+    direction: ltr;
+
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    font-size: 27px;
+    font-weight: 600;
+
+    letter-spacing: -1px;
+}
+
+.logo .job {
+    color: rgb(99, 64, 216);
+    font-weight: bold;
+}
+
+.logo .finder {
+    color: #17143b;
+}
+
+.logo-icon {
+    display: flex;
+    align-items: center;
+    
+    margin-left: 7px;
+
+    color: #4d28c9;
+}
+
+
+
+.navbar {
+    display: flex;
+    align-items: center;
+
+    gap: 38px;
+}
+
+.navbar a {
+    position: relative;
+
+    padding: 27px 2px 23px;
+
+    text-decoration: none;
+
+    color: #25223d;
+
+    font-size: 15px;
+
+    transition: 0.25s;
+}
+
+
+
+.navbar a:hover {
+    color: #5931d4;
+}
+
+
+.navbar a::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 15px;
+    right: 0;
+
+    width: 0;
+    height: 3px;
+
+    background: #5931d4;
+
+    border-radius: 5px;
+
+    transition: 0.25s;
+}
+
+
+.navbar a:hover::after {
+    width: 100%;
+}
+
+
+
+.navbar a.active {
+    color: #5931d4;
+    font-weight: bold;
+}
+
+.navbar a.active::after {
+    width: 100%;
+}
+
+
+
+.header-left {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+}
+
+
+.icon-btn {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+
+    background: transparent;
+
+    color: #30295e;
+
+    cursor: pointer;
+
+    border-radius: 50%;
+
+    transition: 0.25s;
+}
+
+.icon-btn:hover {
+    background: #f0ebff;
+    color: #5931d4;
+}
+
+.login-btn {
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 0 20px;
+
+    border: none;
+
+    border-radius: 25px;
+
+    background: #5528d3;
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+.login-btn:hover {
+    background: #4320aa;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 7px 15px rgba(85, 40, 211, 0.25);
+}
+
+.user-icon {
+    flex-shrink: 0;
+}
+
+
+.hero {
+    width: 100%;
+    height: 100vh;
+
+    margin: 0;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(232, 226, 255, 0.10),
+            rgba(214, 205, 255, 0.20)
+        ),
+        url("./image/hero.png");
+
+    background-size: cover;
+    background-position: center 55%;
+    background-repeat: no-repeat;
+
+    border-radius: 0 0 30px 30px;
+}
+
+
+.hero-content {
+    width: 50%;
+
+    margin-right: 8%;
+
+    position: relative;
+
+    z-index: 2;
+
+    margin-top: -20px;
+}
+
+.hero h1 {
+    font-size: 52px;
+
+    line-height: 1.55;
+
+    color: #17143b;
+
+    font-weight: 800;
+}
+
+.hero h1 span {
+    display: block;
+    color: #562bd2;
+    font-family: "iranyekabold";
+}
+
+.hero p {
+    margin: 18px 0 20px 30px;
+    font-size: 18px;
+    color: #403b61;
+    line-height: 2;
+}
+
+
+/* ===== job.css (mobina) ===== */
+.category-wrapper,
+.category-wrapper * {
+    box-sizing: border-box;
+}
+
+.category-wrapper {
+    width: 95%;
+    margin: 35px auto 50px;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    font-family: "iranyeka", Arial, sans-serif;
+}
+
+.categories {
+    min-width: 0;
+    flex: 1;
+
+    display: flex;
+    align-items: stretch;
+    gap: 16px;
+
+    padding: 10px 5px 18px;
+
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+
+    direction: rtl;
+}
+
+.categories::-webkit-scrollbar {
+    display: none;
+}
+
+.category {
+    flex: 0 0 180px;
+    height: 135px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    padding: 12px;
+
+    background: #ffffff;
+    border: 1px solid #eae6f2;
+    border-radius: 19px;
+
+    box-shadow: 0 4px 18px rgba(80, 55, 180, 0.06);
+
+    transition: 0.25s ease;
+}
+
+.category:hover {
+    border-color: #cbbcf0;
+    background: #fcfaff;
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px rgba(80, 55, 180, 0.11);
+}
+
+.category-icon {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f1edff;
+    color: #562bd2;
+
+    border-radius: 15px;
+}
+
+.category-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.category p {
+    margin: 0;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: #29243b;
+    text-align: center;
+    line-height: 1.8;
+}
+
+.arrow {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    color: #562bd2;
+
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.arrow svg {
+    width: 25px;
+    height: 25px;
+}
+
+.arrow:hover {
+    background: transparent;
+    color: #4320aa;
+    transform: scale(1.12);
+}
+
+.arrow:active {
+    background: transparent;
+    transform: scale(0.94);
+    box-shadow: none;
+}
+
+.arrow:focus:not(:focus-visible) {
+    outline: none;
+    box-shadow: none;
+}
+
+.arrow:focus-visible {
+    outline: 2px solid #562bd2;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+/* Category Icons */
+
+.category > span {
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f1edff;
+    border-radius: 14px;
+}
+
+.category > span svg {
+    width: 46px;
+    height: 36px;
+
+    display: block;
+}
+
+/* Slider Arrows */
+
+.arrow {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    background: transparent;
+
+    color: #562bd2;
+
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.arrow svg {
+    width: 28px;
+    height: 28px;
+}
+
+.arrow:hover {
+    color: #4320aa;
+    background: transparent;
+    transform: scale(1.12);
+}
+
+.arrow:active {
+    transform: scale(0.92);
+}
+
+.arrow.is-hidden {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Job Search */
+
+
+/* Search Section */
+
+.search-section {
+    width: 95%;
+    margin: 35px auto;
+    font-family: "iranyeka", sans-serif;
+}
+
+.job-search {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 22px;
+    background-color: #ffffff;
+    border: 1px solid #eeeaf7;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(45, 30, 90, 0.06);
+}
+
+.job-search input,
+.job-search select {
+    width: 100%;
+    height: 48px;
+    padding: 0 13px;
+    border: 1px solid #e5e1ed;
+    border-radius: 10px;
+    outline: none;
+    background-color: #faf9fd;
+    color: #333;
+    font-family: "iranyeka", sans-serif;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.job-search input::placeholder {
+    color: #9993a5;
+}
+
+.job-search input:focus,
+.job-search select:focus {
+    border-color: #8054d6;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(128, 84, 214, 0.1);
+}
+
+.job-search select {
+    cursor: pointer;
+}
+
+.job-search button {
+    height: 48px;
+    padding: 0 22px;
+    border: none;
+    border-radius: 10px;
+    background-color: #8054d6;
+    color: #ffffff;
+    font-family: "iranyeka", sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+.job-search button:hover {
+    background-color: #6840bd;
+    transform: translateY(-2px);
+}
+
+
+/* Search Results */
+
+.search-results {
+    width: 95%;
+    margin: 25px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    font-family: "iranyeka", sans-serif;
+}
+
+.job-card {
+    padding: 20px;
+    background-color: #ffffff;
+    border: 1px solid #eeeaf7;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(45, 30, 90, 0.05);
+    transition: 0.2s;
+}
+
+.job-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(45, 30, 90, 0.1);
+}
+
+.job-card h3 {
+    margin-bottom: 12px;
+    color: #35245c;
+    font-size: 15px;
+}
+
+.job-card p {
+    margin-top: 8px;
+    color: #777184;
+    font-size: 12px;
+}
+
+.no-results {
+    grid-column: 1 / -1;
+    padding: 25px;
+    text-align: center;
+    color: #777184;
+    background-color: #ffffff;
+    border: 1px solid #eeeaf7;
+    border-radius: 15px;
+}
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: sans-serif;
+    direction: rtl;
+    background: #f8f8fc;
+}
+
+.main-section {
+    width: 95%;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-areas: "left jobs benefits";
+    gap: 18px;
+    align-items: start;
+}
+
+/* بخش مزایا */
+
+.benefits {
+    grid-area: benefits;
+    background: #eee9ff;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.benefits ul {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.benefits li {
+    margin-bottom: 18px;
+    font-size: 13px;
+}
+
+.benefits img {
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* بخش مشاغل */
+
+.jobs-section {
+    grid-area: jobs;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid #eee;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+}
+
+.section-title h2,
+.section-title h3 {
+    font-size: 17px;
+}
+
+.section-title a {
+    text-decoration: none;
+    color: #6534bd;
+    font-size: 13px;
+}
+
+.job-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    border-top: 1px solid #eee;
+    gap: 10px;
+}
+
+.company {
+    min-width: 65px;
+    text-align: center;
+}
+
+.logo {
+    background: #6534bd;
+    color: white;
+    padding: 12px 5px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.job-info {
+    flex: 1;
+}
+
+.job-info h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.job-info p {
+    font-size: 12px;
+    color: #777;
+}
+
+.job-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.job-action button,
+.resume-box button {
+    background: #6534bd;
+    color: white;
+    border: none;
+    padding: 7px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.job-action small {
+    color: #888;
+    font-size: 11px;
+}
+
+/* بخش سمت چپ */
+
+.left-sidebar {
+    grid-area: left;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.resume-box {
+    background: url("./image/Purple Resume Card with Glossy Pen.png") center / cover no-repeat;
+    padding: 20px;
+    border-radius: 25px;
+    min-height: 200px;
+}
+
+.resume-box h2 {
+    font-size: 20px;
+    font-family: "iranyekabold";
+    color: white;
+}
+
+.resume-box p {
+
+    font-family: "iranyeka";
+    color: rgb(228, 214, 240);
+    font-size: 15px;
+    margin: 15px 0;
+    line-height: 1.60;
+
+}
+
+.resume-box button {
+    font-family: "iranyekabold";
+    background: white;
+    color: #6534bd;
+    position: relative;
+    bottom: -15px;
+}
+
+.resume-box button svg{
+    position: relative;
+    bottom: -8px;
+}
+
+.resume-box img {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.blog-box {
+    background: white;
+    padding: 12px;
+    border-radius: 15px;
+    border: 1px solid #eee;
+}
+
+.blog-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.blog-content img {
+    width: 45%;
+    border-radius: 10px;
+}
+
+.blog-content p {
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+    .job-search {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .job-search input {
+        grid-column: 1 / -1;
+    }
+
+    .job-search button {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 550px) {
+    .search-section,
+    .search-results {
+        width: 92%;
+    }
+
+    .job-search {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .job-search input,
+    .job-search select,
+    .job-search button {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .category-wrapper {
+        width: 94%;
+        gap: 8px;
+    }
+
+    .category {
+        flex-basis: 150px;
+        height: 120px;
+    }
+
+    .category p {
+        font-size: 12px;
+    }
+
+    .arrow {
+        width: 35px;
+        height: 35px;
+        flex-basis: 35px;
+    }
+}
+
+/* واکنش‌گرایی */
+
+@media (max-width: 900px) {
+    .main-section {
+        grid-template-columns: 1fr 2fr;
+        grid-template-areas:
+            "left jobs"
+            "benefits jobs";
+    }
+}
+
+@media (max-width: 600px) {
+    .main-section {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .jobs-section,
+    .benefits,
+    .left-sidebar {
+        width: 100%;
+    }
+}
+
+.ad-banner {
+    grid-area: benefits;
+    background: linear-gradient(160deg, #e9ddff, #cbb4ff);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    min-height: 280px;
+}
+
+.ad-label {
+    background: white;
+    color: #6534bd;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.ad-banner h2 {
+    font-size: 19px;
+    color: #39206d;
+    margin-top: 20px;
+}
+
+.ad-banner p {
+    font-size: 13px;
+    line-height: 2;
+    margin: 12px 0;
+    color: #51436d;
+}
+
+.ad-banner img {
+    width: 100%;
+    border-radius: 12px;
+    margin: 10px 0;
+}
+
+.ad-banner a {
+    display: inline-block;
+    color: white;
+    background: #6534bd;
+    padding: 10px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 13px;
+}
