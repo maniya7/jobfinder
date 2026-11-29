@@ -163,6 +163,21 @@ if (searchForm && resultsContainer) {
 
 }
 
+const siteHeader = document.querySelector('.header');
+const heroSection = document.querySelector('.hero');
 
+if (siteHeader) {
+    const updateHeader = () => {
+        const limit = heroSection
+            ? heroSection.offsetHeight - siteHeader.offsetHeight
+            : 40;
+
+        siteHeader.classList.toggle('scrolled', window.scrollY > limit);
+    };
+
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    window.addEventListener('resize', updateHeader);
+    updateHeader();
+}
 // ===== script.js (maniya) =====
 // (فایل اصلی خالی بود)

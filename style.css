@@ -1,4 +1,4 @@
-/* ===== style.css (maniya) ===== */
+/* ===== فونت‌ها ===== */
 @font-face {
     font-family: "iranyeka";
     src: url("iranyekanwebregular.b95439c1.26xpsrtw74cat.woff");
@@ -8,9 +8,26 @@
 @font-face {
     font-family: "iranyekabold";
     src: url("iranyekanwebextrabold.9346e9a2.0tj0e3_kjr7s4.woff");
-    font-weight: 800;     
+    font-weight: 800;
 }
 
+
+/* ===== متغیرهای رنگ ===== */
+:root {
+    --brand: #5528d3;
+    --brand-dark: #4320aa;
+    --ink: #17143b;
+    --muted: #777184;
+    --bg: #f8f8fc;
+    --line: #eeeaf7;
+
+    --gold: #e3a008;
+    --teal: #14a39a;
+    --coral: #ef6f5b;
+}
+
+
+/* ===== پایه ===== */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -18,14 +35,16 @@
 }
 
 body {
-    font-family:  "iranyeka", Arial, sans-serif;
-    background: #ffffff;
-    color: #17143b;
+    font-family: "iranyeka", Arial, sans-serif;
+    direction: rtl;
+    background: var(--bg);
+    color: var(--ink);
 }
 
 
+/* ===== هدر ===== */
 .header {
-    width: 95%;
+    width: 100%;
     height: 75px;
     margin: 0;
 
@@ -33,109 +52,88 @@ body {
     align-items: center;
     justify-content: space-between;
 
-    padding: 0 25px;
+    padding: 0 5%;
 
-    background: white;
+    background: rgba(255, 255, 255, 0.82);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    backdrop-filter: saturate(180%) blur(14px);
 
-    border-radius: 20px;
-
-    box-shadow: 0 5px 25px rgba(80, 55, 180, 0.08);
+    border-bottom: 1px solid rgba(85, 40, 211, 0.08);
+    border-radius: 0 0 24px 24px;
+    box-shadow: 0 8px 30px rgba(80, 55, 180, 0.08);
 
     position: fixed;
-
-    top: 15px;
-    left: 2.5%;
-
+    top: 0;
+    left: 0;
     z-index: 1000;
 }
 
-.logo {
+.header .logo {
     display: flex;
     align-items: center;
-    gap: 3px;
-
+    gap: 4px;
     direction: ltr;
 
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: none;
+    border: none;
+    border-radius: 0;
+    padding: 0;
 
+    font-family: Georgia, 'Times New Roman', Times, serif;
     font-size: 27px;
-    font-weight: 600;
-
-    letter-spacing: -1px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
 }
 
-.logo .job {
+.header .logo .job {
     color: rgb(99, 64, 216);
-    font-weight: bold;
 }
 
-.logo .finder {
+.header .logo .finder {
     color: #17143b;
 }
 
 .logo-icon {
     display: flex;
     align-items: center;
-    
     margin-left: 7px;
-
     color: #4d28c9;
 }
-
-
 
 .navbar {
     display: flex;
     align-items: center;
-
     gap: 38px;
 }
 
 .navbar a {
     position: relative;
-
     padding: 27px 2px 23px;
-
     text-decoration: none;
-
     color: #25223d;
-
     font-size: 15px;
-
     transition: 0.25s;
 }
-
-
 
 .navbar a:hover {
     color: #5931d4;
 }
 
-
 .navbar a::after {
     content: "";
-
     position: absolute;
-
     bottom: 15px;
     right: 0;
-
     width: 0;
     height: 3px;
-
     background: #5931d4;
-
     border-radius: 5px;
-
     transition: 0.25s;
 }
-
 
 .navbar a:hover::after {
     width: 100%;
 }
-
-
 
 .navbar a.active {
     color: #5931d4;
@@ -146,34 +144,23 @@ body {
     width: 100%;
 }
 
-
-
 .header-left {
     display: flex;
     align-items: center;
-
     gap: 12px;
 }
-
 
 .icon-btn {
     width: 40px;
     height: 40px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     border: none;
-
     background: transparent;
-
     color: #30295e;
-
     cursor: pointer;
-
     border-radius: 50%;
-
     transition: 0.25s;
 }
 
@@ -184,37 +171,24 @@ body {
 
 .login-btn {
     height: 45px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     gap: 8px;
-
     padding: 0 20px;
-
     border: none;
-
     border-radius: 25px;
-
     background: #5528d3;
-
     color: white;
-
     font-family: inherit;
-
     font-size: 14px;
-
     cursor: pointer;
-
     transition: 0.25s;
 }
 
 .login-btn:hover {
     background: #4320aa;
-
     transform: translateY(-2px);
-
     box-shadow: 0 7px 15px rgba(85, 40, 211, 0.25);
 }
 
@@ -223,27 +197,19 @@ body {
 }
 
 
+/* ===== هیرو ===== */
 .hero {
     width: 100%;
     height: 100vh;
-
     margin: 0;
-
     position: relative;
-
     display: flex;
     align-items: center;
-
     overflow: hidden;
 
     background-image:
-        linear-gradient(
-            90deg,
-            rgba(232, 226, 255, 0.10),
-            rgba(214, 205, 255, 0.20)
-        ),
+        linear-gradient(90deg, rgba(232, 226, 255, 0.10), rgba(214, 205, 255, 0.20)),
         url("./image/hero.png");
-
     background-size: cover;
     background-position: center 55%;
     background-repeat: no-repeat;
@@ -251,26 +217,18 @@ body {
     border-radius: 0 0 30px 30px;
 }
 
-
 .hero-content {
     width: 50%;
-
     margin-right: 8%;
-
     position: relative;
-
     z-index: 2;
-
     margin-top: -20px;
 }
 
 .hero h1 {
     font-size: 52px;
-
     line-height: 1.55;
-
     color: #17143b;
-
     font-weight: 800;
 }
 
@@ -288,7 +246,7 @@ body {
 }
 
 
-/* ===== job.css (mobina) ===== */
+/* ===== دسته‌بندی‌ها: اسلایدر ===== */
 .category-wrapper,
 .category-wrapper * {
     box-sizing: border-box;
@@ -297,28 +255,22 @@ body {
 .category-wrapper {
     width: 95%;
     margin: 35px auto 50px;
-
     display: flex;
     align-items: center;
     gap: 14px;
-
     font-family: "iranyeka", Arial, sans-serif;
 }
 
 .categories {
     min-width: 0;
     flex: 1;
-
     display: flex;
     align-items: stretch;
     gap: 16px;
-
     padding: 10px 5px 18px;
-
     overflow-x: auto;
     scroll-behavior: smooth;
     scrollbar-width: none;
-
     direction: rtl;
 }
 
@@ -326,97 +278,33 @@ body {
     display: none;
 }
 
-.category {
-    flex: 0 0 180px;
-    height: 135px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 13px;
-
-    padding: 12px;
-
-    background: #ffffff;
-    border: 1px solid #eae6f2;
-    border-radius: 19px;
-
-    box-shadow: 0 4px 18px rgba(80, 55, 180, 0.06);
-
-    transition: 0.25s ease;
-}
-
-.category:hover {
-    border-color: #cbbcf0;
-    background: #fcfaff;
-    transform: translateY(-4px);
-    box-shadow: 0 9px 22px rgba(80, 55, 180, 0.11);
-}
-
-.category-icon {
-    width: 48px;
-    height: 48px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: #f1edff;
-    color: #562bd2;
-
-    border-radius: 15px;
-}
-
-.category-icon svg {
-    width: 25px;
-    height: 25px;
-}
-
-.category p {
-    margin: 0;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 600;
-    color: #29243b;
-    text-align: center;
-    line-height: 1.8;
-}
-
 .arrow {
-    width: 32px;
-    height: 32px;
-    flex: 0 0 32px;
-
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
     display: flex;
     align-items: center;
     justify-content: center;
-
     padding: 0;
     border: none;
     background: transparent;
-
     color: #562bd2;
-
     cursor: pointer;
     transition: 0.25s;
 }
 
 .arrow svg {
-    width: 25px;
-    height: 25px;
+    width: 28px;
+    height: 28px;
 }
 
 .arrow:hover {
-    background: transparent;
     color: #4320aa;
     transform: scale(1.12);
 }
 
 .arrow:active {
-    background: transparent;
-    transform: scale(0.94);
-    box-shadow: none;
+    transform: scale(0.92);
 }
 
 .arrow:focus:not(:focus-visible) {
@@ -430,74 +318,116 @@ body {
     border-radius: 4px;
 }
 
-/* Category Icons */
-
-.category > span {
-    width: 46px;
-    height: 46px;
-    flex: 0 0 46px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: #f1edff;
-    border-radius: 14px;
-}
-
-.category > span svg {
-    width: 46px;
-    height: 36px;
-
-    display: block;
-}
-
-/* Slider Arrows */
-
-.arrow {
-    width: 44px;
-    height: 44px;
-    flex: 0 0 44px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border: none;
-    background: transparent;
-
-    color: #562bd2;
-
-    cursor: pointer;
-    transition: 0.25s;
-}
-
-.arrow svg {
-    width: 28px;
-    height: 28px;
-}
-
-.arrow:hover {
-    color: #4320aa;
-    background: transparent;
-    transform: scale(1.12);
-}
-
-.arrow:active {
-    transform: scale(0.92);
-}
-
 .arrow.is-hidden {
     visibility: hidden;
     opacity: 0;
     pointer-events: none;
 }
 
-/* Job Search */
+
+/* ===== دسته‌بندی‌ها: کارت و رنگ ===== */
+
+/* هر دسته دو رنگ می‌گیرد: --c رنگ اصلی و --c-soft زمینه‌ی ملایم.
+   همه‌ی بخش‌ها (حاشیه، آیکون، متن در هاور) از همین دو متغیر می‌خوانند. */
+
+.category {
+    --c: #6534bd;
+    --c-soft: #f1edff;
+
+    flex: 0 0 180px;
+    height: 135px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    padding: 12px;
+
+    background: #ffffff;
+    border: 1px solid #eae6f2;
+    border-radius: 19px;
+    box-shadow: 0 4px 18px rgba(80, 55, 180, 0.06);
+
+    transition: 0.25s ease;
+}
+
+.category:hover {
+    border-color: var(--c);
+    background: color-mix(in srgb, var(--c) 10%, white);
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px color-mix(in srgb, var(--c) 22%, transparent);
+}
+
+.category:hover p {
+    color: var(--c);
+}
+
+.category:hover > span {
+    background: #ffffff;
+    transform: scale(1.08);
+}
+
+.category p {
+    margin: 0;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: #29243b;
+    text-align: center;
+    line-height: 1.8;
+    transition: color 0.25s ease;
+}
+
+.category > span {
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--c-soft);
+    border-radius: 14px;
+    transition: transform 0.25s ease;
+}
+
+.category > span svg {
+    width: 30px;
+    height: 30px;
+    display: block;
+}
+
+/* رنگ هر دسته */
+.category:has(.icon-code)        { --c: #4c6ef5; --c-soft: #e7ecff; }  /* برنامه‌نویسی: آبی نیلی */
+.category:has(.icon-poll)        { --c: #f2692e; --c-soft: #ffeadf; }  /* بازاریابی: نارنجی */
+.category:has(.icon-Palette)     { --c: #e0568f; --c-soft: #fde8f1; }  /* طراحی: صورتی */
+.category:has(.icon-Finance)     { --c: #2f9e5b; --c-soft: #e2f5e9; }  /* مالی: سبز */
+.category:has(.icon-Engineering) { --c: #52667a; --c-soft: #e8eef4; }  /* مهندسی: آبی‌خاکستری */
+.category:has(.icon-Management)  { --c: #7a4fd8; --c-soft: #f0eaff; }  /* مدیریت: بنفش */
+.category:has(.icon-coins)       { --c: #e3a008; --c-soft: #fff6d6; }  /* اقتصاد: زرد طلایی */
+.category:has(.icon-Ruler)       { --c: #b8742a; --c-soft: #f8ebdc; }  /* معماری: قهوه‌ای کهربایی */
+.category:has(.icon-Education)   { --c: #14a39a; --c-soft: #ddf5f2; }  /* آموزش: سبز آبی */
+.category:has(.icon-Camera)      { --c: #ef5d4f; --c-soft: #ffe8e5; }  /* عکاسی: مرجانی */
+.category:has(.icon-Shapes)      { --c: #6b7280; --c-soft: #eef0f3; }  /* سایر: خاکستری */
+
+/* آیکون‌های تک‌رنگ با رنگ دسته پر می‌شوند.
+   آیکون طراحی، اقتصاد و معماری چندرنگ‌اند و رنگ خودشان را نگه می‌دارند. */
+.icon-code svg path,
+.icon-poll svg path,
+.icon-Finance svg path,
+.icon-Engineering svg path,
+.icon-Management svg path,
+.icon-Education svg path,
+.icon-Shapes svg path {
+    fill: var(--c) !important;
+}
+
+.icon-Camera svg path {
+    fill: none !important;
+    stroke: var(--c) !important;
+}
 
 
-/* Search Section */
-
+/* ===== جستجو ===== */
 .search-section {
     width: 95%;
     margin: 35px auto;
@@ -511,7 +441,7 @@ body {
     gap: 12px;
     padding: 22px;
     background-color: #ffffff;
-    border: 1px solid #eeeaf7;
+    border: 1px solid var(--line);
     border-radius: 18px;
     box-shadow: 0 5px 20px rgba(45, 30, 90, 0.06);
 }
@@ -566,8 +496,7 @@ body {
 }
 
 
-/* Search Results */
-
+/* ===== نتایج جستجو (کارت‌هایی که با JS ساخته می‌شوند) ===== */
 .search-results {
     width: 95%;
     margin: 25px auto;
@@ -577,29 +506,30 @@ body {
     font-family: "iranyeka", sans-serif;
 }
 
-.job-card {
+.search-results .job-card {
+    display: block;
     padding: 20px;
     background-color: #ffffff;
-    border: 1px solid #eeeaf7;
+    border: 1px solid var(--line);
     border-radius: 15px;
     box-shadow: 0 4px 15px rgba(45, 30, 90, 0.05);
     transition: 0.2s;
 }
 
-.job-card:hover {
+.search-results .job-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 8px 22px rgba(45, 30, 90, 0.1);
 }
 
-.job-card h3 {
+.search-results .job-card h3 {
     margin-bottom: 12px;
     color: #35245c;
     font-size: 15px;
 }
 
-.job-card p {
+.search-results .job-card p {
     margin-top: 8px;
-    color: #777184;
+    color: var(--muted);
     font-size: 12px;
 }
 
@@ -607,26 +537,14 @@ body {
     grid-column: 1 / -1;
     padding: 25px;
     text-align: center;
-    color: #777184;
+    color: var(--muted);
     background-color: #ffffff;
-    border: 1px solid #eeeaf7;
+    border: 1px solid var(--line);
     border-radius: 15px;
 }
 
 
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: sans-serif;
-    direction: rtl;
-    background: #f8f8fc;
-}
-
+/* ===== بدنه‌ی اصلی ===== */
 .main-section {
     width: 95%;
     margin: 30px auto;
@@ -635,41 +553,6 @@ body {
     grid-template-areas: "left jobs benefits";
     gap: 18px;
     align-items: start;
-}
-
-/* بخش مزایا */
-
-.benefits {
-    grid-area: benefits;
-    background: #eee9ff;
-    padding: 20px;
-    border-radius: 15px;
-    text-align: center;
-}
-
-.benefits ul {
-    list-style: none;
-    margin-top: 20px;
-}
-
-.benefits li {
-    margin-bottom: 18px;
-    font-size: 13px;
-}
-
-.benefits img {
-    width: 100%;
-    margin-top: 15px;
-}
-
-/* بخش مشاغل */
-
-.jobs-section {
-    grid-area: jobs;
-    background: white;
-    border-radius: 15px;
-    overflow: hidden;
-    border: 1px solid #eee;
 }
 
 .section-title {
@@ -685,18 +568,71 @@ body {
 }
 
 .section-title a {
-    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: #f1edff;
     color: #6534bd;
+    text-decoration: none;
     font-size: 13px;
+    transition: 0.25s;
 }
 
-.job-card {
+.section-title a:hover {
+    background: #6534bd;
+    color: #ffffff;
+}
+
+.section-title h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.section-title h2 .star {
+    display: inline-flex;
+}
+
+.section-title h2 .star svg {
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+
+
+/* ===== مشاغل ویژه (ردیف‌های ثابت صفحه) ===== */
+.jobs-section {
+    grid-area: jobs;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid #eee;
+}
+
+.jobs-section .job-card {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 20px;
-    border-top: 1px solid #eee;
     gap: 10px;
+
+    margin: 0 15px 12px;
+    padding: 18px 20px;
+
+    background: var(--co-soft, #f6f2ff);
+    border: 1px solid color-mix(in srgb, var(--co, #6534bd) 14%, white);
+    border-right: 4px solid var(--co, #6534bd);
+    border-radius: 16px;
+
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.jobs-section .job-card:last-child {
+    margin-bottom: 15px;
+}
+
+.jobs-section .job-card:hover {
+    background: color-mix(in srgb, var(--co, #6534bd) 10%, white);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--co, #6534bd) 18%, transparent);
 }
 
 .company {
@@ -704,12 +640,119 @@ body {
     text-align: center;
 }
 
-.logo {
-    background: #6534bd;
+.company .logo {
+    background: var(--logo-bg, #6534bd);
     color: white;
     padding: 12px 5px;
     border-radius: 10px;
     font-size: 12px;
+}
+
+/* رنگ برند هر شرکت: برای شرکت جدید یک کلاس logo-نام بساز و --logo-bg بده */
+.logo-digikala { --logo-bg: #ef394e; }
+.logo-snapp    { --logo-bg: #0aa860; }
+.logo-fanava   { --logo-bg: #2f6fe4; }
+
+/* رنگ برند هر شرکت: --co رنگ اصلی، --co-soft زمینه‌ی کارت، --co-ink رنگ متن */
+.co-digikala { --co: #e0283f; --co-soft: #fff1f3; --co-ink: #a8182b; }
+.co-snapp    { --co: #0a9a56; --co-soft: #e9f8f0; --co-ink: #067040; }
+.co-fanava   { --co: #2f6fe4; --co-soft: #ecf2ff; --co-ink: #1f4fb0; }
+.co-tapsi    { --co: #e8590c; --co-soft: #fff1e6; --co-ink: #b04400; }
+.co-divar    { --co: #a62626; --co-soft: #fbeeee; --co-ink: #7d1b1b; }
+
+
+/* لوگوی تصویری شرکت‌ها */
+.jobs-section .company {
+    min-width: 80px;
+}
+
+.company-logo {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 6px;
+
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(45, 30, 90, 0.10);
+}
+
+.company-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.company-name {
+    display: block;
+    font-size: 12px;
+    color: var(--co-ink, #29243b);
+}
+
+/* اطلاعات بیشتر کارت شغلی */
+.jobs-section .job-info h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.badge-new {
+    padding: 2px 9px;
+    border-radius: 20px;
+    background: #ddf5f2;
+    color: #0f8f86;
+    font-family: "iranyeka", sans-serif;
+    font-size: 11px;
+}
+
+.job-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.chip {
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.chip-fulltime { background: #e7ecff; color: #3b54c4; }
+.chip-parttime { background: #fff6d6; color: #946a00; }
+.chip-intern   { background: #ddf5f2; color: #0f8f86; }
+.chip-freelance{ background: #ffe8e5; color: #c8402f; }
+.chip-onsite   { background: #f1f0f5; color: #5b5670; }
+.chip-remote   { background: #fde8f1; color: #b83a74; }
+
+.job-salary {
+    margin: 8px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1f8a4c;
+}
+
+.job-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.job-tags span {
+    padding: 3px 9px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.85);
+    color: #5b5670;
+    font-size: 11px;
+}
+
+@media (max-width: 600px) {
+    .jobs-section .job-card {
+        flex-wrap: wrap;
+    }
 }
 
 .job-info {
@@ -733,14 +776,34 @@ body {
     gap: 8px;
 }
 
-.job-action button,
-.resume-box button {
-    background: #6534bd;
-    color: white;
+.job-action button {
+    padding: 10px 22px;
     border: none;
-    padding: 7px;
-    border-radius: 20px;
+    border-radius: 12px;
+    background: var(--co, #6534bd);
+    color: #ffffff;
+    font-family: "iranyeka", sans-serif;
+    font-size: 13px;
+    white-space: nowrap;
     cursor: pointer;
+    box-shadow: 0 6px 14px color-mix(in srgb, var(--co, #6534bd) 30%, transparent);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.job-action button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.07);
+    box-shadow: 0 10px 20px color-mix(in srgb, var(--co, #6534bd) 40%, transparent);
+}
+
+.job-action button:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 8px color-mix(in srgb, var(--co, #6534bd) 30%, transparent);
+}
+
+.job-action button:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--co, #6534bd) 35%, white);
+    outline-offset: 2px;
 }
 
 .job-action small {
@@ -748,8 +811,8 @@ body {
     font-size: 11px;
 }
 
-/* بخش سمت چپ */
 
+/* ===== ستون کناری: رزومه و مجله ===== */
 .left-sidebar {
     grid-area: left;
     display: flex;
@@ -771,26 +834,47 @@ body {
 }
 
 .resume-box p {
-
     font-family: "iranyeka";
     color: rgb(228, 214, 240);
     font-size: 15px;
     margin: 15px 0;
     line-height: 1.60;
-
 }
 
 .resume-box button {
-    font-family: "iranyekabold";
-    background: white;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 6px;
+    padding: 10px 20px;
+
+    border: none;
+    border-radius: 14px;
+    background: #ffffff;
     color: #6534bd;
-    position: relative;
-    bottom: -15px;
+
+    font-family: "iranyekabold";
+    font-size: 14px;
+    cursor: pointer;
+
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    transition: 0.25s;
 }
 
-.resume-box button svg{
-    position: relative;
-    bottom: -8px;
+.resume-box button svg {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.25s;
+}
+
+.resume-box button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.20);
+}
+
+.resume-box button:hover svg {
+    transform: translateX(-4px);
 }
 
 .resume-box img {
@@ -822,37 +906,72 @@ body {
 }
 
 
-/* Responsive */
+/* ===== بنر پیشنهاد ویژه: رنگ گرم برای تعادل با بنفش (اختیاری) ===== */
+.ad-banner {
+    grid-area: benefits;
+    background: linear-gradient(160deg, #fff1dc, #ffd9a8);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    min-height: 280px;
+}
 
+.ad-label {
+    background: white;
+    color: #6534bd;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.ad-banner h2 {
+    font-size: 19px;
+    color: #5a3a0a;
+    margin-top: 20px;
+}
+
+.ad-banner p {
+    font-size: 13px;
+    line-height: 2;
+    margin: 12px 0;
+    color: #7a5a2e;
+}
+
+.ad-banner img {
+    width: 100%;
+    border-radius: 12px;
+    margin: 10px 0;
+}
+
+.ad-banner a {
+    display: inline-block;
+    color: white;
+    background: #6534bd;
+    padding: 10px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+
+/* ===== واکنش‌گرایی ===== */
 @media (max-width: 1000px) {
     .job-search {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .job-search input {
-        grid-column: 1 / -1;
-    }
-
+    .job-search input,
     .job-search button {
         grid-column: 1 / -1;
     }
 }
 
-@media (max-width: 550px) {
-    .search-section,
-    .search-results {
-        width: 92%;
-    }
-
-    .job-search {
-        grid-template-columns: 1fr;
-        padding: 15px;
-    }
-
-    .job-search input,
-    .job-search select,
-    .job-search button {
-        grid-column: auto;
+@media (max-width: 900px) {
+    .main-section {
+        grid-template-columns: 1fr 2fr;
+        grid-template-areas:
+            "left jobs"
+            "benefits jobs";
     }
 }
 
@@ -878,17 +997,6 @@ body {
     }
 }
 
-/* واکنش‌گرایی */
-
-@media (max-width: 900px) {
-    .main-section {
-        grid-template-columns: 1fr 2fr;
-        grid-template-areas:
-            "left jobs"
-            "benefits jobs";
-    }
-}
-
 @media (max-width: 600px) {
     .main-section {
         display: flex;
@@ -896,54 +1004,26 @@ body {
     }
 
     .jobs-section,
-    .benefits,
+    .ad-banner,
     .left-sidebar {
         width: 100%;
     }
 }
 
-.ad-banner {
-    grid-area: benefits;
-    background: linear-gradient(160deg, #e9ddff, #cbb4ff);
-    border-radius: 16px;
-    padding: 20px;
-    text-align: center;
-    min-height: 280px;
-}
+@media (max-width: 550px) {
+    .search-section,
+    .search-results {
+        width: 92%;
+    }
 
-.ad-label {
-    background: white;
-    color: #6534bd;
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-size: 11px;
-}
+    .job-search {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
 
-.ad-banner h2 {
-    font-size: 19px;
-    color: #39206d;
-    margin-top: 20px;
-}
-
-.ad-banner p {
-    font-size: 13px;
-    line-height: 2;
-    margin: 12px 0;
-    color: #51436d;
-}
-
-.ad-banner img {
-    width: 100%;
-    border-radius: 12px;
-    margin: 10px 0;
-}
-
-.ad-banner a {
-    display: inline-block;
-    color: white;
-    background: #6534bd;
-    padding: 10px 20px;
-    border-radius: 20px;
-    text-decoration: none;
-    font-size: 13px;
+    .job-search input,
+    .job-search select,
+    .job-search button {
+        grid-column: auto;
+    }
 }
