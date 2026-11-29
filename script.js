@@ -1,5 +1,4 @@
-// ===== job.js (mobina) =====
-// اسلایدر دسته‌بندی‌ها
+// ===== اسلایدر دسته‌بندی‌ها =====
 
 const categories = document.querySelector(".categories");
 const next = document.querySelector(".next");
@@ -163,21 +162,95 @@ if (searchForm && resultsContainer) {
 
 }
 
-const siteHeader = document.querySelector('.header');
-const heroSection = document.querySelector('.hero');
+/* ===== لیست‌های کشویی قشنگ برای فرم جستجو ===== */
+document.querySelectorAll('.job-search select').forEach((select) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'cselect';
+    wrap.dataset.for = select.id;
 
-if (siteHeader) {
-    const updateHeader = () => {
-        const limit = heroSection
-            ? heroSection.offsetHeight - siteHeader.offsetHeight
-            : 40;
+    const trigger = document.createElement('div');
+    trigger.className = 'cselect-btn';
+    trigger.tabIndex = 0;
+    trigger.setAttribute('role', 'combobox');
+    trigger.setAttribute('aria-expanded', 'false');
 
-        siteHeader.classList.toggle('scrolled', window.scrollY > limit);
+    const list = document.createElement('ul');
+    list.className = 'cselect-list';
+    list.setAttribute('role', 'listbox');
+    list.hidden = true;
+
+    let active = select.selectedIndex;
+
+    const items = [...select.options].map((opt, i) => {
+        const li = document.createElement('li');
+        li.className = 'cselect-item';
+        li.setAttribute('role', 'option');
+        li.textContent = opt.textContent;
+        li.addEventListener('click', () => choose(i));
+        list.appendChild(li);
+        return li;
+    });
+
+    const sync = () => {
+        trigger.textContent = select.options[select.selectedIndex].textContent;
+        trigger.classList.toggle('is-placeholder', select.value === 'all');
+        items.forEach((li, i) => li.classList.toggle('is-selected', i === select.selectedIndex));
     };
 
-    window.addEventListener('scroll', updateHeader, { passive: true });
-    window.addEventListener('resize', updateHeader);
-    updateHeader();
-}
-// ===== script.js (maniya) =====
-// (فایل اصلی خالی بود)
+    const setActive = (i) => {
+        active = Math.max(0, Math.min(items.length - 1, i));
+        items.forEach((li, idx) => li.classList.toggle('is-active', idx === active));
+        items[active].scrollIntoView({ block: 'nearest' });
+    };
+
+    const open = () => {
+        wrap.classList.add('is-open');
+        list.hidden = false;
+        trigger.setAttribute('aria-expanded', 'true');
+        setActive(select.selectedIndex);
+    };
+
+    const close = () => {
+        wrap.classList.remove('is-open');
+        list.hidden = true;
+        trigger.setAttribute('aria-expanded', 'false');
+    };
+
+    function choose(i) {
+        select.selectedIndex = i;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        sync();
+        close();
+        trigger.focus();
+    }
+
+    trigger.addEventListener('click', () => (wrap.classList.contains('is-open') ? close() : open()));
+
+    trigger.addEventListener('keydown', (e) => {
+        const isOpen = wrap.classList.contains('is-open');
+
+        if (['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(e.key)) {
+            e.preventDefault();
+            if (!isOpen) return open();
+            if (e.key === 'ArrowDown') setActive(active + 1);
+            else if (e.key === 'ArrowUp') setActive(active - 1);
+            else choose(active);
+        } else if (e.key === 'Escape') {
+            close();
+        }
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!wrap.contains(e.target)) close();
+    });
+
+    trigger.addEventListener('blur', () => {
+        // با Tab از روی فیلد رد شدیم: لیست باز نماند
+        setTimeout(() => { if (!wrap.contains(document.activeElement)) close(); }, 0);
+    });
+
+    select.parentNode.insertBefore(wrap, select);
+    wrap.append(select, trigger, list);
+    select.classList.add('cs-native');
+    sync();
+});
