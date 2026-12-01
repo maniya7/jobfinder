@@ -254,3 +254,50 @@ document.querySelectorAll('.job-search select').forEach((select) => {
     select.classList.add('cs-native');
     sync();
 });
+
+/* ===== صفحه مشاغل: فیلتر، جستجو و ذخیره آگهی ===== */
+const jbForm = document.getElementById('jbFilters');
+const jbQuery = document.getElementById('jbQuery');
+const jbMin = document.getElementById('jbMin');
+const jbMax = document.getElementById('jbMax');
+const jbCount = document.getElementById('jbCount');
+const jbEmpty = document.getElementById('jbEmpty');
+const jbCards = [...document.querySelectorAll('.jb-card')];
+
+const jbNorm = (t) =>
+    t.toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/\u200c/g, '');
+
+const jbChecked = (name) =>
+    [...jbForm.querySelectorAll(`input[name="${name}"]:checked`)].map((i) => i.value);
+
+function jbApply() {
+    const groups = ['schedule', 'employment', 'style'].map((n) => [n, jbChecked(n)]);
+    const min = Number(jbMin.value) || 0;
+    const max = Number(jbMax.value) || Infinity;
+    const word = jbNorm(jbQuery.value.trim());
+    let shown = 0;
+
+    jbCards.forEach((card) => {
+        const salary = Number(card.dataset.salary);
+        const ok =
+            groups.every(([g, v]) => !v.length || v.includes(card.dataset[g])) &&
+            salary >= min && salary <= max &&
+            (!word || jbNorm(card.textContent).includes(word));
+
+        card.hidden = !ok;
+        if (ok) shown++;
+    });
+
+    jbCount.textContent = shown ? `${shown.toLocaleString('fa-IR')} شغل پیدا شد` : 'شغلی پیدا نشد';
+    jbEmpty.hidden = shown !== 0;
+}
+
+jbForm.addEventListener('input', jbApply);
+jbForm.addEventListener('reset', () => setTimeout(jbApply));
+jbQuery.addEventListener('input', jbApply);
+
+document.querySelectorAll('.jb-like').forEach((btn) =>
+    btn.addEventListener('click', () => btn.classList.toggle('is-liked'))
+);
+
+jbApply();
