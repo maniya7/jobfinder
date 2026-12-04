@@ -10,7 +10,24 @@
     <script src="auth.js" defer></script>
 </head>
 
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+    <link rel="stylesheet" href="auth-bg.css">
+    <script src="auth.js" defer></script>
+
+<!-- ۲) درست بعد از <body> و «قبل از» <main class="auth-page"> این‌ها را بذار.
+        اسم فایل ویدیو و عکس را با فایل‌های خودت عوض کن -->
 <body>
+
+<video class="auth-video" autoplay muted loop playsinline preload="auto" poster="./image/auth-poster.jpg">
+    <source src="./image/Naon.mp4" type="video/mp4">
+</video>
+<div class="auth-overlay"></div>
+
+
+    <!-- ====== login.html و register.html: هر دو را این‌طور کن ====== -->
+
+<!-- ۱) توی <head>، بعد از auth.css یک خط اضافه کن -->
 
 <main class="auth-page">
 
@@ -19,6 +36,7 @@
         <a class="auth-back" href="index.html">بازگشت به سایت ←</a>
     </header>
 
+    
     <section class="auth-card">
 
 

@@ -128,15 +128,58 @@
         <section>
 
             <div class="jb-top">
+
                 <div class="jb-title">
                     <h1>فرصت‌های شغلی</h1>
                     <p id="jbCount">۱۴ شغل پیدا شد</p>
                 </div>
-                <label class="jb-search">
-                    <input type="text" id="jbQuery" placeholder="جستجوی عنوان شغل یا شرکت...">
-                </label>
-            </div>
 
+                <div class="jb-search-panel">
+
+                    <!-- جستجوی عنوان شغلی -->
+                    <div class="jb-search-box">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="7"/>
+                            <path d="m16 16 4 4"/>
+                        </svg>
+
+                        <input
+                            type="text"
+                            id="jbQuery"
+                            placeholder="عنوان شغلی یا نام شرکت..."
+                        >
+                    </div>
+
+                    <span class="jb-search-divider"></span>
+
+                    <!-- انتخاب شهر -->
+                    <div class="jb-city-box">
+
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                            <circle cx="12" cy="10" r="2.5"/>
+                        </svg>
+
+                        <select id="jobCity">
+                            <option value="all">همه شهرها</option>
+                            <option value="tehran">تهران</option>
+                            <option value="qazvin">قزوین</option>
+                            <option value="karaj">کرج</option>
+                            <option value="isfahan">اصفهان</option>
+                            <option value="remote">دورکاری</option>
+                        </select>
+
+                    </div>
+
+                    <!-- دکمه جستجو -->
+                    <button type="button" class="jb-search-submit" id="jbSearchBtn">
+                        جستجو
+                    </button>
+
+                </div>
+
+            </div>
+            
             <div class="jb-grid">
 
             <article class="jb-card jb-pink" data-category="programming" data-schedule="fulltime" data-employment="fullday" data-style="office" data-salary="35">

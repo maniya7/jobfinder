@@ -17,7 +17,7 @@
     --brand: #5528d3;
     --ink: #17143b;
     --muted: #777184;
-    --bg: #f8f8fc;
+    --bg: #f1edf8;
     --line: #eeeaf7;
 }
 
@@ -390,7 +390,7 @@ body {
 .category:has(.icon-Ruler)       { --c: #b8742a; --c-soft: #f8ebdc; }  /* معماری: قهوه‌ای کهربایی */
 .category:has(.icon-Education)   { --c: #14a39a; --c-soft: #ddf5f2; }  /* آموزش: سبز آبی */
 .category:has(.icon-Camera)      { --c: #ef5d4f; --c-soft: #ffe8e5; }  /* عکاسی: مرجانی */
-.category:has(.icon-Shapes)      { --c: #6b7280; --c-soft: #eef0f3; }  /* سایر: خاکستری */
+
 
 /* آیکون‌های تک‌رنگ با رنگ دسته پر می‌شوند.
    آیکون طراحی، اقتصاد و معماری چندرنگ‌اند و رنگ خودشان را نگه می‌دارند. */
@@ -399,8 +399,7 @@ body {
 .icon-Finance svg path,
 .icon-Engineering svg path,
 .icon-Management svg path,
-.icon-Education svg path,
-.icon-Shapes svg path {
+.icon-Education svg path {
     fill: var(--c) !important;
 }
 
@@ -1753,6 +1752,168 @@ html {
     box-shadow: 0 0 0 4px rgba(128, 84, 214, 0.12);
 }
 
+/* نوار اصلی جستجو */
+.jb-search-panel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: min(100%, 700px);
+    min-height: 65px;
+    padding: 9px;
+
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 20px;
+
+    box-shadow: 0 10px 35px rgba(58, 35, 120, 0.09);
+}
+
+/* بخش ورودی جستجو */
+.jb-search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    flex: 1.5;
+    min-width: 0;
+    padding: 0 12px;
+}
+
+.jb-search-box svg,
+.jb-city-box svg {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+
+    fill: none;
+    stroke: #7653cf;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.jb-search-box input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+
+    color: #29213f;
+    font-family: inherit;
+    font-size: 13px;
+    text-align: right;
+}
+
+.jb-search-box input::placeholder {
+    color: #9992aa;
+}
+
+/* جداکننده دو بخش */
+.jb-search-divider {
+    width: 1px;
+    height: 32px;
+    background: rgba(105, 78, 165, 0.18);
+}
+
+/* انتخاب شهر */
+.jb-city-box {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    flex: 0.9;
+    min-width: 125px;
+    padding: 0 8px;
+}
+
+.jb-city-box select {
+    width: 100%;
+    border: none;
+    outline: none;
+    cursor: pointer;
+
+    background: transparent;
+    color: #51416f;
+
+    font-family: inherit;
+    font-size: 13px;
+    text-align: right;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    padding: 10px 4px;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237653cf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left center;
+    padding-left: 19px;
+}
+
+.jb-city-box select option {
+    background: #ffffff;
+    color: #35265e;
+    padding: 12px;
+}
+
+/* دکمه جستجو */
+.jb-search-submit {
+    border: none;
+    border-radius: 14px;
+
+    padding: 13px 25px;
+
+    background: linear-gradient(135deg, #7652d5, #4d28c9);
+    color: white;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+
+    box-shadow: 0 5px 15px rgba(77, 40, 201, 0.2);
+}
+
+.jb-search-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(77, 40, 201, 0.3);
+}
+
+/* نمایش در موبایل */
+@media (max-width: 650px) {
+
+    .jb-search-panel {
+        flex-wrap: wrap;
+        gap: 8px;
+        border-radius: 17px;
+        padding: 12px;
+    }
+
+    .jb-search-box {
+        flex-basis: 100%;
+        min-height: 42px;
+    }
+
+    .jb-search-divider {
+        width: 100%;
+        height: 1px;
+    }
+
+    .jb-city-box {
+        flex: 1;
+    }
+
+    .jb-search-submit {
+        padding: 12px 20px;
+    }
+}
 /* ---------- کارت‌ها ---------- */
 .jb-grid {
     display: grid;
@@ -2137,7 +2298,7 @@ html {
 /* ===== صفحه‌های ثبت‌نام و ورود (بعد از style.css لود شود) ===== */
 .auth-page {
     --pu: #7a4fd8;
-    --pu-d: #5528d3;
+    --pu-d: #f9f9fc;
     --ink: #17143b;
 
     position: relative;
@@ -2257,6 +2418,196 @@ html {
     to   { opacity: 1; transform: none; }
 }
 
+/* =========================================================
+   auth-bg.css — پس‌زمینه‌ی ویدیویی و کارت شیشه‌ای ورود/ثبت‌نام
+   بعد از auth.css لود شود تا روی استایل‌های قبلی غلبه کند
+   ========================================================= */
+
+/* رنگ پشت ویدیو؛ تا وقتی ویدیو لود نشده (یا اگر لود نشد) این دیده می‌شود */
+
+/* ---------- ویدیو و لایه‌ی تیره روی آن ---------- */
+.auth-video,
+.auth-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.auth-video {
+    z-index: 0;
+    object-fit: cover;
+}
+
+.auth-overlay {
+    z-index: 1;
+    background:
+        radial-gradient(80% 60% at 15% 0%, rgba(123, 53, 245, 0.579), transparent 60%),
+        radial-gradient(70% 60% at 100% 100%, rgba(255, 47, 144, 0.238), transparent 60%),
+        rgba(14, 8, 42, 0.5);
+}
+
+.auth-page {
+    position: relative;
+    z-index: 2;
+    background: transparent;
+}
+
+/* ---------- بالای صفحه ---------- */
+.auth-logo {
+    color: #ffffff;
+}
+
+.auth-logo span {
+    color: #c9b3ff;
+}
+
+.auth-back {
+    padding: 9px 18px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: #ffffff;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.auth-back:hover {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+/* ---------- کارت شیشه‌ای ---------- */
+.auth-card {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    border-radius: 30px;
+    box-shadow:
+        0 30px 80px rgba(8, 4, 32, 0.50),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(24px) saturate(160%);
+}
+
+/* اگر مرورگر blur را پشتیبانی نکرد، کارت مات و خوانا بماند */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .auth-card {
+        background: rgba(28, 16, 78, 0.85);
+    }
+}
+
+.auth-card h1 {
+    color: #ffffff;
+}
+
+.auth-sub {
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.auth-icon {
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    color: #ffffff;
+}
+
+.auth-icon svg,
+.role-switch svg,
+.field .ico,
+.eye svg,
+.auth-btn svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ---------- انتخاب کارجو / کارفرما ---------- */
+.role-switch label {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 14px;
+    color: #ffffff;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.role-switch label:has(input:checked) {
+    background: #ccbff7;
+    border-color: #ccbff7;
+    color: #7545f9;
+}
+
+/* ---------- فیلدها ---------- */
+.field input:not([type="checkbox"]):not([type="radio"]) {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+    transition: 0.2s;
+}
+
+.field input::placeholder {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.field input:not([type="checkbox"]):not([type="radio"]):focus {
+    outline: none;
+    border-color: #ffffff;
+    background: rgba(255, 255, 255, 0.22);
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.14);
+}
+
+.field .ico,
+.eye {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.field-error {
+    color: #ffc9d0;
+}
+
+/* پر کردن خودکار مرورگر: رنگ سفید/زرد نگیرد */
+.field input:-webkit-autofill {
+    -webkit-text-fill-color: #ffffff;
+    box-shadow: 0 0 0 1000px rgba(70, 45, 150, 0.65) inset;
+    transition: background-color 9999s ease-out;
+}
+
+/* ---------- تیک‌ها، لینک‌ها، دکمه ---------- */
+.check,
+.check span {
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.auth-card a {
+    color: #d8c8ff;
+}
+
+.auth-switch {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.auth-btn {
+    border: none;
+    background: #ffffff;
+    color: #4320aa;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.auth-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.35);
+}
+
+/* کاربرانی که انیمیشن کم می‌خواهند: ویدیو نشان داده نشود */
+@media (prefers-reduced-motion: reduce) {
+    .auth-video {
+        display: none;
+    }
+}
+
 .auth-icon {
     width: 56px;
     height: 56px;
@@ -2287,7 +2638,7 @@ html {
 .auth-sub {
     margin-top: 4px;
     font-size: 13.5px;
-    color: #5b5670;
+    color: #ccbfff;
 }
 
 /* انتخاب کارجو / کارفرما */
@@ -2310,14 +2661,14 @@ html {
     justify-content: center;
     gap: 8px;
     border-radius: 13px;
-    color: #5b5670;
+    color: #584d8d;
     font-size: 13.5px;
     cursor: pointer;
     transition: 0.22s;
 }
 
 .role-switch label:hover {
-    background: rgba(122, 79, 216, 0.08);
+    background: rgba(122, 79, 216, 0.158);
 }
 
 .role-switch input {
@@ -2356,6 +2707,18 @@ html {
     text-align: right;
 }
 
+/* راست‌چین کردن فیلد ایمیل و شماره موبایل */
+.auth-form #identifier {
+    direction: rtl;
+    text-align: right;
+    padding-right: 45px;
+    padding-left: 15px;
+}
+
+.auth-form #identifier::placeholder {
+    text-align: right;
+}
+
 .field-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -2385,7 +2748,7 @@ html {
 }
 
 .field > input::placeholder {
-    color: #9993a5;
+    color: #c7c4cd;
 }
 
 .field > input:hover {
@@ -2406,7 +2769,7 @@ html {
     height: 20px;
     transform: translateY(-50%);
     fill: none;
-    stroke: #8a84a3;
+    stroke: #bdadff;
     stroke-width: 1.8;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -2484,7 +2847,7 @@ html {
     display: flex;
     align-items: center;
     gap: 10px;
-    color: #3d3858;
+    color: #afa1f9;
     font-size: 13px;
     line-height: 1.8;
     cursor: pointer;
@@ -2602,15 +2965,15 @@ html {
 }
 
 .auth-btn:hover svg {
-    transform: translateX(-4px);
+    transform: translateX(-6px);
 }
 
 /* لینک پایین کارت */
 .auth-switch {
     margin-top: 22px;
     padding-top: 18px;
-    border-top: 1px solid rgba(122, 79, 216, 0.16);
-    color: #4a4566;
+    border-top: 1px solid rgba(113, 53, 242, 0.327);
+    color: #c2b7ff;
     font-size: 13.5px;
 }
 
