@@ -3011,3 +3011,1775 @@ html {
     }
 }
 
+
+
+/* ===== Career Pages ===== */
+
+.career-page {
+    direction: rtl;
+    font-family: "IRANYekan", sans-serif;
+    background: #f7f6fb;
+    color: #252238;
+}
+
+.career-page * {
+    box-sizing: border-box;
+}
+
+.career-page button,
+.career-page input,
+.career-page select {
+    font-family: inherit;
+}
+
+.career-page #jobs-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 22px;
+    margin: 30px 0;
+}
+
+.career-job-card {
+    background: #fff;
+    border: 1px solid #eeeaf5;
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 5px 20px rgba(49, 30, 86, 0.05);
+    transition: 0.25s ease;
+}
+
+.career-job-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(49, 30, 86, 0.1);
+}
+
+.career-job-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.career-company-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: #eee8fb;
+    color: #6534bd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.career-favorite {
+    border: none;
+    background: #f7f4fc;
+    color: #777;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 23px;
+    transition: 0.2s;
+}
+
+.career-favorite:hover,
+.career-favorite.active {
+    color: #e34d76;
+    background: #fff0f4;
+}
+
+.career-job-card h3 {
+    font-size: 17px;
+    color: #29233b;
+    margin: 0 0 8px;
+}
+
+.career-company {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.career-job-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.career-job-info span {
+    background: #f6f3fb;
+    color: #65527f;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.career-salary {
+    color: #6534bd;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.career-details-button,
+.career-apply-button {
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 16px;
+    background: #6534bd;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.career-details-button:hover,
+.career-apply-button:hover {
+    background: #51269f;
+}
+
+.career-no-result {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 35px;
+    color: #888;
+    background: white;
+    border-radius: 15px;
+}
+
+/* Search and filters */
+
+.career-page #job-search,
+.career-page #job-type,
+.career-page #salary-sort {
+    border: 1px solid #e5dfef;
+    background: white;
+    border-radius: 10px;
+    padding: 12px 14px;
+    outline: none;
+    color: #332b43;
+    font-size: 13px;
+}
+
+.career-page #job-search:focus,
+.career-page #job-type:focus,
+.career-page #salary-sort:focus {
+    border-color: #6534bd;
+    box-shadow: 0 0 0 3px rgba(101, 52, 189, 0.1);
+}
+
+.career-page #reset-filters {
+    border: none;
+    background: #eee8f8;
+    color: #6534bd;
+    border-radius: 10px;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.career-page #job-count {
+    color: #777;
+    font-size: 14px;
+}
+
+/* Modal */
+
+.career-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(25, 18, 38, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.career-modal.active {
+    display: flex;
+}
+
+.career-modal-content {
+    width: 100%;
+    max-width: 550px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+}
+
+.career-modal-close {
+    position: absolute;
+    top: 12px;
+    left: 15px;
+    border: none;
+    background: #f3eff8;
+    color: #6534bd;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.career-modal-content h2 {
+    color: #6534bd;
+    font-size: 21px;
+    margin: 15px 0 22px;
+}
+
+.career-modal-content h3 {
+    font-size: 16px;
+    margin: 22px 0 10px;
+}
+
+.career-modal-content p {
+    color: #666;
+    line-height: 2;
+    font-size: 14px;
+    margin: 9px 0;
+}
+
+.career-modal-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.career-modal-content label {
+    font-size: 13px;
+    color: #514765;
+    margin-top: 8px;
+}
+
+.career-modal-content input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e5dfef;
+    border-radius: 9px;
+    outline: none;
+    font-size: 13px;
+}
+
+.career-modal-content input:focus {
+    border-color: #6534bd;
+}
+
+.career-modal-content input[type="file"] {
+    background: #faf9fc;
+}
+
+.career-modal-content .career-apply-button {
+    margin-top: 15px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .career-page #jobs-list {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .career-modal-content {
+        padding: 25px 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .career-job-card {
+        padding: 17px;
+    }
+
+    .career-job-card h3 {
+        font-size: 15px;
+    }
+
+    .career-job-info {
+        flex-direction: column;
+    }
+}
+
+/* =================================
+   Career Pages - JobFinder
+================================= */
+
+.career-page {
+    direction: rtl;
+    background: #f7f6fb;
+    color: #29233b;
+    font-family: "iranyeka", sans-serif;
+    margin: 0;
+}
+
+/* Header */
+
+.career-page .site-header {
+    width: 100%;
+    background: #fff;
+    box-shadow: 0 3px 18px rgba(40, 20, 80, 0.06);
+    position: relative;
+    z-index: 10;
+}
+
+.career-page .header-container {
+    width: 90%;
+    max-width: 1250px;
+    min-height: 78px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.career-page .logo {
+    color: #6534bd;
+    font-size: 25px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.career-page .main-nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.career-page .main-nav a {
+    color: #514968;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.career-page .main-nav a:hover {
+    color: #6534bd;
+}
+
+.career-page .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.career-page .header-actions a {
+    text-decoration: none;
+    padding: 10px 19px;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.career-page .login-link {
+    color: #6534bd;
+    border: 1px solid #6534bd;
+}
+
+.career-page .register-link {
+    background: #6534bd;
+    color: white;
+}
+
+/* Main container */
+
+.career-page .career-container {
+    width: 90%;
+    max-width: 1250px;
+    margin: 45px auto 70px;
+}
+
+/* Hero section */
+
+.career-page .career-hero {
+    background: linear-gradient(120deg, #eee8ff, #f8f5ff);
+    border-radius: 22px;
+    padding: 42px 45px;
+    margin-bottom: 25px;
+    border: 1px solid #e8defb;
+}
+
+.career-page .hero-label {
+    display: inline-block;
+    background: #fff;
+    color: #6534bd;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.career-page .career-hero h1 {
+    color: #30204e;
+    font-size: 30px;
+    font-weight: 800;
+    margin: 0 0 12px;
+    line-height: 1.8;
+}
+
+.career-page .career-hero p {
+    color: #746b84;
+    font-size: 14px;
+    line-height: 2.2;
+    margin: 0;
+}
+
+/* Search */
+
+.career-page .career-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    padding: 15px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(40, 20, 80, 0.04);
+    margin-bottom: 30px;
+}
+
+.career-page .career-search input {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    border: 1px solid #e8e2f0;
+    border-radius: 10px;
+    padding: 0 16px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.career-page .career-search input:focus {
+    border-color: #6534bd;
+    box-shadow: 0 0 0 3px rgba(101, 52, 189, 0.08);
+}
+
+.career-page .career-search button {
+    height: 48px;
+    padding: 0 25px;
+    border: none;
+    border-radius: 10px;
+    background: #6534bd;
+    color: white;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.career-page .career-search button:hover {
+    background: #51269f;
+}
+
+/* Content layout */
+
+.career-page .career-content {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+/* Filters */
+
+.career-page .career-filters {
+    background: white;
+    border: 1px solid #eeeaf5;
+    border-radius: 17px;
+    padding: 23px;
+    box-shadow: 0 5px 20px rgba(40, 20, 80, 0.04);
+}
+
+.career-page .career-filters h2 {
+    color: #33264c;
+    font-size: 17px;
+    margin: 0 0 25px;
+}
+
+.career-page .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.career-page .filter-group label {
+    color: #625a70;
+    font-size: 13px;
+}
+
+.career-page .filter-group select {
+    width: 100%;
+    height: 44px;
+    border: 1px solid #e8e2f0;
+    border-radius: 9px;
+    background: #fff;
+    color: #514968;
+    padding: 0 10px;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.career-page .filter-group select:focus {
+    border-color: #6534bd;
+}
+
+.career-page #reset-filters {
+    width: 100%;
+    height: 43px;
+    border: none;
+    border-radius: 9px;
+    background: #f0eafa;
+    color: #6534bd;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.career-page #reset-filters:hover {
+    background: #e5d9fa;
+}
+
+/* Jobs heading */
+
+.career-page .jobs-section {
+    min-width: 0;
+}
+
+.career-page .jobs-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.career-page .jobs-heading h2 {
+    color: #30204e;
+    font-size: 21px;
+    margin: 0 0 8px;
+}
+
+.career-page .jobs-heading p {
+    color: #898196;
+    font-size: 13px;
+    margin: 0;
+}
+
+.career-page #job-count {
+    color: #6534bd;
+    background: #eee8fa;
+    padding: 9px 13px;
+    border-radius: 9px;
+    white-space: nowrap;
+    font-size: 12px;
+}
+
+/* Jobs list */
+
+.career-page .jobs-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.career-page .career-job-card {
+    min-width: 0;
+    background: white;
+    border: 1px solid #eeeaf5;
+    border-radius: 17px;
+    padding: 21px;
+    box-shadow: 0 5px 20px rgba(40, 20, 80, 0.04);
+    transition: 0.25s;
+}
+
+.career-page .career-job-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(40, 20, 80, 0.09);
+}
+
+/* Empty message */
+
+.career-page .empty-message {
+    color: #827990;
+    background: white;
+    border-radius: 14px;
+    padding: 25px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Footer */
+
+.career-page .site-footer {
+    background: #29213b;
+    color: #eee8f8;
+    text-align: center;
+    padding: 23px;
+    font-size: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .career-page .career-content {
+        grid-template-columns: 1fr;
+    }
+
+    .career-page .career-filters {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .career-page .career-filters h2 {
+        grid-column: 1 / -1;
+    }
+
+    .career-page .filter-group {
+        margin: 0;
+    }
+
+    .career-page #reset-filters {
+        align-self: end;
+    }
+}
+
+@media (max-width: 650px) {
+    .career-page .header-container {
+        flex-wrap: wrap;
+        padding: 15px 0;
+    }
+
+    .career-page .main-nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .career-page .career-container {
+        width: 94%;
+        margin-top: 25px;
+    }
+
+    .career-page .career-hero {
+        padding: 27px 22px;
+    }
+
+    .career-page .career-hero h1 {
+        font-size: 23px;
+    }
+
+    .career-page .career-search {
+        flex-direction: column;
+    }
+
+    .career-page .career-search input,
+    .career-page .career-search button {
+        width: 100%;
+    }
+
+    .career-page .jobs-list {
+        grid-template-columns: 1fr;
+    }
+
+    .career-page .jobs-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .career-page .career-filters {
+        grid-template-columns: 1fr;
+    }
+}
+///////////////////////////////////////////////////
+
+/* =========================================
+   اصلاح نهایی و یکپارچه صفحه‌های ۱۱ رشته
+========================================= */
+
+/* رنگ اختصاصی هر رشته */
+.career-page {
+    --career-accent: #6534bd;
+    --career-soft: #f0eafa;
+    --career-border: #e8e1f2;
+
+    direction: rtl;
+    font-family: "iranyeka", Arial, sans-serif;
+    background: #f7f6fb;
+    color: #29233b;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+.career-page[data-category="programming"] {
+    --career-accent: #5267e8;
+    --career-soft: #eef0ff;
+    --career-border: #dfe4ff;
+}
+
+.career-page[data-category="marketing"] {
+    --career-accent: #ec7a32;
+    --career-soft: #fff1e7;
+    --career-border: #ffe2cc;
+}
+
+.career-page[data-category="design"] {
+    --career-accent: #d85898;
+    --career-soft: #fff0f6;
+    --career-border: #f8d9e8;
+}
+
+.career-page[data-category="finance"] {
+    --career-accent: #29945a;
+    --career-soft: #eaf8ef;
+    --career-border: #d4efde;
+}
+
+.career-page[data-category="engineering"] {
+    --career-accent: #58738e;
+    --career-soft: #edf2f6;
+    --career-border: #dce5ed;
+}
+
+.career-page[data-category="management"] {
+    --career-accent: #7953ce;
+    --career-soft: #f2edff;
+    --career-border: #e4d9fa;
+}
+
+.career-page[data-category="economics"] {
+    --career-accent: #c08a14;
+    --career-soft: #fff7df;
+    --career-border: #f5e9bb;
+}
+
+.career-page[data-category="architecture"] {
+    --career-accent: #a66c36;
+    --career-soft: #f8efe7;
+    --career-border: #ecddcd;
+}
+
+.career-page[data-category="education"] {
+    --career-accent: #159b91;
+    --career-soft: #e8f8f6;
+    --career-border: #d0efeb;
+}
+
+.career-page[data-category="photography"] {
+    --career-accent: #e15f50;
+    --career-soft: #fff0ee;
+    --career-border: #f8dcd7;
+}
+
+.career-page[data-category="other"] {
+    --career-accent: #727887;
+    --career-soft: #f0f1f4;
+    --career-border: #e0e2e8;
+}
+
+
+/* هدر */
+.career-page .site-header {
+    width: 100%;
+    background: #fff;
+    box-shadow: 0 3px 18px rgba(40, 20, 80, 0.06);
+    position: relative;
+    z-index: 10;
+}
+
+.career-page .header-container {
+    width: 90%;
+    max-width: 1250px;
+    min-height: 78px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.career-page .logo {
+    color: var(--career-accent);
+}
+
+.career-page .main-nav a:hover {
+    color: var(--career-accent);
+}
+
+.career-page .login-link {
+    color: var(--career-accent);
+    border-color: var(--career-accent);
+}
+
+.career-page .register-link {
+    background: var(--career-accent);
+}
+
+
+/* محتوای اصلی */
+.career-page .career-container {
+    width: 90%;
+    max-width: 1250px;
+    margin: 35px auto 65px;
+}
+
+
+/* بنر معرفی رشته */
+.career-page .career-hero {
+    background: linear-gradient(120deg, var(--career-soft), #fff);
+    border: 1px solid var(--career-border);
+    border-radius: 22px;
+    padding: 38px 42px;
+    margin-bottom: 22px;
+}
+
+.career-page .hero-label {
+    display: inline-block;
+    background: #fff;
+    color: var(--career-accent);
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.career-page .career-hero h1 {
+    color: #30204e;
+    font-size: 28px;
+    line-height: 1.8;
+    margin: 0 0 10px;
+}
+
+.career-page .career-hero p {
+    color: #746b84;
+    font-size: 14px;
+    line-height: 2.2;
+    margin: 0;
+}
+
+
+/* جستجو */
+.career-page .career-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #fff;
+    padding: 14px;
+    border: 1px solid var(--career-border);
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(40, 20, 80, 0.04);
+    margin-bottom: 25px;
+}
+
+.career-page .career-search input {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    border: 1px solid #e8e2f0;
+    border-radius: 10px;
+    padding: 0 16px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.career-page .career-search input:focus {
+    border-color: var(--career-accent);
+    box-shadow: 0 0 0 3px var(--career-soft);
+}
+
+.career-page .career-search button {
+    height: 48px;
+    padding: 0 25px;
+    border: none;
+    border-radius: 10px;
+    background: var(--career-accent);
+    color: #fff;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.career-page .career-search button:hover {
+    filter: brightness(0.9);
+}
+
+
+/* چیدمان فیلتر و لیست */
+.career-page .career-content {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+
+/* فیلترها */
+.career-page .career-filters {
+    position: sticky;
+    top: 20px;
+    background: #fff;
+    border: 1px solid var(--career-border);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 5px 20px rgba(40, 20, 80, 0.04);
+}
+
+.career-page .career-filters h2 {
+    color: #33264c;
+    font-size: 17px;
+    margin: 0 0 24px;
+}
+
+.career-page .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.career-page .filter-group label {
+    color: #625a70;
+    font-size: 13px;
+}
+
+.career-page .filter-group select {
+    width: 100%;
+    height: 44px;
+    border: 1px solid #e8e2f0;
+    border-radius: 9px;
+    background: #fff;
+    color: #514968;
+    padding: 0 10px;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.career-page .filter-group select:focus {
+    border-color: var(--career-accent);
+}
+
+.career-page #reset-filters {
+    width: 100%;
+    height: 43px;
+    border: none;
+    border-radius: 9px;
+    background: var(--career-soft);
+    color: var(--career-accent);
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.career-page #reset-filters:hover {
+    filter: brightness(0.96);
+}
+
+
+/* اصلاح تداخل استایل صفحه اصلی با صفحه رشته */
+.career-page .jobs-section {
+    grid-area: auto;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    overflow: visible;
+}
+
+
+/* عنوان لیست مشاغل */
+.career-page .jobs-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.career-page .jobs-heading h2 {
+    color: #30204e;
+    font-size: 20px;
+    margin: 0 0 8px;
+}
+
+.career-page .jobs-heading p {
+    color: #898196;
+    font-size: 13px;
+    margin: 0;
+}
+
+.career-page #job-count {
+    color: var(--career-accent);
+    background: var(--career-soft);
+    padding: 9px 13px;
+    border-radius: 9px;
+    white-space: nowrap;
+    font-size: 12px;
+}
+
+
+/* کارت‌های شغلی */
+.career-page #jobs-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 0;
+}
+
+.career-page .career-job-card {
+    min-width: 0;
+    padding: 21px;
+    background: #fff;
+    border: 1px solid var(--career-border);
+    border-top: 3px solid var(--career-accent);
+    border-radius: 17px;
+    box-shadow: 0 5px 20px rgba(40, 20, 80, 0.04);
+    transition: 0.25s;
+}
+
+.career-page .career-job-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(40, 20, 80, 0.09);
+}
+
+.career-page .career-job-card h3 {
+    font-size: 16px;
+    color: #29233b;
+    margin: 0 0 8px;
+}
+
+.career-page .career-job-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.career-page .career-company-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--career-soft);
+    color: var(--career-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+}
+
+.career-page .career-favorite {
+    border: none;
+    background: #f7f4fc;
+    color: #777;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 23px;
+}
+
+.career-page .career-favorite:hover,
+.career-page .career-favorite.active {
+    color: #e34d76;
+    background: #fff0f4;
+}
+
+.career-page .career-company {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.career-page .career-job-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.career-page .career-job-info span {
+    background: var(--career-soft);
+    color: #55496a;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.career-page .career-salary {
+    color: var(--career-accent);
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 16px;
+}
+
+.career-page .career-details-button,
+.career-page .career-apply-button {
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 16px;
+    background: var(--career-accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.career-page .career-details-button:hover,
+.career-page .career-apply-button:hover {
+    filter: brightness(0.88);
+}
+
+.career-page .career-no-result,
+.career-page .empty-message {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 25px;
+    color: #827990;
+    background: #fff;
+    border: 1px dashed var(--career-border);
+    border-radius: 14px;
+    font-size: 14px;
+}
+
+.career-page #empty-message[hidden],
+.career-page .career-job-card[hidden] {
+    display: none !important;
+}
+
+
+/* فوتر */
+.career-page .site-footer {
+    background: #29213b;
+    color: #eee8f8;
+    text-align: center;
+    padding: 23px;
+    font-size: 12px;
+}
+
+
+/* تبلت */
+@media (max-width: 900px) {
+    .career-page .career-content {
+        grid-template-columns: 1fr;
+    }
+
+    .career-page .career-filters {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .career-page .career-filters h2 {
+        grid-column: 1 / -1;
+    }
+
+    .career-page .filter-group {
+        margin: 0;
+    }
+
+    .career-page #reset-filters {
+        align-self: end;
+    }
+}
+
+
+/* موبایل */
+@media (max-width: 650px) {
+    .career-page .header-container {
+        flex-wrap: wrap;
+        padding: 15px 0;
+    }
+
+    .career-page .main-nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .career-page .career-container {
+        width: 94%;
+        margin-top: 25px;
+    }
+
+    .career-page .career-hero {
+        padding: 27px 22px;
+    }
+
+    .career-page .career-hero h1 {
+        font-size: 23px;
+    }
+
+    .career-page .career-search {
+        flex-direction: column;
+    }
+
+    .career-page .career-search input,
+    .career-page .career-search button {
+        width: 100%;
+    }
+
+    .career-page #jobs-list {
+        grid-template-columns: 1fr;
+    }
+
+    .career-page .jobs-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .career-page .career-filters {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .career-page .career-job-card {
+        padding: 17px;
+    }
+
+    .career-page .career-job-card h3 {
+        font-size: 15px;
+    }
+
+    .career-page .career-job-info {
+        flex-direction: column;
+    }
+}
+////////////////////////////////////////////
+
+/* =====================================
+   Programming & IT - اختصاصی
+===================================== */
+
+.career-page[data-category="programming"] {
+    --prog: #6534bd;
+    --prog-dark: #35166f;
+    --prog-light: #f0eaff;
+    --prog-line: #e7def6;
+    background: #f8f7fc;
+    color: #29233b;
+}
+
+/* هدر */
+.career-page[data-category="programming"] .career-header {
+    height: 78px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    box-shadow: 0 4px 20px rgba(50, 25, 100, .07);
+}
+
+.career-page[data-category="programming"] .career-logo {
+    direction: ltr;
+    color: var(--prog);
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.career-page[data-category="programming"] .career-logo span {
+    color: #a98bff;
+}
+
+.career-page[data-category="programming"] .career-back {
+    padding: 11px 20px;
+    color: var(--prog);
+    background: var(--prog-light);
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .25s;
+}
+
+.career-page[data-category="programming"] .career-back:hover {
+    background: var(--prog);
+    color: white;
+    transform: translateX(3px);
+}
+
+
+/* محتوای اصلی */
+.career-page[data-category="programming"] .career-container {
+    width: 90%;
+    max-width: 1250px;
+    margin: 35px auto 60px;
+}
+
+
+/* بنر معرفی رشته */
+.career-page[data-category="programming"] .career-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 290px;
+    padding: 40px 45px;
+    margin-bottom: 25px;
+    border-radius: 26px;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(255,255,255,.24), transparent 30%),
+        linear-gradient(120deg, #35166f, #6534bd 60%, #9870eb);
+    color: white;
+}
+
+.career-page[data-category="programming"] .career-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 750px;
+}
+
+.career-page[data-category="programming"] .career-eyebrow {
+    display: inline-block;
+    padding: 8px 15px;
+    margin-bottom: 17px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 20px;
+    background: rgba(255,255,255,.13);
+    color: white;
+    font-size: 12px;
+}
+
+.career-page[data-category="programming"] .career-hero h1 {
+    margin: 0 0 12px;
+    color: white;
+    font-size: 30px;
+    line-height: 1.8;
+    font-family: "iranyekabold";
+}
+
+.career-page[data-category="programming"] .career-hero p {
+    color: rgba(255,255,255,.86);
+    font-size: 14px;
+    line-height: 2.2;
+}
+
+.career-page[data-category="programming"] .career-stats {
+    display: flex;
+    gap: 35px;
+    margin-top: 25px;
+}
+
+.career-page[data-category="programming"] .career-stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.career-page[data-category="programming"] .career-stats strong {
+    color: white;
+    font-size: 23px;
+}
+
+.career-page[data-category="programming"] .career-stats span {
+    color: rgba(255,255,255,.75);
+    font-size: 12px;
+}
+
+.career-page[data-category="programming"] .career-hero-decoration {
+    font-size: 170px;
+    color: rgba(255,255,255,.12);
+    line-height: 1;
+}
+
+
+/* جستجو */
+.career-page[data-category="programming"] .career-search {
+    margin-bottom: 35px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.career-page[data-category="programming"] .career-search-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 15px;
+    border: 1px solid var(--prog-line);
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 7px 25px rgba(70,40,130,.07);
+}
+
+.career-page[data-category="programming"] .career-search-box > span {
+    color: var(--prog);
+    font-size: 27px;
+}
+
+.career-page[data-category="programming"] .career-search-box input {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #29233b;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.career-page[data-category="programming"] .career-search-box button {
+    height: 45px;
+    padding: 0 25px;
+    border: none;
+    border-radius: 12px;
+    background: var(--prog);
+    color: white;
+    font-family: inherit;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.career-page[data-category="programming"] .career-search-box button:hover {
+    background: #43208d;
+    transform: translateY(-2px);
+}
+
+
+/* بخش فرصت‌های شغلی */
+.career-page[data-category="programming"] .career-content {
+    display: block;
+    padding: 25px;
+    background: white;
+    border: 1px solid var(--prog-line);
+    border-radius: 23px;
+    box-shadow: 0 6px 25px rgba(70,40,130,.05);
+}
+
+.career-page[data-category="programming"] .career-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.career-page[data-category="programming"] .career-section-heading > div > span {
+    color: var(--prog);
+    font-size: 12px;
+}
+
+.career-page[data-category="programming"] .career-section-heading h2 {
+    margin-top: 7px;
+    color: #28213d;
+    font-size: 20px;
+}
+
+.career-page[data-category="programming"] #career-sort {
+    padding: 11px 14px;
+    border: 1px solid var(--prog-line);
+    border-radius: 11px;
+    background: #faf9fd;
+    color: #514968;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+}
+
+
+/* فیلترها */
+.career-page[data-category="programming"] .career-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.career-page[data-category="programming"] .career-filter {
+    padding: 10px 22px;
+    border: 1px solid var(--prog-line);
+    border-radius: 25px;
+    background: white;
+    color: #625a70;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.career-page[data-category="programming"] .career-filter:hover,
+.career-page[data-category="programming"] .career-filter.active {
+    background: var(--prog);
+    border-color: var(--prog);
+    color: white;
+    box-shadow: 0 5px 13px rgba(101,52,189,.2);
+}
+
+
+/* لیست کارت‌ها */
+.career-page[data-category="programming"] .career-jobs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+    margin: 0;
+    min-width: 0;
+}
+
+.career-page[data-category="programming"] .career-jobs > * {
+    min-width: 0;
+    padding: 22px;
+    background: linear-gradient(145deg, #fff, #faf8ff);
+    border: 1px solid var(--prog-line);
+    border-top: 3px solid var(--prog);
+    border-radius: 19px;
+    box-shadow: 0 4px 15px rgba(60,35,110,.04);
+    transition: .25s;
+}
+
+.career-page[data-category="programming"] .career-jobs > *:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(60,35,110,.11);
+}
+
+.career-page[data-category="programming"] .career-jobs h3 {
+    color: #30204e;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.career-page[data-category="programming"] .career-jobs p {
+    color: #777184;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.career-page[data-category="programming"] .career-jobs button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 10px;
+    background: var(--prog);
+    color: white;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.career-page[data-category="programming"] .career-jobs button:hover {
+    background: #43208d;
+}
+
+.career-page[data-category="programming"] .career-empty {
+    padding: 30px;
+    margin-top: 15px;
+    text-align: center;
+    background: var(--prog-light);
+    border-radius: 15px;
+    color: var(--prog);
+    font-size: 14px;
+}
+
+.career-page[data-category="programming"] .career-empty[hidden] {
+    display: none !important;
+}
+
+
+/* پنجره جزئیات شغل */
+.career-page[data-category="programming"] .career-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(25,12,48,.65);
+    backdrop-filter: blur(5px);
+}
+
+.career-page[data-category="programming"] .career-modal.active {
+    display: flex;
+}
+
+.career-page[data-category="programming"] .career-modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 550px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 35px;
+    border-radius: 23px;
+    background: white;
+    box-shadow: 0 20px 60px rgba(0,0,0,.2);
+}
+
+.career-page[data-category="programming"] .career-close {
+    position: absolute;
+    top: 12px;
+    left: 15px;
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 50%;
+    background: var(--prog-light);
+    color: var(--prog);
+    font-size: 24px;
+    cursor: pointer;
+}
+
+
+/* فوتر */
+.career-page[data-category="programming"] .career-footer {
+    padding: 30px 15px;
+    background: #21113f;
+    text-align: center;
+    color: rgba(255,255,255,.75);
+}
+
+.career-page[data-category="programming"] .career-footer a {
+    display: inline-block;
+    margin-bottom: 9px;
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.career-page[data-category="programming"] .career-footer p {
+    font-size: 12px;
+}
+
+
+/* واکنش‌گرا */
+@media (max-width: 800px) {
+    .career-page[data-category="programming"] .career-hero {
+        padding: 30px;
+    }
+
+    .career-page[data-category="programming"] .career-jobs {
+        grid-template-columns: 1fr;
+    }
+
+    .career-page[data-category="programming"] .career-hero-decoration {
+        font-size: 110px;
+    }
+}
+
+@media (max-width: 550px) {
+    .career-page[data-category="programming"] .career-container {
+        width: 94%;
+        margin-top: 20px;
+    }
+
+    .career-page[data-category="programming"] .career-header {
+        padding: 0 4%;
+    }
+
+    .career-page[data-category="programming"] .career-back {
+        font-size: 11px;
+        padding: 9px 12px;
+    }
+
+    .career-page[data-category="programming"] .career-hero {
+        min-height: auto;
+        padding: 25px 20px;
+    }
+
+    .career-page[data-category="programming"] .career-hero h1 {
+        font-size: 21px;
+    }
+
+    .career-page[data-category="programming"] .career-hero-decoration {
+        display: none;
+    }
+
+    .career-page[data-category="programming"] .career-stats {
+        gap: 20px;
+    }
+
+    .career-page[data-category="programming"] .career-search-box {
+        flex-wrap: wrap;
+    }
+
+    .career-page[data-category="programming"] .career-search-box input {
+        flex-basis: calc(100% - 50px);
+    }
+
+    .career-page[data-category="programming"] .career-search-box button {
+        width: 100%;
+    }
+
+    .career-page[data-category="programming"] .career-content {
+        padding: 17px;
+    }
+
+    .career-page[data-category="programming"] .career-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .career-page[data-category="programming"] .career-filters {
+        gap: 7px;
+    }
+
+    .career-page[data-category="programming"] .career-filter {
+        padding: 9px 15px;
+    }
+}
+/* اصلاح چیدمان بنر برنامه‌نویسی */
+
+.career-page[data-category="programming"] .career-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 14px;
+    min-height: 260px;
+    padding: 38px 45px;
+    text-align: right;
+}
+
+.career-page[data-category="programming"] .career-hero .hero-label {
+    display: inline-block;
+    margin: 0;
+}
+
+.career-page[data-category="programming"] .career-hero h1 {
+    display: block;
+    margin: 0;
+    line-height: 1.9;
+    font-size: 28px;
+}
+
+.career-page[data-category="programming"] .career-hero p {
+    display: block;
+    margin: 0;
+    max-width: 850px;
+    line-height: 2.2;
+    font-size: 14px;
+}
+
+@media (max-width: 550px) {
+    .career-page[data-category="programming"] .career-hero {
+        padding: 25px 20px;
+        min-height: 230px;
+    }
+
+    .career-page[data-category="programming"] .career-hero h1 {
+        font-size: 21px;
+    }
+}

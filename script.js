@@ -471,3 +471,705 @@ const goHome = () => setTimeout(() => (window.location.href = "index.html"), 110
         goHome();
     });
 })();
+//////////////////////////////////////////////////////////////////
+(() => {
+    // اطلاعات نمونه فرصت‌های شغلی
+    const careerData = {
+        programming: [
+            {
+                id: 1,
+                title: "برنامه‌نویس فرانت‌اند",
+                company: "شرکت داده‌پردازان",
+                city: "تهران",
+                type: "remote",
+                salary: 35000000,
+                salaryLabel: "۳۰ تا ۴۰ میلیون تومان",
+                description: "ما به دنبال برنامه‌نویس فرانت‌اند مسلط به HTML، CSS و JavaScript هستیم.",
+                skills: "HTML، CSS، JavaScript، React"
+            },
+            {
+                id: 2,
+                title: "برنامه‌نویس بک‌اند",
+                company: "توسعه وب نوین",
+                city: "اصفهان",
+                type: "onsite",
+                salary: 45000000,
+                salaryLabel: "۴۰ تا ۵۰ میلیون تومان",
+                description: "توسعه و نگهداری سرویس‌های سمت سرور و طراحی API.",
+                skills: "Node.js، Python، SQL"
+            },
+            {
+                id: 3,
+                title: "طراح و توسعه‌دهنده وب",
+                company: "استودیو دیجیتال",
+                city: "تهران",
+                type: "hybrid",
+                salary: 28000000,
+                salaryLabel: "۲۵ تا ۳۰ میلیون تومان",
+                description: "طراحی و پیاده‌سازی وب‌سایت‌های مدرن و واکنش‌گرا.",
+                skills: "HTML، CSS، JavaScript"
+            }
+        ],
+
+        marketing: [
+            {
+                id: 4,
+                title: "کارشناس دیجیتال مارکتینگ",
+                company: "آژانس تبلیغاتی آوا",
+                city: "تهران",
+                type: "hybrid",
+                salary: 30000000,
+                salaryLabel: "۲۵ تا ۳۵ میلیون تومان",
+                description: "برنامه‌ریزی و اجرای کمپین‌های بازاریابی دیجیتال.",
+                skills: "SEO، Google Ads، تحلیل داده"
+            },
+            {
+                id: 5,
+                title: "کارشناس تولید محتوا",
+                company: "رسانه خلاق",
+                city: "شیراز",
+                type: "remote",
+                salary: 22000000,
+                salaryLabel: "۲۰ تا ۲۵ میلیون تومان",
+                description: "تولید محتوای متنی و مدیریت محتوای شبکه‌های اجتماعی.",
+                skills: "تولید محتوا، نویسندگی، شبکه اجتماعی"
+            },
+            {
+                id: 6,
+                title: "کارشناس فروش",
+                company: "گروه تجاری سپهر",
+                city: "تهران",
+                type: "onsite",
+                salary: 25000000,
+                salaryLabel: "۲۰ تا ۳۰ میلیون تومان",
+                description: "ارتباط با مشتریان و پیگیری فرایند فروش.",
+                skills: "فروش، مذاکره، ارتباط با مشتری"
+            }
+        ],
+
+        design: [
+            {
+                id: 7,
+                title: "طراح گرافیک",
+                company: "استودیو رنگین",
+                city: "تهران",
+                type: "hybrid",
+                salary: 28000000,
+                salaryLabel: "۲۵ تا ۳۰ میلیون تومان",
+                description: "طراحی پوستر، بنر و محتوای بصری برای برندها.",
+                skills: "Photoshop، Illustrator"
+            },
+            {
+                id: 8,
+                title: "طراح UI/UX",
+                company: "فناوری آرتا",
+                city: "اصفهان",
+                type: "remote",
+                salary: 40000000,
+                salaryLabel: "۳۵ تا ۴۵ میلیون تومان",
+                description: "طراحی تجربه کاربری و رابط کاربری محصولات دیجیتال.",
+                skills: "Figma، UI، UX"
+            },
+            {
+                id: 9,
+                title: "طراح رابط کاربری",
+                company: "وب‌سازان",
+                city: "تهران",
+                type: "onsite",
+                salary: 32000000,
+                salaryLabel: "۳۰ تا ۳۵ میلیون تومان",
+                description: "طراحی صفحات وب و همکاری با تیم توسعه.",
+                skills: "Figma، طراحی وب"
+            }
+        ],
+
+        finance: [
+            {
+                id: 10,
+                title: "حسابدار",
+                company: "شرکت بازرگانی پارس",
+                city: "تهران",
+                type: "onsite",
+                salary: 27000000,
+                salaryLabel: "۲۵ تا ۳۰ میلیون تومان",
+                description: "ثبت اسناد مالی و تهیه گزارش‌های حسابداری.",
+                skills: "Excel، حسابداری، نرم‌افزار مالی"
+            },
+            {
+                id: 11,
+                title: "کارشناس مالی",
+                company: "مجموعه اقتصادی آریا",
+                city: "مشهد",
+                type: "hybrid",
+                salary: 35000000,
+                salaryLabel: "۳۰ تا ۴۰ میلیون تومان",
+                description: "تحلیل اطلاعات مالی و تهیه گزارش‌های مدیریتی.",
+                skills: "Excel، تحلیل مالی"
+            },
+            {
+                id: 12,
+                title: "کمک حسابدار",
+                company: "شرکت تجارت نو",
+                city: "شیراز",
+                type: "onsite",
+                salary: 18000000,
+                salaryLabel: "۱۵ تا ۲۰ میلیون تومان",
+                description: "کمک در ثبت اسناد و انجام امور روزانه حسابداری.",
+                skills: "Excel، حسابداری"
+            }
+        ],
+
+        engineering: [
+            {
+                id: 13,
+                title: "مهندس برق",
+                company: "صنایع الکترونیک",
+                city: "تهران",
+                type: "onsite",
+                salary: 38000000,
+                salaryLabel: "۳۵ تا ۴۰ میلیون تومان",
+                description: "طراحی و نظارت بر سیستم‌های الکتریکی.",
+                skills: "مدارهای الکتریکی، AutoCAD"
+            },
+            {
+                id: 14,
+                title: "مهندس مکانیک",
+                company: "صنعت گستر",
+                city: "تبریز",
+                type: "onsite",
+                salary: 42000000,
+                salaryLabel: "۴۰ تا ۴۵ میلیون تومان",
+                description: "طراحی قطعات و بررسی فرایندهای تولید.",
+                skills: "SolidWorks، طراحی صنعتی"
+            },
+            {
+                id: 15,
+                title: "کارشناس کنترل کیفیت",
+                company: "تولیدی پیشرو",
+                city: "اصفهان",
+                type: "hybrid",
+                salary: 30000000,
+                salaryLabel: "۲۵ تا ۳۵ میلیون تومان",
+                description: "بررسی کیفیت محصولات و تهیه گزارش‌های کنترل کیفیت.",
+                skills: "کنترل کیفیت، استانداردها"
+            }
+        ],
+
+        management: [
+            {
+                id: 16,
+                title: "کارشناس منابع انسانی",
+                company: "گروه کسب‌وکار آتیه",
+                city: "تهران",
+                type: "onsite",
+                salary: 30000000,
+                salaryLabel: "۲۵ تا ۳۵ میلیون تومان",
+                description: "مدیریت فرایند جذب نیرو و امور منابع انسانی.",
+                skills: "منابع انسانی، مصاحبه، ارتباطات"
+            },
+            {
+                id: 17,
+                title: "مدیر پروژه",
+                company: "شرکت راهکار نو",
+                city: "تهران",
+                type: "hybrid",
+                salary: 50000000,
+                salaryLabel: "۴۵ تا ۵۵ میلیون تومان",
+                description: "برنامه‌ریزی و مدیریت پروژه‌های سازمانی.",
+                skills: "مدیریت پروژه، برنامه‌ریزی"
+            }
+        ],
+
+        economics: [
+            {
+                id: 18,
+                title: "تحلیلگر اقتصادی",
+                company: "مرکز مطالعات اقتصادی",
+                city: "تهران",
+                type: "hybrid",
+                salary: 40000000,
+                salaryLabel: "۳۵ تا ۴۵ میلیون تومان",
+                description: "تحلیل داده‌های اقتصادی و تهیه گزارش‌های تخصصی.",
+                skills: "اقتصاد، Excel، تحلیل داده"
+            },
+            {
+                id: 19,
+                title: "کارشناس تحقیقات بازار",
+                company: "گروه مشاوره بازار",
+                city: "مشهد",
+                type: "remote",
+                salary: 28000000,
+                salaryLabel: "۲۵ تا ۳۰ میلیون تومان",
+                description: "بررسی بازار و تحلیل رفتار مصرف‌کنندگان.",
+                skills: "تحقیقات بازار، تحلیل داده"
+            }
+        ],
+
+        architecture: [
+            {
+                id: 20,
+                title: "مهندس معمار",
+                company: "دفتر معماری طرح نو",
+                city: "تهران",
+                type: "onsite",
+                salary: 35000000,
+                salaryLabel: "۳۰ تا ۴۰ میلیون تومان",
+                description: "طراحی نقشه‌ها و ارائه طرح‌های معماری.",
+                skills: "AutoCAD، Revit، طراحی"
+            },
+            {
+                id: 21,
+                title: "طراح داخلی",
+                company: "استودیو فضا",
+                city: "اصفهان",
+                type: "hybrid",
+                salary: 30000000,
+                salaryLabel: "۲۵ تا ۳۵ میلیون تومان",
+                description: "طراحی دکوراسیون داخلی فضاهای مسکونی و تجاری.",
+                skills: "3D Max، AutoCAD"
+            }
+        ],
+
+        education: [
+            {
+                id: 22,
+                title: "مدرس زبان انگلیسی",
+                company: "آموزشگاه دانش",
+                city: "تهران",
+                type: "hybrid",
+                salary: 22000000,
+                salaryLabel: "۲۰ تا ۲۵ میلیون تومان",
+                description: "تدریس زبان انگلیسی به زبان‌آموزان.",
+                skills: "زبان انگلیسی، تدریس"
+            },
+            {
+                id: 23,
+                title: "کارشناس آموزش",
+                company: "موسسه آموزشی فردا",
+                city: "شیراز",
+                type: "onsite",
+                salary: 25000000,
+                salaryLabel: "۲۰ تا ۳۰ میلیون تومان",
+                description: "برنامه‌ریزی دوره‌های آموزشی و ارزیابی عملکرد.",
+                skills: "آموزش، برنامه‌ریزی"
+            }
+        ],
+
+        photography: [
+            {
+                id: 24,
+                title: "عکاس تبلیغاتی",
+                company: "استودیو تصویر",
+                city: "تهران",
+                type: "onsite",
+                salary: 30000000,
+                salaryLabel: "۲۵ تا ۳۵ میلیون تومان",
+                description: "عکاسی از محصولات و آماده‌سازی تصاویر تبلیغاتی.",
+                skills: "عکاسی، نورپردازی، Photoshop"
+            },
+            {
+                id: 25,
+                title: "تدوینگر ویدئو",
+                company: "رسانه تصویر نو",
+                city: "اصفهان",
+                type: "remote",
+                salary: 28000000,
+                salaryLabel: "۲۵ تا ۳۰ میلیون تومان",
+                description: "تدوین ویدئوهای تبلیغاتی و محتوای شبکه‌های اجتماعی.",
+                skills: "Premiere، After Effects"
+            }
+        ],
+
+        other: [
+            {
+                id: 26,
+                title: "کارشناس پشتیبانی",
+                company: "شرکت ارتباط نو",
+                city: "تهران",
+                type: "onsite",
+                salary: 20000000,
+                salaryLabel: "۱۸ تا ۲۲ میلیون تومان",
+                description: "پاسخ‌گویی به مشتریان و پیگیری درخواست‌های پشتیبانی.",
+                skills: "ارتباط با مشتری، حل مسئله"
+            },
+            {
+                id: 27,
+                title: "منشی و مسئول دفتر",
+                company: "مجموعه اداری پارس",
+                city: "مشهد",
+                type: "onsite",
+                salary: 18000000,
+                salaryLabel: "۱۵ تا ۲۰ میلیون تومان",
+                description: "انجام امور اداری و هماهنگی جلسات.",
+                skills: "Word، Excel، امور اداری"
+            }
+        ]
+    };
+
+    // عناصر صفحه
+    const page = document.querySelector('[data-page="career"]');
+
+    if (!page) return;
+
+    const category = page.dataset.category;
+    const jobsList = document.getElementById("jobs-list");
+    const searchInput = document.getElementById("job-search");
+     const searchButton = document.getElementById("search-btn");
+    const jobType = document.getElementById("job-type");
+    const salarySort = document.getElementById("salary-sort");
+    const resetButton = document.getElementById("reset-filters");
+    const jobCount = document.getElementById("job-count");
+    const emptyMessage = document.getElementById("empty-message");
+   
+    if (!jobsList) return;
+
+    const jobs = careerData[category] || [];
+    const favorites = new Set(
+        JSON.parse(localStorage.getItem("careerFavorites") || "[]")
+    );
+
+    // ساخت پنجره جزئیات و درخواست شغل
+    const modal = document.createElement("div");
+    modal.className = "career-modal";
+    modal.innerHTML = `
+        <div class="career-modal-content">
+            <button class="career-modal-close" type="button">×</button>
+            <div id="career-modal-body"></div>
+        </div>
+    `;
+    document.body.appendChild(modal);
+
+    const modalBody = modal.querySelector("#career-modal-body");
+
+    function openModal(content) {
+        modalBody.innerHTML = content;
+        modal.classList.add("active");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+        modal.classList.remove("active");
+        document.body.style.overflow = "";
+    }
+
+    modal.querySelector(".career-modal-close").addEventListener("click", closeModal);
+
+    modal.addEventListener("click", (event) => {
+        if (event.target === modal) closeModal();
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeModal();
+    });
+
+    // نوع همکاری به فارسی
+    function getTypeName(type) {
+        const types = {
+            onsite: "حضوری",
+            remote: "دورکاری",
+            hybrid: "ترکیبی"
+        };
+
+        return types[type] || type;
+    }
+
+    // نمایش کارت‌های شغلی
+    function renderJobs(list) {
+        jobsList.innerHTML = "";
+
+        if (jobCount) {
+            jobCount.textContent = `${list.length} فرصت شغلی پیدا شد`;
+        }
+
+        if (emptyMessage) {
+            emptyMessage.style.display = list.length ? "none" : "block";
+        }
+
+        if (!list.length) {
+            jobsList.innerHTML = `
+                <div class="career-no-result">
+                    <p>متأسفانه شغلی با این مشخصات پیدا نشد.</p>
+                </div>
+            `;
+            return;
+        }
+
+        list.forEach((job) => {
+            const isFavorite = favorites.has(job.id);
+
+            const card = document.createElement("article");
+            card.className = "career-job-card";
+
+            card.innerHTML = `
+                <div class="career-job-top">
+                    <div class="career-company-icon">J</div>
+
+                    <button
+                        class="career-favorite ${isFavorite ? "active" : ""}"
+                        type="button"
+                        data-favorite="${job.id}"
+                        aria-label="افزودن به علاقه‌مندی‌ها"
+                    >
+                        ${isFavorite ? "♥" : "♡"}
+                    </button>
+                </div>
+
+                <h3>${job.title}</h3>
+                <p class="career-company">${job.company}</p>
+
+                <div class="career-job-info">
+                    <span>📍 ${job.city}</span>
+                    <span>💼 ${getTypeName(job.type)}</span>
+                </div>
+
+                <p class="career-salary">
+                    حقوق: ${job.salaryLabel}
+                </p>
+
+                <button
+                    class="career-details-button"
+                    type="button"
+                    data-details="${job.id}"
+                >
+                    مشاهده جزئیات و درخواست
+                </button>
+            `;
+
+            jobsList.appendChild(card);
+        });
+    }
+
+    // جست‌وجو و فیلتر
+    function filterJobs() {
+        const searchText = searchInput
+            ? searchInput.value.trim().toLowerCase()
+            : "";
+
+        const selectedType = jobType ? jobType.value : "all";
+        const selectedSort = salarySort ? salarySort.value : "default";
+
+        let filteredJobs = jobs.filter((job) => {
+            const searchableText = `
+                ${job.title}
+                ${job.company}
+                ${job.city}
+                ${job.skills}
+            `.toLowerCase();
+
+            const matchesSearch = searchableText.includes(searchText);
+
+            const matchesType =
+                selectedType === "all" ||
+                selectedType === "" ||
+                job.type === selectedType;
+
+            return matchesSearch && matchesType;
+        });
+
+        if (selectedSort === "low") {
+    filteredJobs.sort((a, b) => a.salary - b.salary);
+}
+
+if (selectedSort === "high") {
+    filteredJobs.sort((a, b) => b.salary - a.salary);
+}
+
+        renderJobs(filteredJobs);
+    }
+
+    // ذخیره و حذف علاقه‌مندی
+    function toggleFavorite(id) {
+        if (favorites.has(id)) {
+            favorites.delete(id);
+        } else {
+            favorites.add(id);
+        }
+
+        localStorage.setItem(
+            "careerFavorites",
+            JSON.stringify([...favorites])
+        );
+
+        filterJobs();
+    }
+
+    // نمایش جزئیات شغل
+    function showJobDetails(id) {
+        const job = jobs.find((item) => item.id === id);
+
+        if (!job) return;
+
+        openModal(`
+            <h2>${job.title}</h2>
+
+            <p><strong>شرکت:</strong> ${job.company}</p>
+            <p><strong>شهر:</strong> ${job.city}</p>
+            <p><strong>نوع همکاری:</strong> ${getTypeName(job.type)}</p>
+            <p><strong>حقوق:</strong> ${job.salaryLabel}</p>
+
+            <h3>درباره موقعیت شغلی</h3>
+            <p>${job.description}</p>
+
+            <h3>مهارت‌های مورد نیاز</h3>
+            <p>${job.skills}</p>
+
+            <button
+                class="career-apply-button"
+                type="button"
+                data-apply="${job.id}"
+            >
+                ارسال درخواست همکاری
+            </button>
+        `);
+    }
+
+    // فرم درخواست همکاری
+    function showApplyForm(id) {
+        const job = jobs.find((item) => item.id === id);
+
+        if (!job) return;
+
+        modalBody.innerHTML = `
+            <h2>درخواست همکاری</h2>
+            <p>ارسال درخواست برای موقعیت شغلی: ${job.title}</p>
+
+            <form id="career-apply-form">
+                <label>نام و نام خانوادگی</label>
+                <input
+                    type="text"
+                    name="fullName"
+                    placeholder="نام خود را وارد کنید"
+                    required
+                >
+
+                <label>شماره تماس</label>
+                <input
+                    type="tel"
+                    name="phone"
+                    placeholder="09xxxxxxxxx"
+                    pattern="09[0-9]{9}"
+                    required
+                >
+
+                <label>ایمیل</label>
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="example@email.com"
+                    required
+                >
+
+                <label>ارسال رزومه</label>
+                <input
+                    type="file"
+                    name="resume"
+                    accept=".pdf,.doc,.docx"
+                    required
+                >
+
+                <label>زمان پیشنهادی برای مصاحبه</label>
+                <input
+                    type="datetime-local"
+                    name="interview"
+                    required
+                >
+
+                <button type="submit" class="career-apply-button">
+                    ثبت درخواست
+                </button>
+            </form>
+        `;
+
+        const form = modalBody.querySelector("#career-apply-form");
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const formData = new FormData(form);
+            const fullName = formData.get("fullName");
+
+            alert(
+                `درخواست شما برای شغل ${job.title} ثبت آزمایشی شد.\n` +
+                `نام متقاضی: ${fullName}`
+            );
+
+            closeModal();
+            form.reset();
+        });
+    }
+
+    // مدیریت کلیک‌ها
+    jobsList.addEventListener("click", (event) => {
+        const favoriteButton = event.target.closest("[data-favorite]");
+        const detailsButton = event.target.closest("[data-details]");
+
+        if (favoriteButton) {
+            toggleFavorite(Number(favoriteButton.dataset.favorite));
+        }
+
+        if (detailsButton) {
+            showJobDetails(Number(detailsButton.dataset.details));
+        }
+    });
+
+    modalBody.addEventListener("click", (event) => {
+        const applyButton = event.target.closest("[data-apply]");
+
+        if (applyButton) {
+            showApplyForm(Number(applyButton.dataset.apply));
+        }
+    });
+
+    // اتصال فیلترها
+    if (searchInput) {
+        searchInput.addEventListener("input", filterJobs);
+    }
+    if (searchButton) {
+    searchButton.addEventListener("click", filterJobs);
+    }
+    if (jobType) {
+        jobType.addEventListener("change", filterJobs);
+    }
+
+    if (salarySort) {
+        salarySort.addEventListener("change", filterJobs);
+    }
+
+    if (resetButton) {
+        resetButton.addEventListener("click", () => {
+            if (searchInput) searchInput.value = "";
+            if (jobType) jobType.value = "all";
+            if (salarySort) salarySort.value = "default";
+
+            filterJobs();
+        });
+    }
+
+    // نمایش اولیه آگهی‌ها
+    renderJobs(jobs);
+})();
+
+const categoryPages = {
+    "برنامه نویسی و IT": "programming.html",
+    "بازاریابی و فروش": "marketing.html",
+    "طراحی و گرافیک": "design.html",
+    "مالی و حسابداری": "finance.html",
+    "مهندسی": "engineering.html",
+    "مدیریت و منابع انسانی": "management.html",
+    "اقتصاد و مدیریت": "economics.html"
+};
+
+document.querySelectorAll(".category").forEach(card => {
+    const title = card.querySelector("p")?.textContent
+        .trim().replace(/\s+/g, " ");
+
+    card.style.cursor = "pointer";
+
+    card.addEventListener("click", () => {
+        const page = categoryPages[title];
+
+        if (page) {
+            window.location.href = page;
+        }
+    });
+});
