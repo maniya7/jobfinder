@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فرصت‌های شغلی معماری و عمران | JobFinder</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body class="career-page" data-page="career" data-category="architecture">
+
+    <header class="site-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">JobFinder</a>
+
+            <nav class="main-nav">
+                <a href="index.html">صفحه اصلی</a>
+                <a href="index.html#categories">دسته‌بندی مشاغل</a>
+                <a href="index.html#about">درباره ما</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="login.html" class="login-link">ورود</a>
+                <a href="register.html" class="register-link">ثبت‌نام</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="career-container">
+
+        <section class="career-hero">
+            <span class="hero-label">فرصت‌های شغلی</span>
+            <h1>استخدام در معماری و عمران</h1>
+            <p>
+                جدیدترین فرصت‌های شغلی معماری، طراحی داخلی،
+                مهندسی عمران و نظارت بر پروژه‌های ساختمانی را پیدا کن.
+            </p>
+        </section>
+
+        <section class="career-search">
+            <input
+                type="text"
+                id="job-search"
+                placeholder="عنوان شغلی، نام شرکت یا مهارت موردنظر..."
+            >
+
+            <button type="button" id="search-btn">
+                جستجوی شغل
+            </button>
+        </section>
+
+        <section class="career-content">
+
+            <aside class="career-filters">
+                <h2>فیلتر فرصت‌های شغلی</h2>
+
+                <div class="filter-group">
+                    <label for="job-type">نوع همکاری</label>
+                    <select id="job-type">
+                        <option value="all">همه موارد</option>
+                        <option value="onsite">حضوری</option>
+                        <option value="remote">دورکاری</option>
+                        <option value="hybrid">ترکیبی</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="salary-sort">مرتب‌سازی حقوق</label>
+                    <select id="salary-sort">
+                        <option value="default">پیش‌فرض</option>
+                        <option value="high">بیشترین حقوق</option>
+                        <option value="low">کمترین حقوق</option>
+                    </select>
+                </div>
+
+                <button type="button" id="reset-filters">
+                    حذف فیلترها
+                </button>
+            </aside>
+
+            <section class="jobs-section">
+
+                <div class="jobs-heading">
+                    <div>
+                        <h2>فرصت‌های شغلی معماری و عمران</h2>
+                        <p>موقعیت‌های شغلی متناسب با مهارت‌های تو</p>
+                    </div>
+
+                    <span id="job-count">۰ فرصت شغلی</span>
+                </div>
+
+                <div id="jobs-list" class="jobs-list">
+                    <!-- کارت‌های شغلی با JavaScript ساخته می‌شوند -->
+                </div>
+
+                <p id="empty-message" class="empty-message" hidden>
+                    فرصت شغلی مطابق جستجوی شما پیدا نشد.
+                </p>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>تمام حقوق برای JobFinder محفوظ است.</p>
+    </footer>
+
+</body>
+</html>
