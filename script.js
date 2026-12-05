@@ -45,6 +45,15 @@ function makeSelect(select) {
     trigger.setAttribute("role", "combobox");
     trigger.setAttribute("aria-expanded", "false");
 
+    const icon = select.parentNode.querySelector("svg");
+
+    if (icon) {
+        trigger.appendChild(icon.cloneNode(true));
+    }
+
+    const selectedText = document.createElement("span");
+    trigger.appendChild(selectedText);
+
     const list = document.createElement("ul");
     list.className = "cselect-list";
     list.setAttribute("role", "listbox");
@@ -129,7 +138,9 @@ function makeSelect(select) {
     sync();
 }
 
-document.querySelectorAll(".job-search select, .jb-searchbar select").forEach(makeSelect);
+document.querySelectorAll(
+    ".job-search select, .jb-searchbar select, .jb-search-panel select"
+).forEach(makeSelect);
 
 
 /* ===== ۳) جستجوی صفحه اصلی: بردن کاربر به صفحه مشاغل با همان فیلترها ===== */
@@ -164,7 +175,7 @@ document.querySelectorAll(".job-search select, .jb-searchbar select").forEach(ma
     const query = document.getElementById("jbQuery");
     const minInput = document.getElementById("jbMin");
     const maxInput = document.getElementById("jbMax");
-    const citySelect = document.getElementById("jbCity");
+    const citySelect = document.getElementById("jobCity");
     const count = document.getElementById("jbCount");
     const empty = document.getElementById("jbEmpty");
     const grid = document.querySelector(".jb-grid");
@@ -204,7 +215,7 @@ document.querySelectorAll(".job-search select, .jb-searchbar select").forEach(ma
                 groups.every(([group, values]) => !values.length || values.includes(card.dataset[group])) &&
                 salary >= min && salary <= max &&
                 matchCity(card, city, cityLabel) &&
-                (!word || norm(card.textContent).includes(word));
+                (!word || norm(card.querySelector(".jb-role").textContent).includes(word));
 
             card.hidden = !ok;
             if (ok) shown++;
@@ -217,6 +228,10 @@ document.querySelectorAll(".job-search select, .jb-searchbar select").forEach(ma
     form.addEventListener("input", apply);
     if (query) query.addEventListener("input", apply);
     if (citySelect) citySelect.addEventListener("change", apply);
+
+    // دکمه‌ی جستجو و کلید Enter
+    document.getElementById("jbSearchBtn")?.addEventListener("click", apply);
+    query?.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); apply(); } });
 
     // دکمه‌ی بازنشانی: فیلترها + کلمه + شهر
     form.addEventListener("reset", () => {
@@ -245,6 +260,45 @@ document.querySelectorAll(".job-search select, .jb-searchbar select").forEach(ma
         citySelect.value = params.get("city");
         citySelect.dispatchEvent(new Event("cs-sync"));
     }
+
+    // فیلترهای کناری: هر گروه با کلیک روی عنوان (فلش) باز و بسته می‌شود
+    form.querySelectorAll(".jb-group").forEach((group) => {
+        const title = group.querySelector("h3");
+        if (!title) return;
+
+        const badge = document.createElement("span");
+        badge.className = "jb-badge";
+        title.appendChild(badge);
+
+        const updateBadge = () => {
+            const n = group.querySelectorAll("input:checked").length;
+            badge.textContent = n ? n.toLocaleString("fa-IR") : "";
+            badge.hidden = !n;
+        };
+
+        const setOpen = (open) => {
+            group.classList.toggle("is-open", open);
+            title.setAttribute("aria-expanded", String(open));
+        };
+
+        group.classList.add("is-collapsible");
+        title.tabIndex = 0;
+        title.setAttribute("role", "button");
+
+        title.addEventListener("click", () => setOpen(!group.classList.contains("is-open")));
+        title.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setOpen(!group.classList.contains("is-open"));
+            }
+        });
+
+        form.addEventListener("change", updateBadge);
+        form.addEventListener("reset", () => setTimeout(updateBadge));
+
+        updateBadge();
+        setOpen(group.querySelector("input:checked") !== null);   // اگر از لینک تیک خورده بود، باز بماند
+    });
 
     // نمای کارتی / لیستی (اگر دکمه‌هایش توی HTML هست)
     document.querySelectorAll(".jb-view button").forEach((btn) =>
@@ -1173,3 +1227,125 @@ document.querySelectorAll(".category").forEach(card => {
         }
     });
 });
+
+/* جستجو و فیلتر دسته‌ی صفحه مقالات (articles.html) */
+(function () {
+    "use strict";
+
+    var input = document.getElementById("arQuery");
+    var btn   = document.getElementById("arSearchBtn");
+    var count = document.getElementById("arCount");
+    var title = document.getElementById("arTitle");
+    var empty = document.getElementById("arEmpty");
+    var head  = document.querySelector(".ar-head");
+    var chips = Array.prototype.slice.call(document.querySelectorAll(".ar-chip"));
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".ar-card"));
+
+    if (!input || !cards.length) return;
+
+    var category = "all";
+
+    function normalize(s) {
+        return (s || "")
+            .replace(/ي/g, "ی")
+            .replace(/ك/g, "ک")
+            .replace(/\u200c/g, " ")
+            .replace(/\s+/g, " ")
+            .trim()
+            .toLowerCase();
+    }
+
+    function toFa(n) {
+        return String(n).replace(/\d/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[d]; });
+    }
+
+    var index = cards.map(function (el) {
+        return { el: el, cat: el.dataset.cat, text: normalize(el.textContent) };
+    });
+
+    function apply() {
+        var words = normalize(input.value).split(" ").filter(Boolean);
+        var shown = 0;
+
+        index.forEach(function (item) {
+            var ok = (category === "all" || item.cat === category) &&
+                     words.every(function (w) { return item.text.indexOf(w) !== -1; });
+            item.el.hidden = !ok;
+            if (ok) shown++;
+        });
+
+        var active = chips.filter(function (c) { return c.dataset.cat === category; })[0];
+        if (title) {
+            title.textContent = category === "all"
+                ? "جدیدترین مقالات"
+                : "مقاله‌های " + active.querySelector(".ar-chip-t").textContent;
+        }
+        if (count) count.textContent = toFa(shown) + " مقاله";
+        if (empty) empty.hidden = shown !== 0;
+    }
+
+    input.addEventListener("input", apply);
+    input.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); apply(); }
+    });
+    if (btn) btn.addEventListener("click", apply);
+
+    chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+            category = chip.dataset.cat;
+            chips.forEach(function (c) { c.classList.toggle("is-on", c === chip); });
+            apply();
+            if (head && head.scrollIntoView) head.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+    });
+
+    apply();
+})();
+
+
+/* article.js — فهرست مطالب صفحه‌ی مقاله: اسکرول نرم و برجسته شدن بخش فعلی */
+(function () {
+    "use strict";
+
+    var links = Array.prototype.slice.call(document.querySelectorAll(".art-toc a"));
+    var sections = links
+        .map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); })
+        .filter(Boolean);
+
+    if (!links.length || !sections.length) return;
+
+    function setActive(id) {
+        links.forEach(function (a) {
+            a.classList.toggle("is-active", a.getAttribute("href") === "#" + id);
+        });
+    }
+
+    links.forEach(function (a) {
+        a.addEventListener("click", function (e) {
+            var target = document.getElementById(a.getAttribute("href").slice(1));
+            if (!target) return;
+            e.preventDefault();
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+            history.replaceState(null, "", a.getAttribute("href"));
+            setActive(target.id);
+        });
+    });
+
+    function onScroll() {
+        var current = sections[0].id;
+        var line = window.innerHeight * 0.3;
+
+        sections.forEach(function (s) {
+            if (s.getBoundingClientRect().top <= line) current = s.id;
+        });
+
+        if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) {
+            current = sections[sections.length - 1].id;
+        }
+        setActive(current);
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    onScroll();
+})();
