@@ -2768,6 +2768,323 @@ html {
     stroke-linejoin: round;
 }
 
+/* ===== register-steps.css — بعد از auth-bg.css لود شود ===== */
+/* ===== register-steps.css — بعد از style.css / auth.css / auth-bg.css لود شود ===== */
+
+/* نوار مرحله‌ها (داخل کادر) */
+/* ===== register-steps.css — بعد از style.css / auth.css / auth-bg.css لود شود ===== */
+
+/* نوار مرحله‌ها (داخل کادر) */
+.reg-steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 0 0 24px;
+    padding: 0;
+    text-align: right;
+}
+
+.reg-step { display: flex; flex-direction: column; gap: 8px; }
+
+.reg-bar {
+    display: block;
+    height: 6px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.25);
+    overflow: hidden;
+}
+
+.reg-bar i {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 6px;
+    background: #ffffff;
+    transition: width 0.4s ease;
+}
+
+.reg-step.is-active .reg-bar i,
+.reg-step.is-done .reg-bar i { width: 100%; }
+
+.reg-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 12.5px;
+    transition: color 0.3s ease;
+}
+
+.reg-label b {
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    font-weight: 400;
+    font-size: 11px;
+}
+
+.reg-label em { font-style: normal; }
+
+.reg-step.is-active .reg-label,
+.reg-step.is-done .reg-label { color: #ffffff; }
+
+.reg-step.is-active .reg-label b,
+.reg-step.is-done .reg-label b { background: #ffffff; color: #4320aa; }
+
+/* پنل‌ها */
+.reg-pane,
+.reg-group { display: flex; flex-direction: column; gap: 14px; }
+
+.reg-pane[hidden],
+.reg-group[hidden] { display: none; }
+
+.reg-pane:not([hidden]) { animation: auth-rise 0.35s ease both; }
+
+/* منوی کشویی هم‌شکل اینپوت‌ها */
+.field > select {
+    width: 100%;
+    height: 52px;
+    padding: 0 46px 0 40px;
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    border-radius: 15px;
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 14px center;
+    background-size: 16px;
+}
+
+.field > select:focus {
+    border-color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.22);
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.14);
+}
+
+.field > select option { color: #17143b; background: #ffffff; }
+
+.field.is-invalid > select {
+    border-color: #ff8fa3;
+    box-shadow: 0 0 0 4px rgba(255, 143, 163, 0.2);
+}
+
+/* راست‌چین بودن فیلدهای موبایل، ایمیل و وب‌سایت */
+.auth-form #mobile,
+.auth-form #email,
+.auth-form #website { direction: rtl; text-align: right; }
+
+/* خطاها و پیام‌ها: روشن و خوانا روی کادر شیشه‌ای */
+.auth-card .field-error { color: #ffd0d8; }
+
+.auth-card .form-msg.is-error {
+    background: rgba(255, 255, 255, 0.92);
+    color: #a8182b;
+}
+
+.auth-card .form-msg.is-ok {
+    background: rgba(255, 255, 255, 0.92);
+    color: #1f6f3f;
+}
+
+.field.is-invalid > input {
+    border-color: #ff8fa3;
+    box-shadow: 0 0 0 4px rgba(255, 143, 163, 0.2);
+}
+
+/* دکمه‌ها */
+.btn-row { display: flex; gap: 10px; }
+.btn-row .auth-btn { margin-top: 4px; }
+.btn-row .auth-btn[type="submit"] { flex: 1; }
+
+.auth-btn.ghost {
+    padding: 0 22px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+    box-shadow: none;
+}
+
+.auth-btn.ghost:hover {
+    background: rgba(255, 255, 255, 0.26);
+    box-shadow: none;
+}
+
+
+/* ===== چشم رمز: چشم خط‌خورده = رمز پنهان، چشم باز = رمز نمایان ===== */
+.auth-form .eye .eye-open { display: none; }
+.auth-form .eye .eye-off  { display: block; }
+.auth-form .eye.is-on .eye-open { display: block; }
+.auth-form .eye.is-on .eye-off  { display: none; }
+
+/* ===== منوی کشویی شیشه‌ای ===== */
+.gsel { position: relative; }
+
+.gsel-native { display: none !important; }
+
+.gsel-btn {
+    position: relative;
+    width: 100%;
+    height: 52px;
+    padding: 0 46px 0 42px;
+    display: flex;
+    align-items: center;
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    text-align: right;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.gsel-btn span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.gsel-btn.is-placeholder { color: rgba(255, 255, 255, 0.72); }
+
+.gsel-btn::after {
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    margin-top: -8px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: transform 0.25s ease;
+}
+
+.gsel.is-open .gsel-btn::after { transform: rotate(180deg); }
+
+.gsel-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+.gsel-btn:focus-visible,
+.gsel.is-open .gsel-btn {
+    outline: none;
+    border-color: #ffffff;
+    background: rgba(255, 255, 255, 0.22);
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.14);
+}
+
+.field.is-invalid .gsel-btn {
+    border-color: #ff8fa3;
+    box-shadow: 0 0 0 4px rgba(255, 143, 163, 0.2);
+}
+
+/* پنل شیشه‌ای */
+.gsel-list {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    left: 0;
+    z-index: 60;
+    padding: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 18px;
+    background: linear-gradient(160deg, rgb(159, 72, 246), rgba(28, 14, 78, 0.9));
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    backdrop-filter: blur(22px) saturate(160%);
+    box-shadow: 0 24px 60px rgba(8, 4, 32, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+    text-align: right;
+    animation: gsel-pop 0.18s ease;
+}
+
+.gsel-list[hidden] { display: none; }
+
+.gsel.up .gsel-list {
+    top: auto;
+    bottom: calc(100% + 8px);
+}
+
+@keyframes gsel-pop {
+    from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+    to   { opacity: 1; transform: none; }
+}
+
+.gsel-list ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 220px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.4) transparent;
+}
+
+.gsel-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 14px;
+    border-radius: 12px;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.gsel-item[hidden] { display: none; }
+
+.gsel-item:hover,
+.gsel-item.is-active {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+}
+
+.gsel-item.is-selected {
+    background: linear-gradient(135deg, rgba(176, 148, 255, 0.6), rgba(122, 79, 216, 0.6));
+    color: #ffffff;
+}
+
+.gsel-item.is-selected::after {
+    content: "✓";
+    font-size: 13px;
+}
+
+.auth-form .field .gsel-list input.gsel-search {
+    width: 100%;
+    height: 42px;
+    margin-bottom: 8px;
+    padding: 0 14px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.auth-form .field .gsel-list input.gsel-search:focus {
+    border-color: #ffffff;
+    background: rgba(255, 255, 255, 0.18);
+    box-shadow: none;
+}
+
+.gsel-empty {
+    padding: 14px;
+    text-align: center;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
 /* ---------- انتخاب کارجو / کارفرما ---------- */
 .role-switch label {
     background: rgba(255, 255, 255, 0.12);

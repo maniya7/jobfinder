@@ -410,6 +410,474 @@ const goHome = () => setTimeout(() => (window.location.href = "index.html"), 110
 
 
 /* ===== ثبت‌نام ===== */
+
+/* =========================================================
+   register.js — ثبت‌نام دو مرحله‌ای
+   بعد از auth.js لود می‌شود و از تابع‌های همان فایل استفاده می‌کند
+   (normalizeId, hashText, readUsers, saveUsers, saveSession,
+    setError, showMessage, watchInputs, goHome, $)
+   ========================================================= */
+/* =========================================================
+   register.js — ثبت‌نام دو مرحله‌ای (کاملاً مستقل از auth.js)
+   فرمت ذخیره‌ی کاربر با login.html سازگار است (jf_users / jf_session)
+   ========================================================= */
+/* =========================================================
+   register.js — ثبت‌نام دو مرحله‌ای (کاملاً مستقل از auth.js)
+   فرمت ذخیره‌ی کاربر با login.html سازگار است (jf_users / jf_session)
+   ========================================================= */
+/* =========================================================
+   register.js — ثبت‌نام دو مرحله‌ای (کاملاً مستقل از auth.js)
+   فرمت ذخیره‌ی کاربر با login.html سازگار است (jf_users / jf_session)
+   ========================================================= */
+(function () {
+    const form = document.getElementById("registerWizard");
+    if (!form || form.dataset.wired) return;      // جلوی اجرای دوباره
+    form.dataset.wired = "1";
+
+    const $ = (selector, root = form) => root.querySelector(selector);
+
+    /* ---------- ابزارها ---------- */
+    const fa2en = (text) =>
+        String(text)
+            .replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+            .replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+
+    function normalizeId(raw) {
+        const value = fa2en(raw).trim().replace(/[\s-]/g, "");
+
+        if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
+            return { type: "email", value: value.toLowerCase() };
+        }
+
+        let mobile = value.replace(/^(\+98|0098)/, "0");
+        if (/^9\d{9}$/.test(mobile)) mobile = "0" + mobile;
+        if (/^09\d{9}$/.test(mobile)) return { type: "mobile", value: mobile };
+
+        return null;
+    }
+
+    async function hashText(text) {
+        if (window.crypto && crypto.subtle) {
+            const buffer = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+            return [...new Uint8Array(buffer)].map((b) => b.toString(16).padStart(2, "0")).join("");
+        }
+        let h = 0;
+        for (const ch of text) h = (h * 31 + ch.charCodeAt(0)) | 0;
+        return "x" + h;
+    }
+
+    const readUsers = () => {
+        try { return JSON.parse(localStorage.getItem("jf_users")) || []; }
+        catch { return []; }
+    };
+    const saveUsers = (users) => localStorage.setItem("jf_users", JSON.stringify(users));
+
+    function saveSession(user, remember) {
+        const session = JSON.stringify({ id: user.id, name: user.name, role: user.role });
+        (remember ? localStorage : sessionStorage).setItem("jf_session", session);
+    }
+
+    function setError(input, message) {
+        const field = input.closest(".field");
+        if (!field) return;
+        field.classList.toggle("is-invalid", Boolean(message));
+        const small = field.querySelector(".field-error");
+        if (small) small.textContent = message || "";
+        input.setAttribute("aria-invalid", message ? "true" : "false");
+    }
+
+    // پیام کلی همیشه در پنلِ در حال نمایش نشان داده می‌شود
+    function showMessage(text, type) {
+        form.querySelectorAll(".form-msg").forEach((box) => { box.textContent = ""; box.className = "form-msg"; });
+        if (!text) return;
+        const box = $(".reg-pane:not([hidden]) .form-msg");
+        box.textContent = text;
+        box.className = "form-msg is-" + type;
+    }
+
+    /* ---------- داده‌ها ---------- */
+    const PROVINCES = [
+        "آذربایجان شرقی", "آذربایجان غربی", "اردبیل", "اصفهان", "البرز", "ایلام", "بوشهر", "تهران",
+        "چهارمحال و بختیاری", "خراسان جنوبی", "خراسان رضوی", "خراسان شمالی", "خوزستان", "زنجان",
+        "سمنان", "سیستان و بلوچستان", "فارس", "قزوین", "قم", "کردستان", "کرمان", "کرمانشاه",
+        "کهگیلویه و بویراحمد", "گلستان", "گیلان", "لرستان", "مازندران", "مرکزی", "هرمزگان", "همدان", "یزد"
+    ];
+
+    const LISTS = {
+        provinces: PROVINCES,
+        majors: [
+            "مهندسی کامپیوتر / فناوری اطلاعات", "مهندسی برق و الکترونیک", "مهندسی مکانیک",
+            "مهندسی عمران و معماری", "مهندسی صنایع", "مدیریت و بازرگانی", "حسابداری و مالی", "اقتصاد",
+            "حقوق", "روان‌شناسی", "علوم تربیتی و آموزش", "پزشکی و پیراپزشکی", "پرستاری",
+            "گرافیک و هنر", "ادبیات و زبان", "علوم پایه (ریاضی، فیزیک، شیمی)", "علوم اجتماعی",
+            "ارتباطات و رسانه", "گردشگری", "سایر"
+        ],
+        activities: [
+            "آموزشی", "مالی و حسابداری", "بیمه", "گردشگری و هتلداری", "معماری و ساختمان",
+            "فناوری اطلاعات", "بازاریابی و تبلیغات", "صنعت و تولید", "بازرگانی و فروش",
+            "سلامت و درمان", "حمل‌ونقل و لجستیک", "رسانه و محتوا", "املاک و مستغلات",
+            "غذا و رستوران", "خدمات و مشاوره", "سایر"
+        ]
+    };
+
+    form.querySelectorAll("select[data-list]").forEach((select) => {
+        select.innerHTML =
+            `<option value="">${select.dataset.ph}</option>` +
+            LISTS[select.dataset.list].map((p) => `<option>${p}</option>`).join("");
+    });
+
+    const f = {
+        name: $("#fullName"),
+        mobile: $("#mobile"),
+        email: $("#email"),
+        pass: $("#password"),
+        confirm: $("#confirmPassword"),
+        edu: $("#education"),
+        major: $("#major"),
+        sProvince: $("#seekerProvince"),
+        eProvince: $("#employerProvince"),
+        org: $("#orgName"),
+        brand: $("#brandName"),
+        activity: $("#activity"),
+        website: $("#website"),
+        terms: $("#terms"),
+        remember: $("#remember")
+    };
+
+    /* ---------- منوی کشویی شیشه‌ای (برای همه‌ی select ها) ---------- */
+    const normFa = (s) => (s || "").replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/\u200c/g, " ").toLowerCase().trim();
+
+    function makeGlassSelect(select) {
+        const wrap = document.createElement("div");
+        wrap.className = "gsel";
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "gsel-btn";
+        btn.setAttribute("aria-haspopup", "listbox");
+        btn.setAttribute("aria-expanded", "false");
+        const label = document.createElement("span");
+        btn.appendChild(label);
+
+        const panel = document.createElement("div");
+        panel.className = "gsel-list";
+        panel.hidden = true;
+
+        const placeholder = select.options[0].textContent;
+        const opts = [...select.options].slice(1);
+
+        // برای لیست‌های بلند، کادر جستجو هم می‌آید
+        let search = null;
+        if (opts.length > 8) {
+            search = document.createElement("input");
+            search.type = "text";
+            search.className = "gsel-search";
+            search.placeholder = "جستجو...";
+            search.autocomplete = "off";
+            panel.appendChild(search);
+        }
+
+        const ul = document.createElement("ul");
+        ul.setAttribute("role", "listbox");
+        panel.appendChild(ul);
+
+        const none = document.createElement("div");
+        none.className = "gsel-empty";
+        none.textContent = "موردی پیدا نشد";
+        none.hidden = true;
+        panel.appendChild(none);
+
+        let shown = [];
+        let active = 0;
+
+        const lis = opts.map((o, i) => {
+            const li = document.createElement("li");
+            li.className = "gsel-item";
+            li.setAttribute("role", "option");
+            li.textContent = o.textContent;
+            li.addEventListener("click", () => choose(i));
+            ul.appendChild(li);
+            return li;
+        });
+
+        const sync = () => {
+            label.textContent = select.value || placeholder;
+            btn.classList.toggle("is-placeholder", !select.value);
+            lis.forEach((li, i) => li.classList.toggle("is-selected", select.selectedIndex === i + 1));
+        };
+
+        const setActive = (n) => {
+            if (!shown.length) return;
+            active = (n + shown.length) % shown.length;
+            lis.forEach((li) => li.classList.remove("is-active"));
+            shown[active].classList.add("is-active");
+            shown[active].scrollIntoView({ block: "nearest" });
+        };
+
+        const filter = (q) => {
+            const w = normFa(q);
+            shown = lis.filter((li) => {
+                const ok = !w || normFa(li.textContent).includes(w);
+                li.hidden = !ok;
+                return ok;
+            });
+            none.hidden = shown.length > 0;
+            setActive(0);
+        };
+
+        const isOpen = () => !panel.hidden;
+
+        const open = () => {
+            const r = btn.getBoundingClientRect();
+            const below = window.innerHeight - r.bottom;
+            wrap.classList.toggle("up", below < 320 && r.top > below);   // اگر پایین جا نبود، رو به بالا باز شود
+            wrap.classList.add("is-open");
+            panel.hidden = false;
+            btn.setAttribute("aria-expanded", "true");
+            if (search) search.value = "";
+            filter("");
+            const sel = lis.findIndex((li) => li.classList.contains("is-selected"));
+            if (sel > -1) setActive(shown.indexOf(lis[sel]));
+            if (search) search.focus({ preventScroll: true });
+        };
+
+        const close = () => {
+            wrap.classList.remove("is-open");
+            panel.hidden = true;
+            btn.setAttribute("aria-expanded", "false");
+        };
+
+        function choose(i) {
+            select.selectedIndex = i + 1;
+            select.dispatchEvent(new Event("change", { bubbles: true }));
+            sync();
+            close();
+            btn.focus();
+        }
+
+        const nav = (e) => {
+            if (e.key === "ArrowDown") { e.preventDefault(); setActive(active + 1); }
+            else if (e.key === "ArrowUp") { e.preventDefault(); setActive(active - 1); }
+            else if (e.key === "Enter") {
+                e.preventDefault();
+                e.stopPropagation();
+                if (shown[active]) choose(lis.indexOf(shown[active]));
+            }
+            else if (e.key === "Escape") { e.preventDefault(); close(); btn.focus(); }
+        };
+
+        btn.addEventListener("click", () => (isOpen() ? close() : open()));
+        btn.addEventListener("keydown", (e) => {
+            if (!isOpen()) {
+                if (["ArrowDown", "ArrowUp", " "].includes(e.key)) { e.preventDefault(); open(); }
+                return;                                   // Enter در حالت بسته: می‌رود فیلد بعدی
+            }
+            nav(e);
+        });
+
+        if (search) {
+            search.addEventListener("keydown", (e) => { e.stopPropagation(); nav(e); });
+            search.addEventListener("input", (e) => { e.stopPropagation(); filter(search.value); });
+        }
+
+        // کلیک روی لیست (و اسکرول‌بار) فوکوس را نبرد
+        panel.addEventListener("mousedown", (e) => { if (e.target !== search) e.preventDefault(); });
+        wrap.addEventListener("focusout", (e) => { if (!wrap.contains(e.relatedTarget)) close(); });
+        document.addEventListener("click", (e) => { if (!wrap.contains(e.target)) close(); });
+
+        select.classList.add("gsel-native");
+        select.gsel = btn;
+        select.insertAdjacentElement("afterend", wrap);
+        wrap.append(btn, panel);
+        sync();
+    }
+
+    form.querySelectorAll("select").forEach(makeGlassSelect);
+
+    const panes = [...form.querySelectorAll(".reg-pane")];
+    const groups = [...form.querySelectorAll(".reg-group")];
+    const items = [...document.querySelectorAll("[data-step-item]")];
+    const label2 = $("#step2Label");
+    const role = () => $('input[name="role"]:checked').value;
+    const currentPane = () => panes.find((p) => !p.hidden);
+
+    /* ---------- مرحله‌ها ---------- */
+    function syncRole() {
+        const r = role();
+        groups.forEach((g) => (g.hidden = g.dataset.roleGroup !== r));
+        label2.textContent = r === "employer" ? "اطلاعات سازمان" : "اطلاعات تحصیلی";
+    }
+
+    // فیلدهای قابل پر کردنِ پنل فعلی، به ترتیب
+    const fieldsOf = (pane) =>
+        [...pane.querySelectorAll("input:not([type=radio]), .gsel-btn")].filter((el) => el.offsetParent !== null && !el.closest(".gsel-list"));
+
+    function showStep(n) {
+        panes.forEach((p) => (p.hidden = Number(p.dataset.pane) !== n));
+        items.forEach((it) => {
+            const i = Number(it.dataset.stepItem);
+            it.classList.toggle("is-active", i === n);
+            it.classList.toggle("is-done", i < n);
+        });
+        showMessage("");
+        const first = fieldsOf(panes[n - 1])[0];
+        if (first) first.focus({ preventScroll: true });
+    }
+
+    function validate(list) {
+        const bad = [];
+        list.forEach(([input, message]) => {
+            setError(input, message);
+            if (message) bad.push(input);
+        });
+        if (bad.length) {
+            showMessage("لطفاً موارد مشخص‌شده را اصلاح کن.", "error");
+            (bad[0].gsel || bad[0]).focus();
+        }
+        return !bad.length;
+    }
+
+    function goNext() {
+        const mobile = normalizeId(f.mobile.value);
+        const email = normalizeId(f.email.value);
+        const words = f.name.value.trim().split(/\s+/).filter(Boolean);
+
+        const ok = validate([
+            [f.name, words.length < 2 || f.name.value.trim().length < 5 ? "نام و نام خانوادگی را کامل وارد کن" : ""],
+            [f.mobile, mobile && mobile.type === "mobile" ? "" : "شماره موبایل معتبر وارد کن (مثلاً 09123456789)"],
+            [f.email, email && email.type === "email" ? "" : "ایمیل معتبر وارد کن"],
+            [f.pass, f.pass.value.length < 8 ? "رمز عبور باید حداقل ۸ کاراکتر باشد" : ""],
+            [f.confirm, !f.confirm.value || f.confirm.value !== f.pass.value ? "تکرار رمز با رمز عبور یکی نیست" : ""]
+        ]);
+
+        if (ok) showStep(2);
+    }
+
+    /* ---------- رویدادها ---------- */
+    form.querySelectorAll('input[name="role"]').forEach((r) => r.addEventListener("change", syncRole));
+
+    form.addEventListener("input", (e) => {
+        if (e.target.matches("input")) { setError(e.target, ""); showMessage(""); }
+    });
+    form.addEventListener("change", (e) => {
+        if (e.target.matches("select, #terms")) setError(e.target, "");
+    });
+
+    // چشم رمز: چشم خط‌خورده = رمز پنهان | چشم باز = رمز نمایان
+    form.querySelectorAll(".eye").forEach((eye) => {
+        const input = eye.parentElement.querySelector("input");
+        const iconOpen = eye.querySelector(".eye-open");
+        const iconOff = eye.querySelector(".eye-off");
+
+        // وضعیت آیکون همیشه از روی نوع واقعی input ساخته می‌شود
+        const paint = () => {
+            const hidden = input.type === "password";
+            iconOff.style.display = hidden ? "block" : "none";
+            iconOpen.style.display = hidden ? "none" : "block";
+            eye.classList.toggle("is-on", !hidden);
+            eye.setAttribute("aria-label", hidden ? "نمایش رمز عبور" : "پنهان کردن رمز عبور");
+        };
+
+        eye.addEventListener("click", (e) => {
+            e.stopPropagation();          // اگر auth.js هم لود شده بود، دوباره تغییرش ندهد
+            input.type = input.type === "password" ? "text" : "password";
+            paint();
+        });
+
+        paint();
+    });
+
+    $("#nextBtn").addEventListener("click", goNext);
+    $("#backBtn").addEventListener("click", () => showStep(1));
+
+    // Enter = رفتن به فیلد بعدی؛ در آخرین فیلد: مرحله بعد / ثبت نهایی
+    form.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" || !e.target.matches("input:not([type=radio]), .gsel-btn")) return;
+        e.preventDefault();
+
+        const pane = currentPane();
+        const list = fieldsOf(pane);
+        const i = list.indexOf(e.target);
+
+        if (i < list.length - 1) return list[i + 1].focus();
+
+        if (pane.dataset.pane === "1") goNext();
+        else form.requestSubmit();
+    });
+
+    /* ---------- ثبت نهایی ---------- */
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        if (!panes[0].hidden) return goNext();        // هنوز در مرحله ۱ است
+
+        showMessage("");
+
+        const r = role();
+        const list = [];
+
+        if (r === "seeker") {
+            list.push(
+                [f.edu, f.edu.value ? "" : "آخرین مقطع تحصیلی را انتخاب کن"],
+                [f.major, f.major.value ? "" : "رشته‌ی تحصیلی را انتخاب کن"],
+                [f.sProvince, f.sProvince.value ? "" : "استان محل سکونت را انتخاب کن"]
+            );
+        } else {
+            const site = f.website.value.trim();
+            const siteOk = !site || /^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(\/\S*)?$/i.test(site);
+            list.push(
+                [f.eProvince, f.eProvince.value ? "" : "استان را انتخاب کن"],
+                [f.org, f.org.value.trim().length < 2 ? "نام مؤسسه یا سازمان را وارد کن" : ""],
+                [f.brand, f.brand.value.trim().length < 2 ? "نام برند را وارد کن" : ""],
+                [f.activity, f.activity.value ? "" : "زمینه‌ی فعالیت را انتخاب کن"],
+                [f.website, siteOk ? "" : "آدرس وب‌سایت معتبر نیست"]
+            );
+        }
+        list.push([f.terms, f.terms.checked ? "" : "برای ادامه باید قوانین را بپذیری"]);
+
+        if (!validate(list)) return;
+
+        const mobile = normalizeId(f.mobile.value).value;
+        const email = normalizeId(f.email.value).value;
+
+        const users = readUsers();
+        if (users.some((u) => u.id === mobile || u.id === email)) {
+            return showMessage("این ایمیل یا شماره قبلاً ثبت شده. وارد حسابت شو.", "error");
+        }
+
+        const button = $('button[type="submit"]');
+        button.disabled = true;
+
+        const base = {
+            name: f.name.value.trim().replace(/\s+/g, " "),
+            role: r,
+            mobile,
+            email,
+            pass: await hashText(f.pass.value),
+            profile:
+                r === "seeker"
+                    ? { education: f.edu.value, major: f.major.value.trim(), province: f.sProvince.value }
+                    : {
+                          province: f.eProvince.value,
+                          organization: f.org.value.trim(),
+                          brand: f.brand.value.trim(),
+                          activity: f.activity.value.trim(),
+                          website: f.website.value.trim()
+                      }
+        };
+
+        // با هر دو (موبایل و ایمیل) می‌شود وارد شد
+        users.push({ ...base, id: mobile }, { ...base, id: email });
+        saveUsers(users);
+        saveSession({ ...base, id: mobile }, f.remember.checked);
+
+        showMessage("حساب شما ساخته شد. در حال انتقال...", "ok");
+        setTimeout(() => (window.location.href = "index.html"), 1100);
+    });
+
+    syncRole();
+})();
+
 (function () {
     const form = document.getElementById("registerForm");
     if (!form) return;
