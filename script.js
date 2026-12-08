@@ -1817,3 +1817,245 @@ document.querySelectorAll(".category").forEach(card => {
     window.addEventListener("resize", onScroll);
     onScroll();
 })();
+////////////////////////////////////////
+
+/* ==================================================
+   JOBFINDER - RESUME BUILDER
+   صفحه اختصاصی رزومه ساز
+================================================== */
+
+(function () {
+
+    "use strict";
+
+    const folder = document.getElementById("resumeFolder");
+    const startButton = document.getElementById("resumeStart");
+    const builder = document.getElementById("resumeBuilder");
+    const form = document.getElementById("resumeForm");
+    const printButton = document.getElementById("resumePrint");
+
+    // این کد فقط در صفحه رزومه ساز اجرا می‌شود
+    if (!folder || !startButton || !builder || !form) return;
+
+
+    /* ===== OPEN FOLDER ===== */
+
+    function openResume() {
+
+        folder.classList.add("is-open");
+
+        builder.hidden = false;
+
+        setTimeout(function () {
+
+            builder.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        }, 350);
+
+    }
+
+
+    folder.addEventListener("click", openResume);
+
+    folder.addEventListener("keydown", function (event) {
+
+        if (event.key === "Enter" || event.key === " ") {
+
+            event.preventDefault();
+
+            openResume();
+
+        }
+
+    });
+
+    startButton.addEventListener("click", openResume);
+
+
+    /* ===== FIELD CONNECTIONS ===== */
+
+    const fields = {
+
+        resumeName: "cvName",
+        resumeJob: "cvJob",
+        resumePhone: "cvPhone",
+        resumeEmail: "cvEmail",
+        resumeCity: "cvCity",
+        resumeAbout: "cvAbout",
+        resumeEducation: "cvEducation",
+        resumeExperience: "cvExperience",
+        resumeLanguages: "cvLanguages"
+
+    };
+
+
+    /* ===== DEFAULT TEXTS ===== */
+
+    const placeholders = {
+
+        resumeName: "نام و نام خانوادگی",
+        resumeJob: "عنوان شغلی شما",
+        resumePhone: "شماره تماس",
+        resumeEmail: "ایمیل",
+        resumeCity: "شهر",
+        resumeAbout: "معرفی حرفه‌ای شما اینجا نمایش داده می‌شود.",
+        resumeEducation: "سوابق تحصیلی شما",
+        resumeExperience: "سوابق کاری شما",
+        resumeLanguages: "زبان‌های شما"
+
+    };
+
+
+    /* ===== LIVE PREVIEW ===== */
+
+    function updateResume() {
+
+        Object.entries(fields).forEach(function (item) {
+
+            const input = document.getElementById(item[0]);
+            const preview = document.getElementById(item[1]);
+
+            const value = input.value.trim();
+
+            preview.textContent = value || placeholders[item[0]];
+
+        });
+
+
+        // مهارت‌ها
+
+        const skillsInput = document.getElementById("resumeSkills");
+
+        const skills = skillsInput.value
+
+            .split(/[،,؛;]/)
+
+            .map(function (skill) {
+                return skill.trim();
+            })
+
+            .filter(Boolean);
+
+
+        const skillsContainer = document.getElementById("cvSkills");
+
+        skillsContainer.replaceChildren();
+
+
+        if (skills.length > 0) {
+
+            skills.forEach(function (skill) {
+
+                const tag = document.createElement("span");
+
+                tag.textContent = skill;
+
+                skillsContainer.appendChild(tag);
+
+            });
+
+        } else {
+
+            const tag = document.createElement("span");
+
+            tag.textContent = "مهارت‌های شما";
+
+            skillsContainer.appendChild(tag);
+
+        }
+
+
+        // لینک نمونه کار
+
+        const link = document.getElementById("resumeLink").value.trim();
+
+        document.getElementById("cvLink").textContent = link;
+
+    }
+
+
+    /* ===== FORM INPUT ===== */
+
+    form.addEventListener("input", updateResume);
+
+
+    /* ===== RESET FORM ===== */
+
+    form.addEventListener("reset", function () {
+
+        setTimeout(updateResume, 0);
+
+    });
+
+
+    /* ===== PRINT AND PDF ===== */
+
+    printButton.addEventListener("click", function () {
+
+        const name = document.getElementById("resumeName").value.trim();
+
+        if (!name) {
+
+            alert("لطفاً ابتدا نام و نام خانوادگی خود را وارد کن.");
+
+            document.getElementById("resumeName").focus();
+
+            return;
+
+        }
+
+        updateResume();
+
+        window.print();
+
+    });
+
+
+    // پیش‌نمایش اولیه
+
+    updateResume();
+
+
+})();
+
+
+// ========================================
+// JobFinder - نمایش ۴ شرکت باقی‌مانده
+// ========================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const showMoreButton = document.getElementById("showMoreCompanies");
+
+    // اگر صفحه، صفحه شرکت‌ها نباشد کاری انجام نده
+    if (!showMoreButton) {
+        return;
+    }
+
+    const extraCompanies = document.querySelectorAll(
+        ".companies-directory-page .extra-company"
+    );
+
+    const companiesCount = document.getElementById("companiesCount");
+
+    showMoreButton.addEventListener("click", function () {
+
+        // نمایش فقط ۴ شرکت مخفی
+        extraCompanies.forEach(function (company) {
+            company.hidden = false;
+        });
+
+        // تغییر تعداد شرکت‌ها
+        if (companiesCount) {
+            companiesCount.textContent = "۱۰ شرکت از ۱۰ شرکت";
+        }
+
+        // مخفی کردن دکمه بعد از نمایش شرکت‌ها
+        showMoreButton.hidden = true;
+
+    });
+
+});
