@@ -356,6 +356,7 @@ body {
     align-items: center;
     gap: 14px;
     font-family: "iranyeka", Arial, sans-serif;
+
 }
 
 .categories {
@@ -369,6 +370,7 @@ body {
     scroll-behavior: smooth;
     scrollbar-width: none;
     direction: rtl;
+
 }
 
 .categories::-webkit-scrollbar {
@@ -439,13 +441,12 @@ body {
     justify-content: center;
     gap: 13px;
     padding: 12px;
-
     background: #ffffff;
     border: 1px solid #eae6f2;
     border-radius: 19px;
     box-shadow: 0 4px 18px rgba(80, 55, 180, 0.06);
-
     transition: 0.25s ease;
+    text-decoration: none;
 }
 
 .category:hover {
@@ -7595,7 +7596,7 @@ resume
 .company-back {
     position: absolute;
     top: 28px;
-    right: 5%;
+    left: 5%;
     z-index: 3;
     padding: 11px 20px;
     border: 1px solid rgba(255,255,255,0.5);
@@ -8076,17 +8077,16 @@ resume
     display: inline-flex;
     align-items: center;
     gap: 9px;
-
     padding: 11px 18px;
     border: 1px solid rgba(91, 57, 169, .2);
     border-radius: 30px;
-
     color: #5938a9;
     font-size: 12px;
     font-weight: bold;
     background: rgba(255, 255, 255, .65);
-
     transition: .25s ease;
+    position: relative;
+    right: 88%;
 }
 
 .companies-home-link:hover {
@@ -8123,25 +8123,28 @@ resume
 
 .companies-hero-copy h1 {
     margin: 0 0 15px;
-
     color: #211847;
     font-family: iranyekabold, iranyeka, Tahoma, sans-serif;
     font-size: clamp(31px, 4.3vw, 49px);
     line-height: 1.55;
     font-weight: 900;
+    
 }
 
 .companies-hero-copy h1 span {
     color: #7048cb;
+    position: relative;
+    right: 11%;
 }
 
 .companies-hero-copy p {
     max-width: 490px;
     margin: 0;
-
     color: #625a7c;
     font-size: 14px;
     line-height: 2.2;
+    position: relative;
+    right: 2%;
 }
 
 .companies-hero-pills {
