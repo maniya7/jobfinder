@@ -18,7 +18,7 @@
     --ink: #17143b;
     --muted: #777184;
     --bg: #fbf8ff;
-    --line: #fcfbff;
+    --line: #eaeaea;
 }
 
 
@@ -950,21 +950,26 @@ body {
 
 
 /* لوگوی تصویری شرکت‌ها */
-.company-logo {
+/* لوگوی تصویری شرکت‌ها */
+.jobs-section .company-logo {
     width: 64px;
     height: 64px;
     margin: 0 auto 6px;
+    padding: 0;
+    background: transparent;
+    border: none;
 
     border-radius: 16px;
     overflow: hidden;
     box-shadow: 0 3px 10px rgba(45, 30, 90, 0.10);
 }
 
-.company-logo img {
+.jobs-section .company-logo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
+    transform: scale(1.12);
 }
 
 .company-name {
@@ -6321,7 +6326,7 @@ html {
     .art-end a { transition: none; }
 }
 
-///////////////////////////////////////////
+
 
 /* ==================================================
    JOBFINDER - RESUME BUILDER
@@ -7327,7 +7332,7 @@ resume
     }
 
 }
-////////////////
+
 
 /* ===== BRANDS MOVING SLIDER ===== */
 
@@ -7980,7 +7985,7 @@ resume
         font-size: 11px;
     }
 }
-////////////////////////////////////////////
+
 /* =========================================
    JOBFINDER - COMPANIES DIRECTORY
 ========================================= */
@@ -8525,3 +8530,89 @@ resume
 
 }
 
+/* profile.css - بعد از style.css لود شود */
+
+/* لینک کارفرمایان و منوی کاربر در هدر */
+.hd-employer { padding: 10px 16px; border-radius: 22px; color: #5528d3; font-size: 14px; text-decoration: none; transition: .25s; }
+.hd-employer:hover { background: #f0ebff; }
+.header-left a.icon-btn { text-decoration: none; }
+
+.user-menu { position: relative; }
+.user-btn { height: 45px; padding: 0 6px 0 16px; display: flex; align-items: center; gap: 10px; border: 1px solid #e4dcfa; border-radius: 25px; background: #fff; color: #25223d; font-family: inherit; font-size: 14px; cursor: pointer; transition: .25s; }
+.user-btn:hover { border-color: #5528d3; }
+.user-avatar { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; overflow: hidden; background: #5528d3; color: #fff; font-size: 15px; }
+.user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.user-drop { position: absolute; top: calc(100% + 10px); left: 0; z-index: 1100; min-width: 220px; padding: 8px; background: #fff; border: 1px solid #eee9fa; border-radius: 18px; box-shadow: 0 18px 40px rgba(80,55,180,.18); }
+.user-drop[hidden] { display: none; }
+.user-drop a, .ud-out { display: block; width: 100%; padding: 10px 12px; border: none; border-radius: 10px; background: none; color: #29243b; font-family: inherit; font-size: 13px; text-align: right; text-decoration: none; cursor: pointer; }
+.user-drop a:hover, .ud-out:hover { background: #f1edff; color: #5528d3; }
+.ud-head { border-bottom: 1px solid #f0edf6; border-radius: 10px 10px 0 0 !important; margin-bottom: 6px; }
+.ud-head small { display: block; margin-top: 3px; color: #8a84a3; font-size: 11px; }
+.ud-out { color: #c9304a; }
+
+/* صفحه‌ی پروفایل */
+.pf-page { width: 95%; max-width: 1250px; margin: 105px auto 30px; display: grid; grid-template-columns: 280px 1fr; gap: 22px; align-items: start; }
+.pf-side { position: sticky; top: 100px; padding: 22px; background: #fff; border: 1px solid #eee9fa; border-radius: 24px; box-shadow: 0 10px 30px rgba(80,55,180,.07); }
+.pf-who { display: flex; align-items: center; gap: 14px; padding-bottom: 18px; margin-bottom: 12px; border-bottom: 1px solid #f0edf6; }
+.pf-avatar { width: 62px; height: 62px; flex: none; display: grid; place-items: center; border-radius: 50%; overflow: hidden; background: #5528d3; color: #fff; font-size: 26px; }
+.pf-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.pf-who h1 { font-size: 16px; font-family: "iranyekabold", "iranyeka", sans-serif; }
+.pf-who span { font-size: 12px; color: var(--muted); }
+.pf-nav { display: flex; flex-direction: column; gap: 4px; }
+.pf-nav a { padding: 11px 14px; border-radius: 12px; color: #4a4666; font-size: 13.5px; text-decoration: none; transition: .2s; }
+.pf-nav a:hover { background: #f7f4ff; color: #5528d3; }
+.pf-nav a.is-on { background: #efeaff; color: #5528d3; font-family: "iranyekabold", "iranyeka", sans-serif; }
+
+.pf-pane { padding: 26px; background: #fff; border: 1px solid #eee9fa; border-radius: 24px; box-shadow: 0 10px 30px rgba(80,55,180,.07); }
+.pf-pane[hidden] { display: none; }
+.pf-pane + .pf-pane { margin-top: 0; }
+.pf-pane h2 { margin-bottom: 18px; font-size: 19px; font-family: "iranyekabold", "iranyeka", sans-serif; }
+.pf-pane h3 { margin: 24px 0 12px; font-size: 15px; }
+.pf-note { color: var(--muted); font-size: 13px; line-height: 2; }
+
+.pf-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.pf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pf-field { display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; color: #49455e; }
+.pf-field.full { grid-column: 1 / -1; }
+.pf-field input, .pf-field select, .pf-field textarea { width: 100%; height: 48px; padding: 0 14px; border: 1.5px solid #ebe7f3; border-radius: 13px; background: #f9f8fd; color: #29243b; font-family: inherit; font-size: 13px; outline: none; transition: .2s; }
+.pf-field textarea { height: 110px; padding: 12px 14px; resize: vertical; line-height: 2; }
+.pf-field input:focus, .pf-field select:focus, .pf-field textarea:focus { border-color: #8054d6; background: #fff; box-shadow: 0 0 0 4px rgba(128,84,214,.12); }
+
+.pf-btn { height: 46px; padding: 0 24px; border: none; border-radius: 13px; background: #6b47ce; color: #fff; font-family: inherit; font-size: 13.5px; text-decoration: none; display: inline-flex; align-items: center; cursor: pointer; transition: .25s; }
+.pf-btn:hover { background: #5030af; transform: translateY(-2px); }
+.pf-btn.ghost { background: #f1edff; color: #5528d3; }
+.pf-ok { margin-right: 12px; color: #1f6f3f; font-size: 13px; }
+.pf-ok[hidden] { display: none; }
+
+.pf-list { display: flex; flex-direction: column; gap: 12px; }
+.pf-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border: 1px solid #eee9fa; border-radius: 16px; background: #faf8ff; }
+.pf-item b { display: block; font-size: 14px; margin-bottom: 4px; }
+.pf-item small { color: var(--muted); font-size: 12px; }
+.pf-chip { padding: 4px 12px; border-radius: 20px; background: #ddf5f2; color: #0f8f86; font-size: 11px; white-space: nowrap; }
+.pf-chip.wait { background: #fff6d6; color: #946a00; }
+
+.pf-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.pf-stat { padding: 20px; border-radius: 18px; background: #f1edff; }
+.pf-stat strong { display: block; font-size: 26px; color: #5528d3; font-family: "iranyekabold", "iranyeka", sans-serif; }
+.pf-stat span { font-size: 12.5px; color: #625a70; }
+.pf-balance { padding: 26px; border-radius: 20px; color: #fff; background: radial-gradient(120% 90% at 100% 0%, #7a35f5, transparent 65%), #1b0b4a; }
+.pf-balance strong { display: block; margin: 6px 0 16px; font-size: 30px; font-family: "iranyekabold", "iranyeka", sans-serif; }
+
+@media (max-width: 900px) {
+  .pf-page { grid-template-columns: 1fr; }
+  .pf-side { position: static; }
+  .pf-nav { flex-direction: row; overflow-x: auto; }
+  .pf-nav a { white-space: nowrap; }
+}
+@media (max-width: 600px) {
+  .pf-grid, .pf-stats { grid-template-columns: 1fr; }
+  .user-name { display: none; }
+  .user-btn { padding: 0 6px; }
+}
+
+/* ===== پروفایل: اضافه‌های کوچک ===== */
+.pf-pane { scroll-margin-top: 100px; }
+.pf-field input[readonly] { background: #f1eff8; color: #8a84a3; cursor: not-allowed; }
+.pf-field input[readonly]:focus { border-color: #ebe7f3; box-shadow: none; }
+.user-menu .user-btn:focus-visible { outline: 3px solid rgba(85, 40, 211, .3); outline-offset: 2px; }
+.header-left .hd-employer { white-space: nowrap; }
