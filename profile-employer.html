@@ -31,7 +31,12 @@
 <main class="pf-page">
     <aside class="pf-side">
         <div class="pf-who">
-            <div class="pf-avatar" id="pfAvatar"></div>
+            <div class="pf-avatar-wrap">
+                <div class="pf-avatar" id="pfAvatar"></div>
+                <button type="button" class="pf-cam" data-photo-pick aria-label="تغییر عکس پروفایل">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+                </button>
+            </div>
             <div><h1 data-user-name></h1><span>کارفرما</span></div>
         </div>
         <nav class="pf-nav">
@@ -71,6 +76,19 @@
 
         <section class="pf-pane" id="company" hidden>
             <h2>اطلاعات شرکت</h2>
+
+            <div class="pf-photo-row">
+                <div class="pf-avatar pf-avatar-lg" id="pfAvatarBig"></div>
+                <div>
+                    <div class="pf-row">
+                        <button class="pf-btn" type="button" data-photo-pick>انتخاب عکس یا لوگو</button>
+                        <button class="pf-btn ghost" type="button" id="pfPhotoRemove">حذف عکس</button>
+                    </div>
+                    <p class="pf-note" id="pfPhotoMsg">لوگوی شرکت یا عکس خودتان را بگذارید. فرمت‌های JPG و PNG، حداکثر ۵ مگابایت.</p>
+                </div>
+            </div>
+            <input type="file" id="pfPhotoInput" accept="image/*" hidden>
+
             <form data-save>
                 <div class="pf-grid">
                     <label class="pf-field">نام مسئول<input name="name"></label>
@@ -81,7 +99,6 @@
                     <label class="pf-field">وب‌سایت<input name="website" dir="ltr" placeholder="example.com"></label>
                     <label class="pf-field">موبایل<input name="mobile" dir="rtl" readonly></label>
                     <label class="pf-field">ایمیل<input name="email" dir="rtl" readonly></label>
-                    <label class="pf-field full">لوگو (آدرس)<input name="photo" dir="ltr" placeholder="https://..."></label>
                     <label class="pf-field full">درباره شرکت<textarea name="about"></textarea></label>
                 </div>
                 <p class="pf-note" style="margin-top:14px">شماره موبایل و ایمیل برای ورود به حساب استفاده می‌شوند و از اینجا قابل تغییر نیستند.</p>
@@ -91,7 +108,37 @@
 
         <section class="pf-pane" id="settings" hidden>
             <h2>تنظیمات</h2>
-            <div class="pf-row"><button class="pf-btn ghost" type="button" onclick="JF.logout()">خروج از حساب</button></div>
+
+            <h3>تغییر رمز عبور</h3>
+            <form id="pwForm" novalidate>
+                <div class="pf-grid">
+                    <label class="pf-field full">رمز عبور فعلی<input type="password" id="curPass" autocomplete="current-password"></label>
+                    <label class="pf-field">رمز عبور جدید (حداقل ۸ کاراکتر)<input type="password" id="newPass" autocomplete="new-password"></label>
+                    <label class="pf-field">تکرار رمز جدید<input type="password" id="newPass2" autocomplete="new-password"></label>
+                </div>
+                <div style="margin-top:18px"><button class="pf-btn" type="submit">تغییر رمز</button><span class="pf-ok" hidden>رمز عبور تغییر کرد</span><span class="pf-err" hidden></span></div>
+            </form>
+
+            <form data-save>
+                <h3>اعلان‌ها</h3>
+                <div class="pf-switches">
+                    <label class="pf-switch"><input type="checkbox" name="notifResume" checked><span>اطلاع‌رسانی هنگام دریافت رزومه‌ی جدید</span></label>
+                    <label class="pf-switch"><input type="checkbox" name="notifAd" checked><span>اطلاع‌رسانی تغییر وضعیت آگهی‌ها (تأیید، رد، انقضا)</span></label>
+                    <label class="pf-switch"><input type="checkbox" name="notifEmail" checked><span>دریافت اعلان‌ها از طریق ایمیل</span></label>
+                    <label class="pf-switch"><input type="checkbox" name="notifSms"><span>دریافت اعلان‌ها از طریق پیامک</span></label>
+                </div>
+                <div style="margin-top:22px"><button class="pf-btn" type="submit">ذخیره تنظیمات</button><span class="pf-ok" hidden>ذخیره شد</span></div>
+            </form>
+
+            <h3>حساب کاربری</h3>
+            <div class="pf-row">
+                <button class="pf-btn ghost" type="button" onclick="JF.logout()">خروج از حساب</button>
+            </div>
+            <div class="pf-danger">
+                <b>حذف حساب کاربری</b>
+                <p class="pf-note">با حذف حساب، همه‌ی اطلاعات شرکت و تنظیمات شما پاک می‌شود و قابل بازگشت نیست.</p>
+                <button class="pf-btn pf-btn-danger" type="button" id="pfDelete">حذف حساب</button>
+            </div>
         </section>
     </div>
 </main>

@@ -167,7 +167,7 @@ document.querySelectorAll(
 })();
 
 
-/* ===== ۴) صفحه مشاغل: فیلتر، جستجو، شهر، نمای لیستی و ذخیره آگهی ===== */
+/* ===== ۴) صفحه مشاغل: فیلتر، جستجو، شهر، نمای لیستی (قلب در بخش پایین فایل مدیریت می‌شود) ===== */
 (function () {
     const form = document.getElementById("jbFilters");
     if (!form) return;
@@ -308,11 +308,6 @@ document.querySelectorAll(
         })
     );
 
-    // دکمه‌ی قلب
-    document.querySelectorAll(".jb-like").forEach((btn) =>
-        btn.addEventListener("click", () => btn.classList.toggle("is-liked"))
-    );
-
     apply();
 })();
 
@@ -409,22 +404,6 @@ document.addEventListener("click", (e) => {
 const goHome = () => setTimeout(() => (window.location.href = "index.html"), 1100);
 
 
-/* ===== ثبت‌نام ===== */
-
-/* =========================================================
-   register.js — ثبت‌نام دو مرحله‌ای
-   بعد از auth.js لود می‌شود و از تابع‌های همان فایل استفاده می‌کند
-   (normalizeId, hashText, readUsers, saveUsers, saveSession,
-    setError, showMessage, watchInputs, goHome, $)
-   ========================================================= */
-/* =========================================================
-   register.js — ثبت‌نام دو مرحله‌ای (کاملاً مستقل از auth.js)
-   فرمت ذخیره‌ی کاربر با login.html سازگار است (jf_users / jf_session)
-   ========================================================= */
-/* =========================================================
-   register.js — ثبت‌نام دو مرحله‌ای (کاملاً مستقل از auth.js)
-   فرمت ذخیره‌ی کاربر با login.html سازگار است (jf_users / jf_session)
-   ========================================================= */
 /* =========================================================
    register.js — ثبت‌نام دو مرحله‌ای (کاملاً مستقل از auth.js)
    فرمت ذخیره‌ی کاربر با login.html سازگار است (jf_users / jf_session)
@@ -1000,6 +979,8 @@ const goHome = () => setTimeout(() => (window.location.href = "index.html"), 110
         goHome();
     });
 })();
+
+
 //////////////////////////////////////////////////////////////////
 (() => {
     // اطلاعات نمونه فرصت‌های شغلی
@@ -1343,13 +1324,13 @@ const goHome = () => setTimeout(() => (window.location.href = "index.html"), 110
     const category = page.dataset.category;
     const jobsList = document.getElementById("jobs-list");
     const searchInput = document.getElementById("job-search");
-     const searchButton = document.getElementById("search-btn");
+    const searchButton = document.getElementById("search-btn");
     const jobType = document.getElementById("job-type");
     const salarySort = document.getElementById("salary-sort");
     const resetButton = document.getElementById("reset-filters");
     const jobCount = document.getElementById("job-count");
     const emptyMessage = document.getElementById("empty-message");
-   
+
     if (!jobsList) return;
 
     const jobs = careerData[category] || [];
@@ -1496,12 +1477,12 @@ const goHome = () => setTimeout(() => (window.location.href = "index.html"), 110
         });
 
         if (selectedSort === "low") {
-    filteredJobs.sort((a, b) => a.salary - b.salary);
-}
+            filteredJobs.sort((a, b) => a.salary - b.salary);
+        }
 
-if (selectedSort === "high") {
-    filteredJobs.sort((a, b) => b.salary - a.salary);
-}
+        if (selectedSort === "high") {
+            filteredJobs.sort((a, b) => b.salary - a.salary);
+        }
 
         renderJobs(filteredJobs);
     }
@@ -1654,7 +1635,7 @@ if (selectedSort === "high") {
         searchInput.addEventListener("input", filterJobs);
     }
     if (searchButton) {
-    searchButton.addEventListener("click", filterJobs);
+        searchButton.addEventListener("click", filterJobs);
     }
     if (jobType) {
         jobType.addEventListener("change", filterJobs);
@@ -2070,9 +2051,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 /* =========================================================
    JF — هسته‌ی ورود، هدر و پروفایل (برای همه‌ی صفحه‌ها)
-   - حساب‌ها را ثبت‌نام/ورود در localStorage می‌سازد:  jf_users  و  jf_session
-   - اینجا از همان‌ها می‌خوانیم؛ دیگر «jf_user» جداگانه‌ای وجود ندارد.
-   - ویرایش‌های صفحه‌ی پروفایل در  jf_profiles  ذخیره می‌شود.
+   - حساب‌ها: jf_users و jf_session  | ویرایش‌های پروفایل: jf_profiles
    ========================================================= */
 const JF = (() => {
   const SESSION = 'jf_session', USERS = 'jf_users', PROFILES = 'jf_profiles';
@@ -2103,10 +2082,24 @@ const JF = (() => {
 
   const profilePage = (role) => (role === 'employer' ? 'profile-employer.html' : 'profile-seeker.html');
 
+  // همان هش ثبت‌نام/ورود
+  async function hash(text) {
+    if (window.crypto && crypto.subtle) {
+      const buffer = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return [...new Uint8Array(buffer)].map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+    let h = 0;
+    for (const ch of text) h = (h * 31 + ch.charCodeAt(0)) | 0;
+    return 'x' + h;
+  }
+
+  // رکوردهای حساب این کاربر (با موبایل و ایمیل)
+  const mine = (list, u) => list.filter((x) =>
+    x.id === u.mobile || (u.email && x.id === u.email) || (u.mobile && x.mobile === u.mobile));
+
   return {
     PROVINCES, ACTIVITIES, esc, profilePage,
 
-    /* کاربر واردشده (یا null). اطلاعات ثبت‌نام + ویرایش‌های پروفایل را یکی می‌کند */
     get() {
       const s = readSession();
       if (!s) return null;
@@ -2127,7 +2120,6 @@ const JF = (() => {
         { role: rec.role, mobile, email, _key: key });
     },
 
-    /* ذخیره‌ی ویرایش‌های پروفایل */
     save(u) {
       const key = u && u._key;
       if (!key) return;
@@ -2136,9 +2128,9 @@ const JF = (() => {
       Object.keys(u).forEach((k) => { if (!['role', 'mobile', 'email', '_key'].includes(k)) extra[k] = u[k]; });
       const all = readProfiles();
       all[key] = extra;
-      localStorage.setItem(PROFILES, JSON.stringify(all));
+      try { localStorage.setItem(PROFILES, JSON.stringify(all)); }
+      catch (e) { return false; }
 
-      // اسم را در خود حساب و نشست هم به‌روز می‌کنیم تا بعد از ورود دوباره هم همان بماند
       if (u.name) {
         const list = readUsers();
         list.forEach((x) => { if (x.mobile === key || x.id === key) x.name = u.name; });
@@ -2150,13 +2142,58 @@ const JF = (() => {
           if (rec && (rec.mobile === key || rec.id === key)) { s.name = u.name; st.setItem(SESSION, JSON.stringify(s)); }
         });
       }
+      return true;
     },
 
-    /* اسمی که در هدر و پروفایل دیده می‌شود: برای کارفرما نام برند/سازمان */
     label(u) {
       if (!u) return 'کاربر';
       if (u.role === 'employer') return u.brand || u.org || u.name || 'کارفرما';
       return u.name || 'کاربر';
+    },
+
+    /* عکس انتخاب‌شده را مربع و کوچک می‌کند و به dataURL برمی‌گرداند */
+    readPhoto(file) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith('image/')) return reject(new Error('type'));
+        if (file.size > 5 * 1024 * 1024) return reject(new Error('size'));
+        const fr = new FileReader();
+        fr.onerror = () => reject(new Error('read'));
+        fr.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('read'));
+          img.onload = () => {
+            const S = 256, c = document.createElement('canvas');
+            c.width = c.height = S;
+            const m = Math.min(img.width, img.height);
+            c.getContext('2d').drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, S, S);
+            resolve(c.toDataURL('image/jpeg', 0.85));
+          };
+          img.src = fr.result;
+        };
+        fr.readAsDataURL(file);
+      });
+    },
+
+    /* تغییر رمز: true یا پیام خطا */
+    async changePassword(u, oldPass, newPass) {
+      const list = readUsers();
+      const rows = mine(list, u);
+      if (!rows.length) return 'حساب پیدا نشد. دوباره وارد شو.';
+      if (rows[0].pass !== await hash(oldPass)) return 'رمز عبور فعلی درست نیست.';
+      const h = await hash(newPass);
+      rows.forEach((x) => { x.pass = h; });
+      localStorage.setItem(USERS, JSON.stringify(list));
+      return true;
+    },
+
+    deleteAccount(u) {
+      const list = readUsers();
+      const gone = mine(list, u);
+      localStorage.setItem(USERS, JSON.stringify(list.filter((x) => !gone.includes(x))));
+      const all = readProfiles();
+      delete all[u._key];
+      localStorage.setItem(PROFILES, JSON.stringify(all));
+      this.logout();
     },
 
     logout() {
@@ -2168,14 +2205,12 @@ const JF = (() => {
 })();
 
 
-/* ===== هدر: دکمه‌ی ورود ⇄ منوی کاربر (در هر صفحه‌ای که .header-left دارد) ===== */
+/* ===== هدر: دکمه‌ی ورود ⇄ منوی کاربر ===== */
 document.addEventListener('DOMContentLoaded', () => {
   const box = document.querySelector('.header-left') || document.querySelector('.header-actions');
   if (!box) return;
 
   const u = JF.get();
-
-  // مهمان: هدر همان حالت عادی می‌ماند (دکمه‌ی ورود / ثبت‌نام)
   if (!u) return;
 
   const isEmp = u.role === 'employer';
@@ -2183,18 +2218,27 @@ document.addEventListener('DOMContentLoaded', () => {
   const base = JF.profilePage(u.role);
   const items = isEmp
     ? [['ads', 'آگهی‌های من'], ['performance', 'مشاهده عملکرد'], ['wallet', 'کیف پول'], ['company', 'اطلاعات شرکت'], ['settings', 'تنظیمات']]
-    : [['resume', 'رزومه من'], ['info', 'اطلاعات پایه'], ['sent', 'رزومه‌های ارسالی'], ['fav', 'علاقه‌مندی‌ها'], ['follow', 'دنبال‌شده‌ها'], ['wallet', 'کیف پول'], ['settings', 'تنظیمات']];
+    : [['resume', 'رزومه من'], ['info', 'اطلاعات پایه'], ['sent', 'رزومه‌های ارسالی'], ['fav', 'علاقه‌مندی‌ها'], ['follow', 'دنبال‌شده‌ها'], ['settings', 'تنظیمات']];
 
-  const svg = (d) => '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
-  const bell = '<button class="icon-btn" type="button" aria-label="اعلان‌ها">' + svg('<path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2-3v-3a7 7 0 0 1 4-6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/>') + '</button>';
-  const heart = '<a class="icon-btn" href="profile-seeker.html#fav" aria-label="علاقه‌مندی‌ها">' + svg('<path d="M12 20.5s-8-5-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 6-8 11-8 11z"/>') + '</a>';
+  /* آیکون‌ها دقیقاً همان SVGهای هدر index.html هستند */
+  const bell = '<button class="icon-btn" type="button" aria-label="اعلان‌ها">' + `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="34" height="44"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"></path> <path d="M9 17v1a3 3 0 0 0 6 0v-1"></path> </svg></svg>` + '</button>';
+  const heart = '<a class="icon-btn" href="profile-seeker.html#fav" aria-label="علاقه‌مندی‌ها">' + `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="30" height="44">
+                <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 512 512">
+                    <g>
+                        <polygon fill="#AC92EB" points="484.344,96.391 412.344,39.062 342.547,33.641 254.672,75.578 237.352,63.594 173.445,33.641 113.531,37.016 34.977,82.953 11.672,156.172 18.336,226.734 92.891,336.578 163.469,413.781 260.664,478.359 312.594,435.75 438.406,324.562 500.328,180.766"></polygon>
+                        <g>
+                            <path d="M362.656,21.344c-41.781,0-79.562,17.156-106.656,44.828C228.898,38.5,191.125,21.344,149.336,21.344 C66.859,21.344,0,88.188,0,170.656c0,170.688,256,320,256,320s256-149.312,256-320C512,88.188,445.141,21.344,362.656,21.344z M370.156,378.438c-46.469,42.688-93.562,74.156-114.156,87.188c-20.594-13.047-67.68-44.5-114.148-87.188 c-35.617-32.734-63.891-65.531-84.016-97.484c-24.219-38.453-36.5-75.547-36.5-110.297c0-34.188,13.312-66.312,37.484-90.5 c24.18-24.172,56.32-37.5,90.516-37.5c17.516,0,34.477,3.484,50.422,10.328c15.406,6.609,29.203,16.078,41,28.109L256,96.656 l15.242-15.562c11.789-12.031,25.602-21.5,41.008-28.109c15.938-6.844,32.906-10.328,50.406-10.328 c34.203,0,66.344,13.328,90.516,37.5c24.172,24.188,37.484,56.312,37.484,90.5c0,34.75-12.281,71.844-36.5,110.297 C434.031,312.906,405.766,345.703,370.156,378.438z"></path>
+                        </g>
+                    </g>
+                </svg>
+            </svg>` + '</a>';
 
   const avatar = u.photo
     ? '<img src="' + JF.esc(u.photo) + '" alt="">'
     : JF.esc(label.trim().charAt(0));
 
   box.innerHTML =
-    (isEmp ? '<a class="hd-employer" href="profile-employer.html#ads">کارفرمایان</a>' + bell : bell + heart) +
+    (isEmp ? '<a class="hd-employer" href="profile-employer.html#ads">کارفرمایان</a>' + bell : heart + bell) +
     '<div class="user-menu">' +
       '<button class="user-btn" type="button" aria-haspopup="true" aria-expanded="false">' +
         '<span class="user-avatar">' + avatar + '</span>' +
@@ -2224,19 +2268,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* ===== صفحه‌های پروفایل (فقط جایی که <body data-role="seeker|employer"> باشد) ===== */
 document.addEventListener('DOMContentLoaded', () => {
-  const page = document.body.dataset.role;     // seeker | employer
-  if (!page) return;                            // بقیه‌ی صفحه‌ها (خانه، مقالات، ثبت‌نام...) کاری ندارند
+  const page = document.body.dataset.role;
+  if (!page) return;
 
   const u = JF.get();
-  if (!u) { location.replace('login.html'); return; }                       // وارد نشده → ورود
-  if (u.role !== page) { location.replace(JF.profilePage(u.role)); return; } // نقش اشتباه → پروفایل خودش
+  if (!u) { location.replace('login.html'); return; }
+  if (u.role !== page) { location.replace(JF.profilePage(u.role)); return; }
 
-  const label = JF.label(u);
-  document.querySelectorAll('[data-user-name]').forEach((el) => { el.textContent = label; });
-  const av = document.getElementById('pfAvatar');
-  if (av) av.innerHTML = u.photo ? '<img src="' + JF.esc(u.photo) + '" alt="">' : JF.esc(label.trim().charAt(0));
+  /* ---------- نام و عکس ---------- */
+  const avatarHTML = () => u.photo
+    ? '<img src="' + JF.esc(u.photo) + '" alt="">'
+    : JF.esc(JF.label(u).trim().charAt(0));
 
-  // تب‌ها با hash: profile-seeker.html#fav
+  function renderIdentity() {
+    document.querySelectorAll('[data-user-name]').forEach((el) => { el.textContent = JF.label(u); });
+    document.querySelectorAll('#pfAvatar, #pfAvatarBig, .user-avatar').forEach((el) => { el.innerHTML = avatarHTML(); });
+    const rm = document.getElementById('pfPhotoRemove');
+    if (rm) rm.hidden = !u.photo;
+  }
+  renderIdentity();
+
+  /* ---------- تب‌ها با hash ---------- */
   const tabs = [...document.querySelectorAll('.pf-nav a')];
   const panes = [...document.querySelectorAll('.pf-pane')];
   function show() {
@@ -2248,30 +2300,291 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('hashchange', show);
   show();
 
-  // لیست‌های کشویی (استان / زمینه‌ی فعالیت) قبل از پر کردن فرم ساخته شوند
+  /* ---------- لیست‌های کشویی ---------- */
   const fill = (sel, list) => {
     sel.innerHTML = '<option value="">انتخاب کنید</option>' + list.map((x) => '<option>' + JF.esc(x) + '</option>').join('');
   };
   document.querySelectorAll('select[data-provinces]').forEach((s) => fill(s, JF.PROVINCES));
   document.querySelectorAll('select[data-activities]').forEach((s) => fill(s, JF.ACTIVITIES));
 
-  // پر کردن فرم‌ها از اطلاعات ذخیره‌شده و ذخیره‌ی دوباره
+  /* ---------- عکس پروفایل ---------- */
+  const photoInput = document.getElementById('pfPhotoInput');
+  const photoMsg = document.getElementById('pfPhotoMsg');
+  const defaultPhotoNote = photoMsg ? photoMsg.textContent : '';
+
+  document.querySelectorAll('[data-photo-pick]').forEach((b) =>
+    b.addEventListener('click', () => {
+      // اگر کاربر از سایدبار روی دوربین زد، به بخش عکس ببریمش
+      if (photoInput) photoInput.click();
+    })
+  );
+
+  if (photoInput) {
+    photoInput.addEventListener('change', async () => {
+      const file = photoInput.files[0];
+      photoInput.value = '';
+      if (!file) return;
+      try {
+        u.photo = await JF.readPhoto(file);
+        if (JF.save(u) === false) throw new Error('store');
+        renderIdentity();
+        if (photoMsg) { photoMsg.textContent = 'عکس پروفایل ذخیره شد.'; setTimeout(() => { photoMsg.textContent = defaultPhotoNote; }, 2500); }
+      } catch (err) {
+        const text = err.message === 'size' ? 'حجم عکس بیشتر از ۵ مگابایت است.'
+          : err.message === 'type' ? 'لطفاً یک فایل عکس انتخاب کن.'
+          : 'ذخیره‌ی عکس انجام نشد. عکس دیگری امتحان کن.';
+        if (photoMsg) photoMsg.textContent = text;
+      }
+    });
+  }
+
+  const photoRemove = document.getElementById('pfPhotoRemove');
+  if (photoRemove) {
+    photoRemove.addEventListener('click', () => {
+      delete u.photo;
+      JF.save(u);
+      renderIdentity();
+    });
+  }
+
+  /* ---------- فرم‌های ذخیره‌شونده (فیلدها + تیک‌ها) ---------- */
   document.querySelectorAll('form[data-save]').forEach((f) => {
-    [...f.elements].forEach((el) => { if (el.name && u[el.name]) el.value = u[el.name]; });
+    [...f.elements].forEach((el) => {
+      if (!el.name) return;
+      if (el.type === 'checkbox') {
+        if (u[el.name] !== undefined) el.checked = Boolean(u[el.name]);
+      } else if (u[el.name]) {
+        el.value = u[el.name];
+      }
+    });
 
     f.addEventListener('submit', (e) => {
       e.preventDefault();
       [...f.elements].forEach((el) => {
-        if (el.name && !el.readOnly) u[el.name] = el.value.trim ? el.value.trim() : el.value;
+        if (!el.name || el.readOnly) return;
+        if (el.type === 'checkbox') u[el.name] = el.checked;
+        else u[el.name] = el.value.trim ? el.value.trim() : el.value;
       });
       JF.save(u);
 
       const m = f.querySelector('.pf-ok');
       if (m) { m.hidden = false; setTimeout(() => { m.hidden = true; }, 2000); }
 
-      const nl = JF.label(u);
-      document.querySelectorAll('[data-user-name]').forEach((el) => { el.textContent = nl; });
-      if (av) av.innerHTML = u.photo ? '<img src="' + JF.esc(u.photo) + '" alt="">' : JF.esc(nl.trim().charAt(0));
+      renderIdentity();
     });
   });
+
+  /* ---------- تغییر رمز ---------- */
+  const pwForm = document.getElementById('pwForm');
+  if (pwForm) {
+    const ok = pwForm.querySelector('.pf-ok');
+    const err = pwForm.querySelector('.pf-err');
+    const say = (text) => { err.textContent = text; err.hidden = !text; ok.hidden = true; };
+
+    pwForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const cur = document.getElementById('curPass').value;
+      const n1 = document.getElementById('newPass').value;
+      const n2 = document.getElementById('newPass2').value;
+
+      if (!cur) return say('رمز عبور فعلی را وارد کن.');
+      if (n1.length < 8) return say('رمز جدید باید حداقل ۸ کاراکتر باشد.');
+      if (n1 !== n2) return say('تکرار رمز جدید یکی نیست.');
+      if (n1 === cur) return say('رمز جدید باید با رمز فعلی فرق داشته باشد.');
+
+      const res = await JF.changePassword(u, cur, n1);
+      if (res !== true) return say(res);
+
+      say('');
+      pwForm.reset();
+      ok.hidden = false;
+      setTimeout(() => { ok.hidden = true; }, 2500);
+    });
+  }
+
+  /* ---------- حذف حساب ---------- */
+  const del = document.getElementById('pfDelete');
+  if (del) {
+    del.addEventListener('click', () => {
+      if (confirm('حساب شما برای همیشه حذف می‌شود. مطمئنی؟')) JF.deleteAccount(u);
+    });
+  }
 });
+
+
+/* =========================================================
+   دروازه‌ی ورود + رزومه‌ساز + علاقه‌مندی‌ها
+   - «ساخت رزومه» (index) → اگر وارد نشده: پیام ورود | اگر وارد شده: resume.html
+   - «ارسال رزومه» (index و jobs) → همین رفتار
+   - قلب (jobs) → اگر وارد نشده: پیام ورود | اگر وارد شده: ذخیره در علاقه‌مندی‌های پروفایل
+   ========================================================= */
+(function () {
+  let dialog = null;
+
+  function openGate(title, text, goLogin) {
+    if (!dialog) {
+      dialog = document.createElement('dialog');
+      dialog.className = 'jf-gate';
+      dialog.setAttribute('aria-labelledby', 'jfGateTitle');
+      document.body.appendChild(dialog);
+      dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    }
+
+    dialog.innerHTML =
+      '<div class="jf-gate-box">' +
+        '<div class="jf-gate-icon" aria-hidden="true">🔒</div>' +
+        '<h2 id="jfGateTitle"></h2>' +
+        '<p></p>' +
+        '<div class="jf-gate-actions">' +
+          (goLogin ? '<a class="jf-gate-go" href="login.html">ادامه و ورود</a>' : '') +
+          '<button type="button" class="jf-gate-skip">' + (goLogin ? 'فعلاً نه' : 'متوجه شدم') + '</button>' +
+        '</div>' +
+        (goLogin ? '<small>حساب ندارید؟ <a href="register.html?role=seeker">ثبت‌نام کنید</a></small>' : '') +
+      '</div>';
+
+    dialog.querySelector('h2').textContent = title;
+    dialog.querySelector('p').textContent = text;
+    dialog.querySelector('.jf-gate-skip').addEventListener('click', () => dialog.close());
+    dialog.showModal();
+  }
+
+  /* بررسی می‌کند کاربر کارجوی واردشده است؛ اگر نبود پیام می‌دهد و null برمی‌گرداند */
+  function requireSeeker(loginText, employerText) {
+    const user = JF.get();
+    if (!user) {
+      openGate('اول وارد حساب خود شوید', loginText, true);
+      return null;
+    }
+    if (user.role === 'employer') {
+      openGate('این بخش مخصوص کارجویان است', employerText, false);
+      return null;
+    }
+    return user;
+  }
+
+  const cardInfo = (card) => ({
+    id: ((card.querySelector('h3')?.textContent || '') + '|' +
+         (card.querySelector('.jb-role p, .company-name')?.textContent || '')).trim(),
+    title: card.querySelector('h3')?.textContent.trim() || '',
+    company: card.querySelector('.jb-role p, .company-name')?.textContent.trim() || '',
+    city: (card.querySelector('.pin')?.textContent || '').replace('📍', '').trim(),
+    salary: (card.querySelector('.jb-salary')?.textContent || card.querySelector('.job-salary')?.textContent || '').trim(),
+    logo: card.querySelector('.jb-logo img, .company-logo img')?.getAttribute('src') || ''
+  });
+
+  /* فاز capture: قبل از onclick داخل HTML اجرا می‌شود و جلویش را می‌گیرد */
+  document.addEventListener('click', (e) => {
+
+    /* ۱) دکمه‌ی «ساخت رزومه» در index.html */
+    const build = e.target.closest('.resume-box button');
+    if (build) {
+      e.stopPropagation();
+      e.preventDefault();
+      if (requireSeeker(
+        'برای ساخت رزومه، لطفاً ابتدا وارد حساب کاربری خود شوید.',
+        'شما با حساب کارفرما وارد شده‌اید. برای ساخت رزومه با حساب کارجو وارد شوید.'
+      )) {
+        window.location.href = 'resume.html';
+      }
+      return;
+    }
+
+    /* ۲) «ارسال رزومه» در index.html (مشاغل ویژه) و jobs.html */
+    const apply = e.target.closest('.jobs-section .job-action button, .jb-apply');
+    if (apply && !apply.closest('.career-page')) {
+      e.stopPropagation();
+      const card = apply.closest('.job-card, .jb-card');
+      const job = card ? card.querySelector('h3').textContent.trim() : '';
+      if (requireSeeker(
+        'برای ارسال رزومه جهت موقعیت «' + job + '»، لطفاً ابتدا وارد حساب کاربری خود شوید.',
+        'شما با حساب کارفرما وارد شده‌اید. برای ارسال رزومه با حساب کارجو وارد شوید.'
+      )) {
+        window.location.href = 'resume.html';
+      }
+      return;
+    }
+
+    /* ۳) قلب علاقه‌مندی در jobs.html */
+    const like = e.target.closest('.jb-like');
+    if (like) {
+      e.stopPropagation();
+      const user = requireSeeker(
+        'برای ذخیره‌ی آگهی در علاقه‌مندی‌ها، لطفاً ابتدا وارد حساب کاربری خود شوید.',
+        'ذخیره‌ی آگهی فقط برای حساب کارجو فعال است.'
+      );
+      if (!user) return;
+
+      const info = cardInfo(like.closest('.jb-card'));
+      let favs = Array.isArray(user.favorites) ? user.favorites : [];
+      const exists = favs.some((f) => f.id === info.id);
+
+      favs = exists ? favs.filter((f) => f.id !== info.id) : favs.concat(info);
+      user.favorites = favs;
+      JF.save(user);
+      like.classList.toggle('is-liked', !exists);
+    }
+  }, true);
+
+  /* قلب‌های آگهی‌هایی که قبلاً ذخیره شده‌اند پر شوند */
+  document.addEventListener('DOMContentLoaded', () => {
+    const likes = document.querySelectorAll('.jb-like');
+    if (!likes.length) return;
+    const user = JF.get();
+    if (!user || user.role !== 'seeker' || !Array.isArray(user.favorites)) return;
+
+    likes.forEach((btn) => {
+      const id = cardInfo(btn.closest('.jb-card')).id;
+      btn.classList.toggle('is-liked', user.favorites.some((f) => f.id === id));
+    });
+  });
+
+  /* نمایش علاقه‌مندی‌ها در صفحه‌ی پروفایل کارجو (نیاز به <div id="pfFavList"> در HTML) */
+  /* نمایش علاقه‌مندی‌ها در صفحه‌ی پروفایل کارجو */
+  document.addEventListener('DOMContentLoaded', () => {
+    let box = document.getElementById('pfFavList');
+
+    // اگر در HTML جایی برای لیست نبود، خودش داخل بخش علاقه‌مندی‌ها می‌سازد
+    if (!box) {
+      const pane = document.getElementById('fav');
+      if (!pane) return;
+
+      [...pane.children].forEach((el) => { if (el.tagName !== 'H2') el.remove(); });
+
+      box = document.createElement('div');
+      box.id = 'pfFavList';
+      box.className = 'pf-list';
+      pane.appendChild(box);
+    }
+
+    function render() {
+      const user = JF.get();
+      const favs = user && Array.isArray(user.favorites) ? user.favorites : [];
+
+      if (!favs.length) {
+        box.innerHTML = '<p class="pf-note">هنوز آگهی‌ای ذخیره نکرده‌اید. در صفحه‌ی مشاغل روی قلب هر آگهی بزنید.</p>';
+        return;
+      }
+
+      box.innerHTML = favs.map((f, i) =>
+        '<div class="pf-item"><div><b>' + JF.esc(f.title) + '</b>' +
+        '<small>' + JF.esc(f.company) + (f.city ? ' • ' + JF.esc(f.city) : '') +
+        (f.salary ? ' • ' + JF.esc(f.salary) : '') + '</small></div>' +
+        '<button type="button" class="pf-btn ghost" data-rm="' + i + '">حذف</button></div>'
+      ).join('');
+    }
+
+    box.addEventListener('click', (e) => {
+      const rm = e.target.closest('[data-rm]');
+      if (!rm) return;
+
+      const user = JF.get();
+      if (!user || !Array.isArray(user.favorites)) return;
+
+      user.favorites.splice(Number(rm.dataset.rm), 1);
+      JF.save(user);
+      render();
+    });
+
+    render();
+  });
+})();
