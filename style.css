@@ -8749,3 +8749,554 @@ html:has(.jf-gate[open]) {
     opacity: 0.75;
     transform: none;
 }
+
+.brand-item {
+    width: 140px;
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.brand-item img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.brand-item:hover img {
+    transform: scale(1.08);
+}
+
+
+/* اندازه کلی جایگاه لوگوها */
+.brand-item {
+    width: 140px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: visible;
+}
+
+/* تنظیم عمومی تصاویر */
+.brand-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* تپسی: بزرگ‌تر */
+.brand-item.tapsi img {
+    transform: scale(1.7);
+}
+
+/* اسنپ: کوچک‌تر */
+.brand-item.snapp img {
+    transform: scale(0.75);
+}
+
+/* بامیلو */
+.brand-item.bamilo img {
+    transform: scale(0.9);
+}
+
+/* ایرانسل */
+.brand-item.irancell img {
+    transform: scale(1.1);
+}
+
+/* همراه اول */
+.brand-item.hamrah img {
+    transform: scale(1.1);
+}
+
+/* دیجی‌کالا */
+.brand-item.digikala img {
+    transform: scale(1.1);
+}
+
+
+
+/* بزرگ‌تر کردن لوگوهای کوچک */
+
+.brand-item.alibaba img {
+    transform: scale(1.6);
+}
+
+.brand-item.digikala img {
+    transform: scale(1.6);
+}
+
+.brand-item.snapp img {
+    transform: scale(1.5);
+}
+
+.company-back:hover svg path {
+    fill: #6104c8;
+    transition: fill 0.3s ease;
+}
+
+.company-back svg path {
+    fill: #ffffff;
+    transition: fill 0.3s ease;
+}
+
+/* ===== JobFinder Notification System ===== */
+
+.jf-notification-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 50px;
+    background: #e83e65;
+    color: #fff;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-btn {
+    position: relative;
+}
+
+/* پنل اعلان‌ها */
+
+.jf-notification-panel {
+    position: fixed;
+    top: 85px;
+    left: 25px;
+    z-index: 9999;
+    width: 380px;
+    max-width: calc(100vw - 30px);
+    max-height: 75vh;
+    overflow: hidden;
+    direction: rtl;
+    background: #fff;
+    border: 1px solid #eee9fa;
+    border-radius: 20px;
+    box-shadow: 0 15px 50px rgba(35, 20, 75, .17);
+    font-family: iranyeka, sans-serif;
+    animation: jfNotificationIn .25s ease;
+}
+
+.jf-notification-panel[hidden] {
+    display: none;
+}
+
+.jf-notification-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px;
+    border-bottom: 1px solid #f0edf6;
+}
+
+.jf-notification-head strong {
+    color: #30204f;
+    font-size: 16px;
+}
+
+.jf-notification-close {
+    border: none;
+    background: #f3efff;
+    color: #7049ca;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.jf-notification-list {
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: 12px;
+}
+
+.jf-notification-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 14px 10px;
+    border-bottom: 1px solid #f0edf6;
+    border-radius: 12px;
+}
+
+.jf-notification-item:last-child {
+    border-bottom: none;
+}
+
+.jf-notification-item:not(.is-read) {
+    background: #f8f5ff;
+}
+
+.jf-notification-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #eee8ff;
+}
+
+.jf-notification-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.jf-notification-content strong {
+    display: block;
+    font-size: 13px;
+    color: #38245f;
+}
+
+.jf-notification-content p {
+    margin: 6px 0;
+    color: #777184;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.jf-notification-content small {
+    color: #aaa3b5;
+    font-size: 10px;
+}
+
+.jf-notification-delete {
+    border: none;
+    background: transparent;
+    color: #aaa;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.jf-notification-delete:hover {
+    color: #e04464;
+}
+
+.jf-notification-empty {
+    padding: 35px 10px;
+    text-align: center;
+    color: #999;
+    font-size: 13px;
+}
+
+.jf-notification-empty span {
+    font-size: 30px;
+}
+
+/* پیام کوچک روی صفحه */
+
+.jf-notification-toast {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 10001;
+    width: 320px;
+    max-width: calc(100vw - 40px);
+    padding: 17px;
+    border: 1px solid #eee8fa;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 12px 35px rgba(35, 20, 75, .15);
+    direction: rtl;
+    font-family: iranyeka, sans-serif;
+    opacity: 0;
+    transform: translateY(-15px);
+    transition: .3s ease;
+}
+
+.jf-notification-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.jf-notification-toast strong {
+    color: #6038bd;
+    font-size: 14px;
+}
+
+.jf-notification-toast p {
+    margin: 7px 0 0;
+    color: #6f687b;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* پنجره اجازه اعلان */
+
+.jf-notification-consent {
+    width: min(420px, calc(100% - 30px));
+    padding: 0;
+    border: none;
+    border-radius: 22px;
+    margin: auto;
+    background: #fff;
+    color: #30204f;
+    direction: rtl;
+    font-family: iranyeka, sans-serif;
+    box-shadow: 0 20px 60px rgba(30, 15, 70, .25);
+}
+
+.jf-notification-consent::backdrop {
+    background: rgba(25, 15, 50, .4);
+    backdrop-filter: blur(6px);
+}
+
+.jf-consent-content {
+    padding: 30px 25px 24px;
+    text-align: center;
+}
+
+.jf-consent-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 15px;
+    display: grid;
+    place-items: center;
+    border-radius: 20px;
+    background: #f0eaff;
+    font-size: 30px;
+}
+
+.jf-consent-content h2 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.jf-consent-content p {
+    color: #777184;
+    font-size: 13px;
+    line-height: 2.2;
+}
+
+.jf-consent-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 23px;
+}
+
+.jf-consent-actions button {
+    flex: 1;
+    min-height: 45px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.jf-consent-yes {
+    border: 1px solid #6038bd;
+    background: #6038bd;
+    color: #fff;
+}
+
+.jf-consent-no {
+    border: 1px solid #e8e3f0;
+    background: #fff;
+    color: #5e566d;
+}
+
+@keyframes jfNotificationIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 500px) {
+    .jf-notification-panel {
+        left: 10px;
+        right: 10px;
+        top: 75px;
+        width: auto;
+    }
+
+    .jf-notification-toast {
+        right: 10px;
+        top: 10px;
+    }
+}
+
+/* ===== Company Favorites ===== */
+
+.company-fav-count {
+    position: absolute;
+    top: -5px;
+    right: -7px;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 50px;
+    background: #e34d76;
+    color: #fff;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.jf-company-favorite {
+    width: 48px;
+    height: 48px;
+    border: 1px solid #eee6fb;
+    border-radius: 14px;
+    background: #f7f3ff;
+    color: #8d78bd;
+    font-size: 28px;
+    cursor: pointer;
+    transition: .25s;
+    flex-shrink: 0;
+}
+
+.jf-company-favorite:hover,
+.jf-company-favorite.active {
+    background: #f0e9ff;
+    color: #6038bd;
+}
+
+.pf-company-favorites {
+    display: grid;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.pf-company-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    border: 1px solid #eee9f5;
+    border-radius: 16px;
+    background: #fff;
+    transition: .2s;
+}
+
+.pf-company-card:hover {
+    box-shadow: 0 8px 25px rgba(70, 40, 130, .08);
+}
+
+.pf-company-logo {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: #f5f0ff;
+    overflow: hidden;
+}
+
+.pf-company-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 7px;
+}
+
+.pf-company-logo span {
+    color: #6038bd;
+    font-size: 23px;
+}
+
+.pf-company-info {
+    flex: 1;
+}
+
+.pf-company-info h3 {
+    margin: 0 0 7px;
+    font-size: 15px;
+    color: #30234c;
+}
+
+.pf-company-info small {
+    color: #999;
+    font-size: 11px;
+}
+
+.pf-company-view,
+.pf-company-remove {
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 12px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.pf-company-view {
+    background: #6038bd;
+    color: white;
+}
+
+.pf-company-remove {
+    border: 1px solid #f1dce4;
+    background: white;
+    color: #d34b70;
+}
+
+.pf-company-empty {
+    padding: 45px 20px;
+    text-align: center;
+    border: 1px dashed #ded4f0;
+    border-radius: 17px;
+    background: #fff;
+}
+
+.pf-company-empty div {
+    color: #a68bdf;
+    font-size: 48px;
+}
+
+.pf-company-empty h3 {
+    color: #30234c;
+    font-size: 16px;
+}
+
+.pf-company-empty p {
+    color: #999;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.pf-company-empty a {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 11px 20px;
+    border-radius: 10px;
+    background: #6038bd;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .pf-company-card {
+        flex-wrap: wrap;
+    }
+
+    .pf-company-view,
+    .pf-company-remove {
+        flex: 1;
+        text-align: center;
+    }
+}

@@ -139,7 +139,7 @@ function makeSelect(select) {
 }
 
 document.querySelectorAll(
-    ".job-search select, .jb-searchbar select, .jb-search-panel select"
+    ".job-search select, .jb-searchbar select, .jb-search-panel select, .career-page .filter-group select"
 ).forEach(makeSelect);
 
 
@@ -1825,6 +1825,31 @@ document.querySelectorAll(".category").forEach(card => {
     // این کد فقط در صفحه رزومه ساز اجرا می‌شود
     if (!folder || !startButton || !builder || !form) return;
 
+    /* رفتن به فیلد بعدی با Enter */
+form.addEventListener("keydown", function (e) {
+
+    if (e.key !== "Enter") return;
+
+    // داخل کادرهای چندخطی Enter باید خط جدید ایجاد کند
+    if (e.target.tagName === "TEXTAREA") return;
+
+    // فقط برای فیلدهای ورودی
+    if (e.target.tagName !== "INPUT") return;
+
+    e.preventDefault();
+
+    const inputs = Array.from(
+        form.querySelectorAll(
+            'input:not([type="hidden"]):not([disabled]), textarea:not([disabled])'
+        )
+    );
+
+    const currentIndex = inputs.indexOf(e.target);
+
+    if (currentIndex !== -1 && inputs[currentIndex + 1]) {
+        inputs[currentIndex + 1].focus();
+    }
+}, true);
 
     /* ===== OPEN FOLDER ===== */
 
@@ -2522,6 +2547,20 @@ document.addEventListener('DOMContentLoaded', () => {
       user.favorites = favs;
       JF.save(user);
       like.classList.toggle('is-liked', !exists);
+      console.log("قلب کلیک شد:", info, typeof window.JFNotify);
+      if (!exists && typeof window.JFNotify === "function") {
+    window.JFNotify(
+        "به علاقه‌مندی‌ها اضافه شد ❤️",
+        info.title + " از شرکت " + info.company + " به علاقه‌مندی‌های شما اضافه شد."
+    );
+}
+
+if (exists && typeof window.JFNotify === "function") {
+    window.JFNotify(
+        "از علاقه‌مندی‌ها حذف شد",
+        info.title + " از علاقه‌مندی‌های شما حذف شد."
+    );
+}
     }
   }, true);
 
@@ -2588,3 +2627,443 @@ document.addEventListener('DOMContentLoaded', () => {
     render();
   });
 })();
+
+/* =========================================
+   JOBFINDER - سیستم اعلان‌های داخل سایت
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const bell = document.querySelector(
+        '.icon-btn[aria-label="اعلان‌ها"]'
+    );
+
+    if (!bell) return;
+
+    const user = typeof JF !== "undefined" ? JF.get() : null;
+    if (!user) return;
+
+    const storageKey = "jf_notifications_" + (user._key || "user");
+    const consentKey = "jf_notification_consent_" + (user._key || "user");
+
+    let notifications = [];
+
+    try {
+        notifications = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        if (!Array.isArray(notifications)) notifications = [];
+    } catch (error) {
+        notifications = [];
+    }
+
+    /* ساخت پنل اعلان‌ها */
+    const panel = document.createElement("div");
+    panel.className = "jf-notification-panel";
+    panel.hidden = true;
+
+    panel.innerHTML = `
+        <div class="jf-notification-head">
+            <strong>اعلان‌های من</strong>
+            <button type="button" class="jf-notification-close">×</button>
+        </div>
+
+        <div class="jf-notification-list"></div>
+    `;
+
+    document.body.appendChild(panel);
+
+    const list = panel.querySelector(".jf-notification-list");
+
+    /* ذخیره اعلان‌ها */
+    function saveNotifications() {
+        localStorage.setItem(storageKey, JSON.stringify(notifications));
+    }
+
+    /* تعداد اعلان‌های خوانده‌نشده */
+    function updateBadge() {
+        let badge = bell.querySelector(".jf-notification-badge");
+
+        const unread = notifications.filter(item => !item.read).length;
+
+        if (unread > 0) {
+            if (!badge) {
+                badge = document.createElement("span");
+                badge.className = "jf-notification-badge";
+                bell.appendChild(badge);
+            }
+
+            badge.textContent = unread > 99 ? "99+" : unread;
+        } else if (badge) {
+            badge.remove();
+        }
+    }
+
+    /* نمایش اعلان‌ها در پنل */
+    function renderNotifications() {
+
+        if (!notifications.length) {
+            list.innerHTML = `
+                <div class="jf-notification-empty">
+                    <span>🔔</span>
+                    <p>هنوز اعلانی ندارید.</p>
+                </div>
+            `;
+            updateBadge();
+            return;
+        }
+
+        list.innerHTML = notifications.map(item => `
+            <div class="jf-notification-item ${item.read ? "is-read" : ""}"
+                 data-id="${item.id}">
+
+                <div class="jf-notification-icon">🔔</div>
+
+                <div class="jf-notification-content">
+                    <strong>${escapeText(item.title)}</strong>
+                    <p>${escapeText(item.message)}</p>
+                    <small>${escapeText(item.date)}</small>
+                </div>
+
+                <button type="button"
+                        class="jf-notification-delete"
+                        data-delete="${item.id}"
+                        aria-label="حذف اعلان">×</button>
+            </div>
+        `).join("");
+
+        updateBadge();
+    }
+
+    /* جلوگیری از وارد شدن HTML داخل اعلان */
+    function escapeText(value) {
+        return String(value).replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+    }
+
+    /* افزودن اعلان جدید */
+    window.JFNotify = function (title, message) {
+
+        const notification = {
+            id: Date.now().toString() + Math.random().toString(16).slice(2),
+            title: title,
+            message: message,
+            date: new Date().toLocaleString("fa-IR"),
+            read: false
+        };
+
+        notifications.unshift(notification);
+
+        saveNotifications();
+        renderNotifications();
+
+        /* پیام کوچک روی صفحه */
+        const toast = document.createElement("div");
+        toast.className = "jf-notification-toast";
+
+        toast.innerHTML = `
+            <strong>${escapeText(title)}</strong>
+            <p>${escapeText(message)}</p>
+        `;
+
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+            toast.classList.add("show");
+        }, 10);
+
+        setTimeout(() => {
+            toast.classList.remove("show");
+            setTimeout(() => toast.remove(), 300);
+        }, 3500);
+    };
+
+    /* باز و بسته کردن پنل با زنگوله */
+    bell.addEventListener("click", function (event) {
+        event.stopPropagation();
+
+        panel.hidden = !panel.hidden;
+
+        if (!panel.hidden) {
+            notifications.forEach(item => item.read = true);
+            saveNotifications();
+            renderNotifications();
+        }
+    });
+
+    panel.addEventListener("click", function (event) {
+        event.stopPropagation();
+    });
+
+    panel.querySelector(".jf-notification-close").addEventListener("click", function () {
+        panel.hidden = true;
+    });
+
+    /* حذف تکی اعلان */
+    list.addEventListener("click", function (event) {
+
+        const deleteButton = event.target.closest("[data-delete]");
+
+        if (!deleteButton) return;
+
+        const id = deleteButton.dataset.delete;
+
+        notifications = notifications.filter(item => item.id !== id);
+
+        saveNotifications();
+        renderNotifications();
+    });
+
+    /* بستن پنل با کلیک بیرون */
+    document.addEventListener("click", function (event) {
+        if (!panel.contains(event.target) && !bell.contains(event.target)) {
+            panel.hidden = true;
+        }
+    });
+
+    /* بستن با Escape */
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") panel.hidden = true;
+    });
+
+    /* پنجره اجازه دریافت اعلان در اولین ورود */
+    if (!localStorage.getItem(consentKey)) {
+
+        const dialog = document.createElement("dialog");
+        dialog.className = "jf-notification-consent";
+
+        dialog.innerHTML = `
+            <div class="jf-consent-content">
+                <div class="jf-consent-icon">🔔</div>
+
+                <h2>اعلان‌های JobFinder</h2>
+
+                <p>
+                    آیا می‌خواهید اعلان‌های مربوط به فرصت‌های شغلی
+                    و شرکت‌های موردعلاقه‌تان را دریافت کنید؟
+                </p>
+
+                <div class="jf-consent-actions">
+                    <button class="jf-consent-yes" type="button">
+                        بله، حتماً
+                    </button>
+
+                    <button class="jf-consent-no" type="button">
+                        فعلاً نه
+                    </button>
+                </div>
+            </div>
+        `;
+
+        document.body.appendChild(dialog);
+
+        dialog.querySelector(".jf-consent-yes").addEventListener("click", function () {
+            localStorage.setItem(consentKey, "yes");
+            dialog.close();
+            dialog.remove();
+
+            window.JFNotify(
+                "اعلان‌ها فعال شدند",
+                "از این به بعد اعلان‌های JobFinder را داخل سایت مشاهده می‌کنید."
+            );
+        });
+
+        dialog.querySelector(".jf-consent-no").addEventListener("click", function () {
+            localStorage.setItem(consentKey, "no");
+            dialog.close();
+            dialog.remove();
+        });
+
+        dialog.showModal();
+    }
+
+    renderNotifications();
+});
+
+
+
+/* =========================================
+   JOBFINDER - علاقه‌مندی شرکت‌ها
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const user = JF.get();
+
+    if (!user || user.role !== "seeker") return;
+
+    const storageKey = "jf_company_favorites_" + user._key;
+
+    function getFavorites() {
+        try {
+            const data = JSON.parse(localStorage.getItem(storageKey) || "[]");
+            return Array.isArray(data) ? data : [];
+        } catch {
+            return [];
+        }
+    }
+
+    function saveFavorites(data) {
+        localStorage.setItem(storageKey, JSON.stringify(data));
+        updateHeartCount();
+    }
+
+    /* شمارنده قلب هدر */
+    function updateHeartCount() {
+        const heart = document.querySelector(
+            '.header-left .icon-btn[aria-label="علاقه‌مندی‌ها"]'
+        );
+
+        if (!heart) return;
+
+        let badge = heart.querySelector(".company-fav-count");
+        const count = getFavorites().length;
+
+        if (count > 0) {
+            if (!badge) {
+                badge = document.createElement("span");
+                badge.className = "company-fav-count";
+                heart.appendChild(badge);
+            }
+
+            badge.textContent = count;
+        } else if (badge) {
+            badge.remove();
+        }
+    }
+
+    /* افزودن دکمه قلب به صفحه شرکت */
+    const companyProfile = document.querySelector(".company-profile");
+
+    if (companyProfile) {
+        const title = companyProfile.querySelector(".company-title h2");
+        const logo = companyProfile.querySelector(".company-logo img");
+
+        if (title) {
+            const name = title.textContent.trim();
+            const image = logo ? logo.getAttribute("src") : "";
+            const page = location.pathname.split("/").pop();
+
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "jf-company-favorite";
+            button.setAttribute("aria-label", "افزودن شرکت به علاقه‌مندی‌ها");
+
+            function syncButton() {
+                const active = getFavorites().some(item => item.page === page);
+
+                button.classList.toggle("active", active);
+                button.textContent = active ? "♥" : "♡";
+            }
+
+            button.addEventListener("click", function () {
+                let favorites = getFavorites();
+                const exists = favorites.some(item => item.page === page);
+
+                if (exists) {
+                    favorites = favorites.filter(item => item.page !== page);
+                } else {
+                    favorites.push({
+                        name: name,
+                        logo: image,
+                        page: page
+                    });
+                }
+
+                saveFavorites(favorites);
+                syncButton();
+
+                if (typeof window.JFNotify === "function") {
+                    window.JFNotify(
+                        exists ? "حذف از علاقه‌مندی‌ها" : "شرکت ذخیره شد",
+                        exists
+                            ? name + " از شرکت‌های موردعلاقه حذف شد."
+                            : name + " به شرکت‌های موردعلاقه اضافه شد."
+                    );
+                }
+            });
+
+            const mainButton = companyProfile.querySelector(".company-main-btn");
+
+            if (mainButton) {
+                mainButton.insertAdjacentElement("beforebegin", button);
+            } else {
+                companyProfile.appendChild(button);
+            }
+
+            syncButton();
+        }
+    }
+
+    /* نمایش شرکت‌ها در صفحه علاقه‌مندی‌ها */
+    function renderCompanyFavorites() {
+        const container = document.getElementById("companyFavoritesList");
+
+        if (!container) return;
+
+        const favorites = getFavorites();
+
+        if (!favorites.length) {
+            container.innerHTML = `
+                <div class="pf-company-empty">
+                    <div>♡</div>
+                    <h3>هنوز شرکتی ذخیره نکرده‌اید</h3>
+                    <p>در صفحه شرکت‌ها روی قلب بزنید تا شرکت موردعلاقه‌تان اینجا نمایش داده شود.</p>
+                    <a href="companies.html">مشاهده شرکت‌ها</a>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = favorites.map((company, index) => `
+            <article class="pf-company-card">
+                <div class="pf-company-logo">
+                    ${
+                        company.logo
+                            ? `<img src="${JF.esc(company.logo)}" alt="${JF.esc(company.name)}">`
+                            : `<span>${JF.esc(company.name.charAt(0))}</span>`
+                    }
+                </div>
+
+                <div class="pf-company-info">
+                    <h3>${JF.esc(company.name)}</h3>
+                    <small>شرکت موردعلاقه شما</small>
+                </div>
+
+                <a class="pf-company-view"
+                   href="${JF.esc(company.page)}">
+                    مشاهده شرکت
+                </a>
+
+                <button type="button"
+                        class="pf-company-remove"
+                        data-remove-company="${index}">
+                    حذف
+                </button>
+            </article>
+        `).join("");
+    }
+
+    /* حذف شرکت از صفحه علاقه‌مندی‌ها */
+    document.addEventListener("click", function (event) {
+        const button = event.target.closest("[data-remove-company]");
+
+        if (!button) return;
+
+        const index = Number(button.dataset.removeCompany);
+        const favorites = getFavorites();
+
+        favorites.splice(index, 1);
+
+        saveFavorites(favorites);
+        renderCompanyFavorites();
+    });
+
+    renderCompanyFavorites();
+    updateHeartCount();
+
+});
+
