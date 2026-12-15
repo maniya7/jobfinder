@@ -289,7 +289,7 @@ body {
 }
 
 /* ===== ویدیوی پس‌زمینه‌ی هیرو ===== */
-/* عکس hero.png همان پس‌زمینه‌ی قبلی .hero است و فقط وقتی دیده می‌شود که ویدیو لود نشود */
+/* عکس hero.webp همان پس‌زمینه‌ی قبلی .hero است و فقط وقتی دیده می‌شود که ویدیو لود نشود */
 .hero-video {
     position: absolute;
     inset: 0;
@@ -1095,7 +1095,7 @@ body {
 }
 
 .resume-box {
-    background: url("./image/Purple Resume Card with Glossy Pen.png") center / cover no-repeat;
+    background: url("./image/Purple\ Resume\ Card\ with\ Glossy\ Pen_.webp") center / cover no-repeat;
     padding: 20px;
     border-radius: 25px;
     min-height: 200px;
@@ -1408,7 +1408,7 @@ body {
 
 /* تصاویر */
 .why-card {
-    --img: url("image/why-jobfinder.jpg");
+    --img: url("image/why-jobfinder_.webp");
     isolation: isolate;
     padding-left: 36%;
     min-height: 245px;
@@ -1421,13 +1421,13 @@ body {
 
 
 .ad-one {
-    --img: url("image/Research.png");
+    --img: url("image/Research_.webp");
     min-height: 190px;
     background-image: var(--img);
 }
 
 .ad-two {
-    --img: url("image/Business.png");
+    --img: url("image/Business_.webp");
     min-height: 190px;
     background-image: var(--img);
 }
@@ -2558,7 +2558,7 @@ html {
     /* از بالا به پایین: لایه‌ی بنفش ملایم، عکس، رنگ پشتیبان (اگه عکس نبود) */
     background:
         linear-gradient(135deg, rgba(36, 16, 96, 0.62), rgba(122, 79, 216, 0.34)),
-        url("./image/auth-bg.jpg") center / cover no-repeat,
+        url("./image/auth-bg.webp") center / cover no-repeat,
         linear-gradient(135deg, #2a1470, #7a4fd8);
 }
 
