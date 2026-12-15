@@ -2243,7 +2243,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const base = JF.profilePage(u.role);
   const items = isEmp
     ? [['ads', 'آگهی‌های من'], ['performance', 'مشاهده عملکرد'], ['wallet', 'کیف پول'], ['company', 'اطلاعات شرکت'], ['settings', 'تنظیمات']]
-    : [['resume', 'رزومه من'], ['info', 'اطلاعات پایه'], ['sent', 'رزومه‌های ارسالی'], ['fav', 'علاقه‌مندی‌ها'], ['follow', 'دنبال‌شده‌ها'], ['settings', 'تنظیمات']];
+    : [['resume', 'رزومه من'], ['info', 'اطلاعات پایه'], ['sent', 'رزومه‌های ارسالی'], ['fav', 'علاقه‌مندی‌ها'], ['follow', 'دنبال‌شده‌ها'], ['wallet', 'کیف پول'], ['settings', 'تنظیمات']];
 
   /* آیکون‌ها دقیقاً همان SVGهای هدر index.html هستند */
   const bell = '<button class="icon-btn" type="button" aria-label="اعلان‌ها">' + `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="34" height="44"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"></path> <path d="M9 17v1a3 3 0 0 0 6 0v-1"></path> </svg></svg>` + '</button>';
@@ -3067,3 +3067,291 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 
+/* ===== منوی همبرگری مشترک همه‌ی صفحات =====
+   این فایل را با <script src="menu.js" defer></script> در هر صفحه‌ای که
+   <header class="header"> دارد بگذار. دکمه و پوشش تیره را خودش می‌سازد.
+   در index.html منو داخل خود صفحه است و این فایل کاری نمی‌کند. */
+(function () {
+    var header = document.querySelector('.header');
+    var nav = header && header.querySelector('.navbar');
+    if (!header || !nav || document.getElementById('menuToggle')) return;
+
+    header.classList.add('has-burger');
+    nav.id = nav.id || 'mainNav';
+    nav.setAttribute('aria-label', 'منوی اصلی');
+
+    var btn = document.createElement('button');
+    btn.className = 'menu-toggle';
+    btn.id = 'menuToggle';
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'باز کردن منو');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', nav.id);
+    btn.innerHTML = '<span></span><span></span><span></span>';
+    header.insertBefore(btn, header.firstChild);
+
+    var overlay = document.createElement('div');
+    overlay.className = 'nav-overlay';
+    overlay.id = 'navOverlay';
+    header.parentNode.insertBefore(overlay, header.nextSibling);
+
+    function setOpen(open) {
+        header.classList.toggle('menu-open', open);
+        document.body.classList.toggle('nav-open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? 'بستن منو' : 'باز کردن منو');
+    }
+
+    btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setOpen(!header.classList.contains('menu-open'));
+    });
+    overlay.addEventListener('click', function () { setOpen(false); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+    window.matchMedia('(min-width: 901px)').addEventListener('change', function (m) { if (m.matches) setOpen(false); });
+})();
+
+/* =========================================================
+   پروفایل (کارجو / کارفرما): منوی کشویی سفارشی، هم‌اندازه‌ی صفحه
+   جایگزین لیست پیش‌فرض مرورگر که روی موبایل خیلی بزرگ باز می‌شد
+   ========================================================= */
+document.addEventListener('DOMContentLoaded', () => {
+  if (!document.body.dataset.role) return;
+
+  document.querySelectorAll('.pf-pane select').forEach((select) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'pf-select';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pf-select-btn';
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.setAttribute('aria-expanded', 'false');
+
+    const list = document.createElement('ul');
+    list.className = 'pf-select-list';
+    list.setAttribute('role', 'listbox');
+    list.hidden = true;
+
+    let active = -1;
+    const items = () => [...list.children];
+
+    const sync = () => {
+      const opt = select.options[select.selectedIndex];
+      btn.textContent = opt ? opt.textContent : '';
+      btn.classList.toggle('is-placeholder', !select.value);
+    };
+
+    const setActive = (n) => {
+      const li = items();
+      if (!li.length) return;
+      active = (n + li.length) % li.length;
+      li.forEach((el, i) => el.classList.toggle('is-active', i === active));
+      li[active].scrollIntoView({ block: 'nearest' });
+    };
+
+    const build = () => {
+      list.innerHTML = '';
+      [...select.options].forEach((opt, i) => {
+        if (!opt.value) return;                 // گزینه‌ی «انتخاب کنید» در لیست نمی‌آید
+        const li = document.createElement('li');
+        li.className = 'pf-select-item';
+        li.setAttribute('role', 'option');
+        li.dataset.i = i;
+        li.textContent = opt.textContent;
+        li.classList.toggle('is-selected', i === select.selectedIndex);
+        li.addEventListener('mousedown', (e) => e.preventDefault());
+        li.addEventListener('click', () => choose(i));
+        list.appendChild(li);
+      });
+    };
+
+    const isOpen = () => !list.hidden;
+
+    const open = () => {
+      build();
+      const r = btn.getBoundingClientRect();
+      const below = window.innerHeight - r.bottom;
+      wrap.classList.toggle('up', below < 260 && r.top > below);
+      wrap.classList.add('is-open');
+      list.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      const sel = items().findIndex((li) => li.classList.contains('is-selected'));
+      setActive(sel > -1 ? sel : 0);
+    };
+
+    const close = () => {
+      wrap.classList.remove('is-open');
+      list.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    };
+
+    function choose(i) {
+      select.selectedIndex = i;
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+      sync();
+      close();
+      btn.focus();
+    }
+
+    btn.addEventListener('click', () => (isOpen() ? close() : open()));
+
+    btn.addEventListener('keydown', (e) => {
+      if (!isOpen()) {
+        if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) { e.preventDefault(); open(); }
+        return;
+      }
+      if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+      else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const li = items()[active];
+        if (li) choose(Number(li.dataset.i));
+      } else if (e.key === 'Escape') { close(); }
+    });
+
+    document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) close(); });
+    select.addEventListener('cs-sync', sync);
+
+    select.classList.add('pf-select-native');
+    select.insertAdjacentElement('afterend', wrap);
+    wrap.append(btn, list);
+    sync();
+  });
+});
+
+
+/* =========================================================
+   صفحه مشاغل: سایدبار فیلتر در موبایل (کشوی کناری)
+   دکمه‌ها و پوشش تیره خودشان ساخته می‌شوند؛ به HTML دست نزن
+   ========================================================= */
+(function () {
+  const form = document.getElementById('jbFilters');
+  const aside = form && form.closest('.jb-filters');
+  if (!aside) return;
+
+  const overlay = document.createElement('div');
+  overlay.className = 'jb-overlay';
+  document.body.appendChild(overlay);
+
+  // دکمه‌ی «فیلترها» کنار عنوان و جستجو
+  const top = document.querySelector('.jb-top');
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'jb-filter-toggle';
+  toggle.innerHTML =
+    '<svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>فیلترها';
+  if (top) top.appendChild(toggle);
+
+  // دکمه‌ی بستن بالای کشو
+  const head = form.querySelector('.jb-fhead');
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'jb-close';
+  close.setAttribute('aria-label', 'بستن فیلترها');
+  close.textContent = '×';
+  if (head) head.appendChild(close);
+
+  // دکمه‌ی «نمایش نتایج» پایین کشو
+  const done = document.createElement('button');
+  done.type = 'button';
+  done.className = 'jb-done';
+  done.textContent = 'نمایش نتایج';
+  form.appendChild(done);
+
+  function setOpen(open) {
+    aside.classList.toggle('is-open', open);
+    overlay.classList.toggle('is-on', open);
+    document.body.classList.toggle('jb-lock', open);
+  }
+
+  toggle.addEventListener('click', () => setOpen(true));
+  close.addEventListener('click', () => setOpen(false));
+  done.addEventListener('click', () => setOpen(false));
+  overlay.addEventListener('click', () => setOpen(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+  window.matchMedia('(min-width: 901px)').addEventListener('change', (m) => { if (m.matches) setOpen(false); });
+})();
+
+/* =========================================================
+   شرکت‌ها: دکمه‌ی «مشاهده همه» زیر هر کادر + شمارنده‌ی درست
+   ========================================================= */
+document.addEventListener('DOMContentLoaded', () => {
+  const cats = document.querySelectorAll('.companies-directory-page .company-category');
+  if (!cats.length) return;
+
+  const count = document.getElementById('companiesCount');
+  const all = document.querySelectorAll('.companies-directory-page .company-list-item');
+  const toFa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+
+  function updateCount() {
+    const shown = [...all].filter((c) => !c.hidden).length;
+    if (count) count.textContent = toFa(shown) + ' شرکت از ' + toFa(all.length) + ' شرکت';
+  }
+
+  cats.forEach((cat) => {
+    const extras = cat.querySelectorAll('.extra-company');
+    if (!extras.length) return;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cat-more';
+    btn.textContent = 'مشاهده همه';
+    cat.appendChild(btn);
+
+    btn.addEventListener('click', () => {
+      extras.forEach((e) => { e.hidden = false; });
+      btn.hidden = true;
+      updateCount();
+    });
+  });
+
+  // دکمه‌ی کلی دسکتاپ: همه را باز می‌کند و دکمه‌های کادرها را هم مخفی می‌کند
+  const global = document.getElementById('showMoreCompanies');
+  if (global) {
+    global.addEventListener('click', () => {
+      cats.forEach((c) => {
+        const b = c.querySelector('.cat-more');
+        if (b) b.hidden = true;
+      });
+      updateCount();
+    });
+  }
+
+  updateCount();
+});
+
+
+/* =========================================================
+   ثبت‌نام: جلوگیری از پنجره‌ی «پیشنهاد رمز قوی» گوگل
+   و آوردن فیلد به وسط صفحه هنگام تایپ (برای موبایل)
+   ========================================================= */
+(function () {
+  const form = document.getElementById('registerWizard');
+  if (!form) return;
+
+  form.setAttribute('autocomplete', 'off');
+
+  form.querySelectorAll('input[type="password"]').forEach((inp) => {
+    inp.setAttribute('autocomplete', 'off');
+    inp.setAttribute('data-lpignore', 'true');
+    inp.setAttribute('data-1p-ignore', '');
+
+    // فقط‌خواندنی تا لحظه‌ی لمس؛ مرورگر پیشنهاد رمز را نشان نمی‌دهد
+    inp.readOnly = true;
+    const unlock = () => { inp.readOnly = false; };
+    inp.addEventListener('pointerdown', unlock);
+    inp.addEventListener('focus', () => {
+      unlock();
+      setTimeout(() => inp.scrollIntoView({ block: 'center', behavior: 'smooth' }), 250);
+    });
+  });
+
+  // بقیه‌ی فیلدها هم هنگام تایپ در موبایل زیر کیبورد نمانند
+  form.querySelectorAll('input[type="text"]').forEach((inp) => {
+    inp.addEventListener('focus', () => {
+      setTimeout(() => inp.scrollIntoView({ block: 'center', behavior: 'smooth' }), 250);
+    });
+  });
+})();

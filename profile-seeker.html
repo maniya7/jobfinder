@@ -6,6 +6,7 @@
     <title>پروفایل کارجو | JobFinder</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
+    <script src="menu.js" defer></script>
 </head>
 <body data-role="seeker">
 
@@ -45,6 +46,7 @@
             <a href="#sent">رزومه‌های ارسالی</a>
             <a href="#fav">علاقه‌مندی‌ها</a>
             <a href="#follow">دنبال‌شده‌ها</a>
+            <a href="#wallet">کیف پول</a>
             <a href="#settings">تنظیمات</a>
         </nav>
     </aside>
@@ -119,6 +121,11 @@
             <div class="pf-list"><div class="pf-item"><div><b>برنامه‌نویس · تهران · تمام‌وقت</b><small>هشدار شغلی فعال</small></div></div></div>
         </section>
 
+        <section class="pf-pane" id="wallet" hidden>
+            <h2>کیف پول</h2>
+            <div class="pf-balance"><span>موجودی</span><strong>۰ تومان</strong><a class="pf-btn" style="background:#fff;color:#1b0b4a" href="#wallet">افزایش اعتبار</a></div>
+        </section>
+
         <section class="pf-pane" id="settings" hidden>
             <h2>تنظیمات</h2>
 
@@ -149,10 +156,6 @@
                 <div style="margin-top:22px"><button class="pf-btn" type="submit">ذخیره تنظیمات</button><span class="pf-ok" hidden>ذخیره شد</span></div>
             </form>
 
-            <h3>حساب کاربری</h3>
-            <div class="pf-row">
-                <button class="pf-btn ghost" type="button" onclick="JF.logout()">خروج از حساب</button>
-            </div>
             <div class="pf-danger">
                 <b>حذف حساب کاربری</b>
                 <p class="pf-note">با حذف حساب، همه‌ی اطلاعات و تنظیمات شما پاک می‌شود و قابل بازگشت نیست.</p>

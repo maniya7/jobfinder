@@ -13,7 +13,13 @@
 
 <body>
 
-   <header class="header">
+   <header class="header has-burger">
+
+    <!-- دکمه منوی همبرگری (فقط در موبایل و تبلت دیده می‌شود) -->
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+    </button>
+
 
     <div class="logo">
         <span class="job">Job</span><span class="finder">Finder</span>
@@ -24,7 +30,7 @@
     </div>
 
 
-    <nav class="navbar">
+    <nav class="navbar" id="mainNav" aria-label="منوی اصلی">
 
         <a href="index.html">خانه</a>
         <a href="jobs.html">مشاغل</a>
@@ -79,14 +85,17 @@
 
 </header>
 
+<!-- پس‌زمینه‌ی تار پشت منوی موبایل -->
+<div class="nav-overlay" id="navOverlay"></div>
+
 
     <main>
 
         <section class="hero">
 
             <!-- ویدیوی پس‌زمینه‌ی هیرو؛ مسیر فایل ویدیو را اینجا عوض کن -->
-            <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="./image/hero.webp">
-                <source src="./image/hero.mp4" type="video/mp4">
+            <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="./image/hero.png">
+                <source src="./image/heroo.mp4" type="video/mp4">
             </video>
             <div class="hero-overlay"></div>
 
@@ -259,7 +268,7 @@
                 </a>
 
                 <a href="cafebazaar.html" class="brand-item cafebazaar">
-                    <img src="./image/bazarrrr_.webp" alt="کافه بازار">
+                    <img src="./image/bazarrrr.png" alt="کافه بازار">
                 </a>
 
                 <a href="alibab.html" class="brand-item alibaba">
@@ -267,15 +276,15 @@
                 </a>
 
                 <a href="divar.html" class="brand-item divar">
-                    <img src="./image/divar_.webp" alt="دیوار">
+                    <img src="./image/divar.png" alt="دیوار">
                 </a>
 
                 <a href="tapsi.html" class="brand-item tapsi">
-                    <img src="./image/tpsi-minqokigvgeptdxiejb1rfq_.webp" alt="تپسی">
+                    <img src="./image/tpsi-minqokigvgeptdxiejb1rfq.jpg" alt="تپسی">
                 </a>
 
                 <a href="bamilo.html" class="brand-item bamilo">
-                    <img src="./image/BAMILOSHOP Red Shopping Bag Logo_.webp" alt="بامیلو">
+                    <img src="./image/BAMILOSHOP Red Shopping Bag Logo.png" alt="بامیلو">
                 </a>
 
                 <a href="irancell.html" class="brand-item irancell">
@@ -283,11 +292,11 @@
                 </a>
 
                 <a href="hamrah.html" class="brand-item hamrah">
-                    <img src="./image/pngimage.parspng.com6__.webp" alt="همراه اول">
+                    <img src="./image/pngimage.parspng.com6_.png" alt="همراه اول">
                 </a>
 
                 <a href="up.html" class="brand-item jobvision">
-                    <img src="./image/Glossy Orange Petal Emblem_.webp" alt="آپ">
+                    <img src="./image/Glossy Orange Petal Emblem.png" alt="آپ">
                 </a>
 
             </div>
@@ -296,45 +305,38 @@
 
             <div class="brands-group" aria-hidden="true">
 
-                <a class="brand-item digikala">
-                    <img src="./image/digikala-logo-en.webp" alt="">
-                </a>
+            <a href="cafebazaar.html" tabindex="-1" class="brand-item cafebazaar">
+                <img src="./image/bazarrrr_.webp" alt="">
+            </a>
 
-                <a class="brand-item snapp">
-                    <img src="./image/Snapp-Logo-Eng-1030x1030.webp" alt="">
-                </a>
+            <a href="alibab.html" tabindex="-1" class="brand-item alibaba">
+                <img src="./image/Alibaba.webp" alt="">
+            </a>
 
-                <a class="brand-item cafebazaar">
-                    <img src="./image/bazarrrr_.webp" alt="">
-                </a>
+            <a href="divar.html" tabindex="-1" class="brand-item divar">
+                <img src="./image/divar_.webp" alt="">
+            </a>
 
-                <a class="brand-item alibaba">
-                    <img src="./image/Alibaba.webp" alt="">
-                </a>
+            <a href="tapsi.html" tabindex="-1" class="brand-item tapsi">
+                <img src="./image/tpsi-minqokigvgeptdxiejb1rfq_.webp" alt="">
+            </a>
 
-                <a class="brand-item divar">
-                    <img src="./image/divar_.webp" alt="">
-                </a>
+            <a href="bamilo.html" tabindex="-1" class="brand-item bamilo">
+                <img src="./image/BAMILOSHOP Red Shopping Bag Logo_.webp" alt="">
+            </a>
 
-                <a class="brand-item tapsi">
-                    <img src="./image/tpsi-minqokigvgeptdxiejb1rfq_.webp" alt="">
-                </a>
+            <a href="irancell.html" tabindex="-1" class="brand-item irancell">
+                <img src="./image/MTN_Irancell_Logo.png_.webp" alt="">
+            </a>
 
-                <a class="brand-item bamilo">
-                    <img src="./image/BAMILOSHOP Red Shopping Bag Logo.webp" alt="">
-                </a>
+            <a href="hamrah.html" tabindex="-1" class="brand-item hamrah">
+                <img src="./image/pngimage.parspng.com6__.webp" alt="">
+            </a>
 
-                <a class="brand-item irancell">
-                    <img src="./image/MTN_Irancell_Logo.png.webp" alt="">
-                </a>
+            <a href="up.html" tabindex="-1" class="brand-item jobvision">
+                <img src="./image/Glossy Orange Petal Emblem_.webp" alt="">
+            </a>
 
-                <a class="brand-item hamrah">
-                    <img src="./image/pngimage.parspng.com6_.webp" alt="">
-                </a>
-
-                <a class="brand-item jobvision">
-                    <img src="./image/Glossy Orange Petal Emblem.webp" alt="">
-                </a>
 
             </div>
 
@@ -432,7 +434,7 @@
 
             <div class="company">
                 <div class="company-logo">
-                    <img src="./image/snapp_.webp" alt="اسنپ">
+                    <img src="./image/snapp.jpg" alt="اسنپ">
                 </div>
                 <span class="company-name">اسنپ</span>
             </div>
@@ -463,7 +465,7 @@
 
             <div class="company">
                 <div class="company-logo">
-                    <img src="./image/fanava_.webp" alt="فن‌آوا">
+                    <img src="./image/fanava.jpg" alt="فن‌آوا">
                 </div>
                 <span class="company-name">فن‌آوا</span>
             </div>
@@ -494,7 +496,7 @@
 
             <div class="company">
                 <div class="company-logo">
-                    <img src="./image/tapsi_.webp" alt="تپسی">
+                    <img src="./image/tapsi.jpg" alt="تپسی">
                 </div>
                 <span class="company-name">تپسی</span>
             </div>
@@ -525,7 +527,7 @@
 
             <div class="company">
                 <div class="company-logo">
-                    <img src="./image/divar_.webp" alt="دیوار">
+                    <img src="./image/divar.png" alt="دیوار">
                 </div>
                 <span class="company-name">دیوار</span>
             </div>
@@ -577,7 +579,7 @@
 
         <a href="article-interview.html" class="blog-item blog-interview">
             <div class="blog-thumb">
-                <img src="./image/blog-interview_.webp" alt="مصاحبه شغلی">
+                <img src="./image/blog-interview.jpg" alt="مصاحبه شغلی">
             </div>
             <div class="blog-text">
                 <span class="blog-tag">مصاحبه شغلی</span>
@@ -588,7 +590,7 @@
 
         <a href="article-resume.html" class="blog-item blog-resume">
             <div class="blog-thumb">
-                <img src="./image/blog-resume_.webp" alt="رزومه‌نویسی">
+                <img src="./image/blog-resume.jpg" alt="رزومه‌نویسی">
             </div>
             <div class="blog-text">
                 <span class="blog-tag">رزومه‌نویسی</span>
@@ -599,7 +601,7 @@
 
         <a href="article-salary.html" class="blog-item blog-salary">
             <div class="blog-thumb">
-                <img src="./image/blog-salary_.webp" alt="مذاکره حقوق">
+                <img src="./image/blog-salary.jpg" alt="مذاکره حقوق">
             </div>
             <div class="blog-text">
                 <span class="blog-tag">مذاکره حقوق</span>
@@ -697,6 +699,107 @@
     </div>
 
 </footer>
+
+<script>
+/* ===== منوی همبرگری ===== */
+(function () {
+    var header  = document.querySelector('.header');
+    var btn     = document.getElementById('menuToggle');
+    var overlay = document.getElementById('navOverlay');
+    var nav     = document.getElementById('mainNav');
+    if (!header || !btn || !nav) return;
+
+    function setOpen(open) {
+        header.classList.toggle('menu-open', open);
+        document.body.classList.toggle('nav-open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? 'بستن منو' : 'باز کردن منو');
+    }
+
+    btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setOpen(!header.classList.contains('menu-open'));
+    });
+    if (overlay) overlay.addEventListener('click', function () { setOpen(false); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+    window.matchMedia('(min-width: 901px)').addEventListener('change', function (m) { if (m.matches) setOpen(false); });
+})();
+
+/* ===== نوار برندها: حرکت خودکار + اسکرول با لمس ===== */
+(function () {
+    var slider = document.querySelector('.brands-slider');
+    if (!slider) return;
+    var track = slider.querySelector('.brands-track');
+    var group = track && track.firstElementChild;
+    if (!group) return;
+
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var SPEED = 38;                       // پیکسل بر ثانیه
+    var half = 0, pos = 0, last = 0;
+    var touching = false, hovering = false, paused = false, inView = true, timer = null, ready = false;
+
+    function setup() {
+        half = group.offsetWidth;
+        // اگر محتوا از عرض صفحه کوتاه‌تر بود (مثلاً مانیتور خیلی بزرگ) همان انیمیشن CSS کار می‌کند
+        if (half < slider.clientWidth + 50) {
+            slider.classList.remove('is-touch');
+            ready = false;
+            return;
+        }
+        slider.classList.add('is-touch');
+        if (!ready) { slider.scrollLeft = half; pos = slider.scrollLeft; }
+        ready = true;
+    }
+
+    function hold() { paused = true; clearTimeout(timer); }
+    function release(ms) {
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+            if (touching || hovering) return;
+            paused = false;
+            pos = slider.scrollLeft;
+        }, ms);
+    }
+
+    slider.addEventListener('touchstart', function () { touching = true; hold(); }, { passive: true });
+    slider.addEventListener('touchend',   function () { touching = false; release(2200); }, { passive: true });
+    slider.addEventListener('touchcancel',function () { touching = false; release(2200); }, { passive: true });
+    slider.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hovering = true; hold(); } });
+    slider.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hovering = false; release(300); } });
+    slider.addEventListener('wheel', function () { hold(); release(1500); }, { passive: true });
+    slider.addEventListener('scroll', function () { if (paused && !touching) release(1800); }, { passive: true });
+
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (en) { inView = en[0].isIntersecting; }).observe(slider);
+    }
+
+    function tick(t) {
+        if (!last) last = t;
+        var dt = Math.min(t - last, 64) / 1000;
+        last = t;
+
+        if (ready && !touching) {
+            var max = slider.scrollWidth - slider.clientWidth;
+            var sl  = slider.scrollLeft;
+            // حلقه‌ی بی‌انتها: وقتی به ابتدا یا انتهای کپی رسیدیم، به کپی دیگر می‌پریم
+            if (sl >= max - 1)  { slider.scrollLeft = sl - half; pos = slider.scrollLeft; }
+            else if (sl <= 1)   { slider.scrollLeft = sl + half; pos = slider.scrollLeft; }
+            else if (!paused && inView && !reduce) {
+                pos += SPEED * dt;
+                slider.scrollLeft = pos;
+            }
+        }
+        requestAnimationFrame(tick);
+    }
+
+    var rt;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(setup, 150); });
+    window.addEventListener('load', setup);
+    setup();
+    requestAnimationFrame(tick);
+})();
+</script>
 
 </body>
 </html>
