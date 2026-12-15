@@ -9300,3 +9300,8 @@ html:has(.jf-gate[open]) {
         text-align: center;
     }
 }
+
+
+.up-arrow {
+    transform: translateY(6px);
+}
