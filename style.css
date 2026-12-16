@@ -11133,6 +11133,368 @@ body.career-page {
 }
 
 
+/* ---------- هیروی صفحه اصلی (موبایل): ویدیو کامل، فقط کمی برش از بالا و پایین ---------- */
+@media (max-width: 1506px) {
+
+    .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        padding: 96px 0 0;
+        background: linear-gradient(180deg, #f6f2ff 0%, #ece5ff 100%);
+        border-radius: 0 0 24px 24px;
+    }
+
+    .hero-overlay {
+        display: none;
+    }
+
+    /* متن بالا */
+    .hero-content {
+        order: 1;
+        position: relative;
+        z-index: 2;
+        width: 88%;
+        margin: 0 6%;
+    }
+
+    /* ویدیو: تمام عرض صفحه، بدون کادر، با همان نسبت دسکتاپ (فقط بالا/پایین کمی برش) */
+    .hero-video {
+        order: 2;
+        position: static;
+        inset: auto;
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: none;
+        aspect-ratio: 16 / 9;
+        margin: -8px 0 0;
+        object-fit: cover;
+        object-position: center;
+        transform: none;
+        border-radius: 0;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%);
+        mask-image: linear-gradient(to bottom, transparent 0, #000 22%);
+    }
+}
+
+
+/* ---------- صفحه مقالات (موبایل): کارت‌های کوچک، ۲ ستونه ---------- */
+@media (max-width: 1506px) {
+
+    .ar-hero {
+        padding: 22px 16px;
+        border-radius: 24px;
+    }
+
+    .ar-hero p {
+        font-size: 13px;
+        line-height: 1.9;
+    }
+
+    .ar-search {
+        padding: 6px;
+        border-radius: 16px;
+    }
+
+    .ar-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .ar-card {
+        border-radius: 18px;
+    }
+
+    .ar-thumb {
+        height: 105px;
+    }
+
+    .ar-body {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .ar-tag {
+        padding: 2px 9px;
+        font-size: 10px;
+    }
+
+    .ar-body h2 {
+        font-size: 13px;
+        line-height: 1.7;
+        min-height: 5.1em;
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+    }
+
+    /* متن خلاصه در کارت‌های کوچک نمایش داده نمی‌شود */
+    .ar-body p {
+        display: none;
+    }
+
+    .ar-meta {
+        font-size: 10.5px;
+    }
+
+    .ar-go {
+        width: 28px;
+        height: 28px;
+    }
+
+    .ar-go svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    .ar-head h2 {
+        font-size: 17px;
+    }
+}
+
+
+/* ---------- صفحه شرکت‌ها (موبایل): عکس هم‌اندازه‌ی هیرو، متن روی آن ---------- */
+@media (max-width: 1506px) {
+
+    .companies-hero {
+        display: block;
+        min-height: 520px;
+    }
+
+    .companies-hero::after {
+        display: block;
+        background: linear-gradient(
+            180deg,
+            rgba(248, 245, 255, 0.92) 0%,
+            rgba(248, 245, 255, 0.78) 45%,
+            rgba(248, 245, 255, 0.28) 100%
+        );
+    }
+
+    .companies-hero-art {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        margin: 0;
+    }
+
+    .companies-hero-art img {
+        width: 100%;
+        height: 100%;
+        max-height: none;
+        object-fit: cover;
+        object-position: 70% center;
+        opacity: 1;
+        border-radius: 0;
+    }
+
+    .companies-hero-content {
+        margin: 0 auto;
+        padding: 10px 0 50px;
+    }
+}
+
+
+/* ---------- شرکت‌ها: دکمه‌ی «مشاهده همه» زیر هر کادر (فقط موبایل) ---------- */
+.cat-more {
+    display: none;
+}
+
+@media (max-width: 1506px) {
+
+    .cat-more {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 42px;
+        margin: 8px 0 4px;
+        border: none;
+        border-radius: 12px;
+        background: #f1edff;
+        color: #6534bd;
+        font-family: inherit;
+        font-size: 13px;
+        cursor: pointer;
+        transition: 0.25s;
+    }
+
+    .cat-more:hover,
+    .cat-more:active {
+        background: #6534bd;
+        color: #ffffff;
+    }
+
+    .cat-more[hidden] {
+        display: none !important;
+    }
+
+    /* دکمه‌ی کلی در موبایل لازم نیست؛ هر کادر دکمه‌ی خودش را دارد */
+    .companies-load-more-wrapper {
+        display: none;
+    }
+}
+
+
+/* =====================================================================
+   موبایل: هیروی صفحه اصلی — متن روی قسمت خالی ویدیو (سمت راست)،
+   کامپیوتر داخل ویدیو سمت چپ
+===================================================================== */
+@media (max-width: 1506px) {
+
+    .hero {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        height: clamp(330px, 88vw, 470px);
+        min-height: 0;
+        max-height: none;
+        padding: 72px 0 18px;
+        background: #efe9ff;
+        border-radius: 0 0 24px 24px;
+    }
+
+    .hero-video {
+        position: absolute;
+        inset: 0;
+        order: 0;
+        width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+        margin: 0;
+        object-fit: cover;
+        object-position: 0% center;  /* ۰% = ویدیو تا آخر سمت راست */
+        transform: translateX(4%) scale(1.1);  /* جابه‌جایی افقی: مثبت = راست، منفی = چپ */
+        border-radius: 0;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    /* لایه‌ی ملایم فقط سمت راست، پشت متن */
+    .hero-overlay {
+        display: block;
+        background: linear-gradient(
+            270deg,
+            rgba(243, 238, 255, 0.88) 0%,
+            rgba(243, 238, 255, 0.6) 48%,
+            rgba(243, 238, 255, 0) 80%
+        );
+    }
+
+    .hero-content {
+        order: 0;
+        position: relative;
+        z-index: 2;
+        width: 56%;
+        margin: 0 4% 0 0;
+    }
+
+    .hero h1 {
+        font-size: clamp(19px, 5.6vw, 34px);
+        line-height: 1.6;
+    }
+
+    .hero p {
+        margin: 8px 0 0;
+        font-size: clamp(11.5px, 3.3vw, 16px);
+        line-height: 1.8;
+    }
+}
+
+
+/* =====================================================================
+   موبایل: صفحه شرکت‌ها — عکس کامل (بدون برش) پایین، متن سمت چپ بالای آن
+   (دسکتاپ همان قبلی است)
+===================================================================== */
+@media (max-width: 1506px) {
+
+    .companies-hero {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    .companies-hero::after {
+        display: none;
+    }
+
+    .companies-topbar {
+        order: 0;
+        padding: 16px 0 6px;
+    }
+
+    .companies-home-link {
+        right: 0;
+        margin-right: auto;      /* دکمه‌ی بازگشت سمت چپ، هم‌خط با متن */
+        font-size: 11px;
+        padding: 9px 14px;
+    }
+
+    .companies-hero-content {
+        order: 1;
+        position: relative;
+        z-index: 2;
+        margin: 4px auto 0;
+        padding: 6px 0 0;
+    }
+
+    .companies-hero-copy {
+        width: 64%;
+        max-width: none;
+        margin: 0 auto 0 0;      /* سمت چپ */
+    }
+
+    .companies-hero-copy h1 {
+        font-size: clamp(21px, 6.2vw, 32px);
+        line-height: 1.6;
+    }
+
+    .companies-hero-copy h1 span,
+    .companies-hero-copy p {
+        right: 0;
+    }
+
+    .companies-hero-copy p {
+        font-size: 12.5px;
+        line-height: 2;
+    }
+
+    .companies-hero-pills {
+        gap: 8px;
+    }
+
+    .companies-hero-pills span {
+        font-size: 11px;
+        padding: 6px 10px;
+    }
+
+    /* عکس با همان نسبت اصلی ۱۶:۹، کامل و بدون برش، زیر متن */
+    .companies-hero-art {
+        order: 2;
+        position: relative;
+        inset: auto;
+        z-index: 1;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        margin: -34px 0 0;
+    }
+
+    .companies-hero-art img {
+        width: 100%;
+        height: 100%;
+        max-height: none;
+        object-fit: contain;
+        border-radius: 0;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%);
+        mask-image: linear-gradient(to bottom, transparent 0, #000 22%);
+    }
+}
+
+
+
 /* =====================================================================
    ★★★ تنظیم دستی جای ویدیو و عکس (فقط موبایل) ★★★
    فقط عددهای داخل :root را عوض کن. این بلوک باید همیشه آخرین بخش فایل بماند.
