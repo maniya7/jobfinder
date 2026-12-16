@@ -6918,7 +6918,7 @@ html {
 }
 
 .resume-fields textarea {
-    resize: vertical;
+    resize: none;
     line-height: 2;
 }
 
