@@ -1602,7 +1602,10 @@ html {
 
     font-family: "iranyeka", Arial, sans-serif;
 }
-
+.site-footer p{
+    position: relative;
+    bottom: 27px;
+}
 /* نوار چهاررنگ بالای فوتر */
 
 .sf-inner {
@@ -9756,18 +9759,6 @@ html, body {
     }
 }
 
-/* امکان کشیدن نوارها با موس */
-.brands-slider.is-touch,
-.categories {
-    cursor: grab;
-    user-select: none;
-    -webkit-user-select: none;
-}
-
-.brands-slider.is-touch:active,
-.categories:active {
-    cursor: grabbing;
-}
 
 
 /* ---------- فوتر ---------- */
