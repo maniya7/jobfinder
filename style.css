@@ -1095,7 +1095,7 @@ body {
 }
 
 .resume-box {
-    background: url("./image/Purple Resume Card with Glossy Pen.png") center / cover no-repeat;
+    background: url("./image/Purple\ Resume\ Card\ with\ Glossy\ Pen_.webp") center / cover no-repeat;
     padding: 20px;
     border-radius: 25px;
     min-height: 200px;
@@ -1408,7 +1408,7 @@ body {
 
 /* تصاویر */
 .why-card {
-    --img: url("image/why-jobfinder.jpg");
+    --img: url("image/why-jobfinder_.webp");
     isolation: isolate;
     padding-left: 36%;
     min-height: 245px;
@@ -1421,13 +1421,13 @@ body {
 
 
 .ad-one {
-    --img: url("image/Research.png");
+    --img: url("image/Research_.webp");
     min-height: 190px;
     background-image: var(--img);
 }
 
 .ad-two {
-    --img: url("image/Business.png");
+    --img: url("image/Business_.webp");
     min-height: 190px;
     background-image: var(--img);
 }
@@ -1633,12 +1633,14 @@ html {
     margin: 14px 0 20px;
     font-size: 13px;
     line-height: 2.1;
+    transform: translateY(25px);
 }
 
 /* آیکون‌های شبکه‌های اجتماعی */
 .sf-social {
     display: flex;
     gap: 14px;
+    transform: translateY(-55px);
 }
 
 .sf-social a {
@@ -9879,6 +9881,8 @@ body.career-page {
     .sf-social {
         margin-top: 4px;
         gap: 12px;
+         transform: translateY(2px);
+
     }
 
     .sf-social a {
@@ -11539,3 +11543,4 @@ body.career-page {
         transform: translateX(var(--companies-img-shift)) scale(var(--companies-img-scale)) !important;
     }
 }
+
