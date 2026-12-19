@@ -2700,7 +2700,7 @@ html {
 }
 
 .auth-logo span {
-    color: #3C532C;
+    color: #C77037;
 }
 
 .auth-back {
@@ -11542,7 +11542,7 @@ body.career-page {
     --accent-dark: #C77037;
     --cream: #F1E6CF;
     --ink: #3C532C;
-    --bg: #F1E6CF;
+    --bg: #f9f5eb;
     --line: #F1E6CF;
 }
 
@@ -11567,4 +11567,153 @@ body { background: var(--bg); }
 
 .icon-btn svg polygon {
     fill: #C77037 !important;
+}
+
+/* لوگوی فوتر مثل هدر: Job نارنجی، Finder سفید، آیکون نارنجی */
+.site-footer .sf-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    direction: ltr;
+    color: #ffffff;
+}
+
+.site-footer .sf-logo span {
+    color: #C77037;
+}
+
+.site-footer .sf-logo::after {
+    content: "";
+    width: 38px;
+    height: 38px;
+    margin-left: 3px;
+    background: url("favicon.svg") center / contain no-repeat;
+}
+
+.resume-footer {
+    justify-content: center;
+    text-align: center;
+    padding: 20px 5%;
+}
+
+.resume-footer span {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* =====================================================================
+   صفحه‌های ورود و ثبت‌نام: ویدیو بدون لایه‌ی سبز + رنگ‌های قابل تنظیم
+===================================================================== */
+
+/* ۱) رنگ‌هایی که می‌توانی عوض کنی (فقط همین عددها را تغییر بده) */
+:root {
+    --auth-btn-bg: #C77037;        /* پس‌زمینه‌ی دکمه‌ها (ساخت حساب / مرحله بعد / ورود) */
+    --auth-btn-text: #ffffff;      /* رنگ نوشته‌ی دکمه‌ها */
+    --auth-icon-bg: #C77037;       /* مربع آیکون بالای کارت */
+    --auth-switch-text: #ffffff;   /* «قبلاً ثبت‌نام کرده‌ای؟» و «حساب نداری؟» */
+    --auth-switch-link: #F1E6CF;   /* کلمه‌ی «ورود» / «ثبت‌نام» پایین کارت */
+}
+
+/* ۲) حذف لایه‌ی سبز روی ویدیو */
+.auth-overlay {
+    background: rgba(0,0,0,0.15) !important;      /* اگر ویدیو زیادی روشن بود: rgba(0,0,0,0.15) */
+}
+
+/* ۳) حذف دو لکه‌ی نور سبز گوشه‌های صفحه */
+.auth-page::before,
+.auth-page::after {
+    display: none;
+}
+
+/* ۴) آیکون بالای کارت */
+.auth-icon {
+    background: var(--auth-icon-bg);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
+}
+
+/* ۵) دکمه‌های اصلی (به‌جز دکمه‌ی «قبلی») */
+.auth-card .auth-btn:not(.ghost) {
+    background: var(--auth-btn-bg);
+    color: var(--auth-btn-text);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25);
+}
+
+/* ۶) خط پایین کارت: «قبلاً ثبت‌نام کرده‌ای؟ ورود» */
+.auth-switch {
+    color: var(--auth-switch-text);
+    border-top-color: rgba(255, 255, 255, 0.35);
+}
+
+.auth-switch a {
+    color: var(--auth-switch-link);
+}
+
+/* ===== لوگوی یکسان در همه‌ی صفحه‌ها ===== */
+.header .logo,
+.career-page .logo {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    direction: ltr;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.header .logo .job,
+.career-page .logo .job {
+    color: #C77037;      /* نارنجی، مثل فوتر */
+}
+
+.header .logo .finder,
+.career-page .logo .finder {
+    color: #3C532C;      /* سبز تیره چون پس‌زمینه‌ی هدر روشن است */
+}
+
+@media (max-width: 600px) {
+    .header .logo,
+    .career-page .logo { font-size: 22px; }
+}
+
+.header a.logo,
+.career-page a.logo {
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.header a.logo:hover .job,
+.career-page a.logo:hover .job {
+    color: #C77037;   /* بدون تغییر رنگ؛ اگر افکت می‌خواهی اینجا عوض کن */
+}
+
+/* ===== آیکون‌های سوشیال فوتر: رنگ برند هنگام هاور ===== */
+.site-footer .sf-social a {
+    transition: background 0.25s ease, color 0.25s ease,
+                transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.site-footer .sf-social a:hover {
+    color: #ffffff;
+    transform: translateY(-4px);
+}
+
+/* اینستاگرام: گرادیان مخصوص خودش */
+.site-footer .sf-social a.ig:hover {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    box-shadow: 0 10px 20px rgba(220, 39, 67, 0.40);
+}
+
+/* تلگرام: آبی */
+.site-footer .sf-social a.tg:hover {
+    background: #229ED9;
+    box-shadow: 0 10px 20px rgba(34, 158, 217, 0.40);
+}
+
+/* لینکدین: آبی تیره */
+.site-footer .sf-social a.in:hover {
+    background: #0A66C2;
+    box-shadow: 0 10px 20px rgba(10, 102, 194, 0.40);
 }
