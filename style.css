@@ -14,10 +14,10 @@
 
 /* ===== متغیرهای رنگ ===== */
 :root {
-    --brand: #5528d3;
-    --ink: #17143b;
-    --muted: #777184;
-    --bg: #fbf8ff;
+    --brand: #3C532C;
+    --ink: #3C532C;
+    --muted: #788273;
+    --bg: #fdfcfa;
     --line: #eaeaea;
 }
 
@@ -52,9 +52,9 @@ body {
     -webkit-backdrop-filter: saturate(180%) blur(14px);
     backdrop-filter: saturate(180%) blur(14px);
 
-    border-bottom: 1px solid rgba(85, 40, 211, 0.08);
+    border-bottom: 1px solid rgba(60,83,44,0.08);
     border-radius: 0 0 24px 24px;
-    box-shadow: 0 8px 30px rgba(80, 55, 180, 0.08);
+    box-shadow: 0 8px 30px rgba(60,83,44,0.08);
 
     position: fixed;
     top: 0;
@@ -75,18 +75,18 @@ body {
 }
 
 .header .logo .job {
-    color: rgb(99, 64, 216);
+    color: rgb(60,83,44);
 }
 
 .header .logo .finder {
-    color: #17143b;
+    color: #3C532C;
 }
 
 .logo-icon {
     display: flex;
     align-items: center;
     margin-left: 7px;
-    color: #4d28c9;
+    color: #3C532C;
 }
 
 .navbar {
@@ -99,13 +99,13 @@ body {
     position: relative;
     padding: 27px 2px 23px;
     text-decoration: none;
-    color: #25223d;
+    color: #3C532C;
     font-size: 15px;
     transition: 0.25s;
 }
 
 .navbar a:hover {
-    color: #5931d4;
+    color: #3C532C;
 }
 
 .navbar a::after {
@@ -115,7 +115,7 @@ body {
     right: 0;
     width: 0;
     height: 3px;
-    background: #5931d4;
+    background: #3C532C;
     border-radius: 5px;
     transition: 0.25s;
 }
@@ -125,7 +125,7 @@ body {
 }
 
 .navbar a.active {
-    color: #5931d4;
+    color: #3C532C;
     font-weight: bold;
 }
 
@@ -147,15 +147,15 @@ body {
     justify-content: center;
     border: none;
     background: transparent;
-    color: #30295e;
+    color: #3C532C;
     cursor: pointer;
     border-radius: 50%;
     transition: 0.25s;
 }
 
 .icon-btn:hover {
-    background: #f0ebff;
-    color: #5931d4;
+    background: #faf7ef;
+    color: #3C532C;
 }
 
 .login-btn {
@@ -168,7 +168,7 @@ body {
     padding: 0 20px;
     border: none;
     border-radius: 25px;
-    background: #615eb6;
+    background: #3C532C;
     color: white;
     font-family: inherit;
     font-size: 14px;
@@ -177,9 +177,9 @@ body {
 }
 
 .login-btn:hover {
-    background: #4320aa;
+    background: #3C532C;
     transform: translateY(-2px);
-    box-shadow: 0 7px 15px rgba(85, 40, 211, 0.25);
+    box-shadow: 0 7px 15px rgba(60,83,44,0.25);
 }
 
 .user-icon {
@@ -207,7 +207,7 @@ body {
 }
 
 .jb-city-box .cselect[data-for="jobCity"] .cselect-btn {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237653cf' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233C532C' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E");
 }
 
 /* کارت‌های مشاغل: بوردر بنفش هنگام هاور */
@@ -217,8 +217,8 @@ body {
 }
 
 .jb-card:hover {
-    border-color: #5030af;
-    box-shadow: 0 26px 34px rgb(107, 71, 206, .4);
+    border-color: #3C532C;
+    box-shadow: 0 26px 34px rgb(60,83,44,.4);
 }
 
 /* فیلترهای کناری: گروه‌های بازشونده با فلش */
@@ -238,11 +238,11 @@ body {
 }
 
 .jb-group.is-collapsible h3:hover {
-    color: #6b47ce;
+    color: #3C532C;
 }
 
 .jb-group.is-collapsible h3:focus-visible {
-    outline: 2px solid rgba(118, 83, 207, 0.4);
+    outline: 2px solid rgba(60,83,44,0.4);
     outline-offset: 2px;
     border-radius: 8px;
 }
@@ -253,7 +253,7 @@ body {
     width: 16px;
     height: 16px;
     margin-right: auto;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237653cf' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233C532C' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
     transition: transform 0.25s ease;
 }
 
@@ -270,7 +270,7 @@ body {
     align-items: center;
     justify-content: center;
     border-radius: 10px;
-    background: #6b5bef;
+    background: #3C532C;
     color: #fff;
     font-size: 11px;
     line-height: 1;
@@ -309,7 +309,7 @@ body {
     inset: 0;
     z-index: 1;
     pointer-events: none;
-    background: linear-gradient(90deg, rgba(232, 226, 255, 0.10), rgba(214, 205, 255, 0.20));
+    background: linear-gradient(90deg, rgba(248,243,233,0.10), rgba(241,230,207,0.20));
 }
 
 /* کاربرانی که انیمیشن کم می‌خواهند فقط عکس را ببینند */
@@ -330,20 +330,20 @@ body {
 .hero h1 {
     font-size: 52px;
     line-height: 1.55;
-    color: #17143b;
+    color: #3C532C;
     font-weight: 800;
 }
 
 .hero h1 span {
     display: block;
-    color: #562bd2;
+    color: #C77037;
     font-family: "iranyekabold";
 }
 
 .hero p {
     margin: 18px 0 20px 30px;
     font-size: 18px;
-    color: #403b61;
+    color: #3C532C;
     line-height: 2;
 }
 
@@ -387,7 +387,7 @@ body {
     padding: 0;
     border: none;
     background: transparent;
-    color: #562bd2;
+    color: #3C532C;
     cursor: pointer;
     transition: 0.25s;
 }
@@ -398,7 +398,7 @@ body {
 }
 
 .arrow:hover {
-    color: #4320aa;
+    color: #3C532C;
     transform: scale(1.12);
 }
 
@@ -412,7 +412,7 @@ body {
 }
 
 .arrow:focus-visible {
-    outline: 2px solid #562bd2;
+    outline: 2px solid #3C532C;
     outline-offset: 4px;
     border-radius: 4px;
 }
@@ -430,8 +430,8 @@ body {
    همه‌ی بخش‌ها (حاشیه، آیکون، متن در هاور) از همین دو متغیر می‌خوانند. */
 
 .category {
-    --c: #6534bd;
-    --c-soft: #f1edff;
+    --c: #3C532C;
+    --c-soft: #fbf8f1;
 
     flex: 0 0 180px;
     height: 135px;
@@ -442,9 +442,9 @@ body {
     gap: 13px;
     padding: 12px;
     background: #ffffff;
-    border: 1px solid #eae6f2;
+    border: 1px solid #F1E6CF;
     border-radius: 19px;
-    box-shadow: 0 4px 18px rgba(80, 55, 180, 0.06);
+    box-shadow: 0 4px 18px rgba(60,83,44,0.06);
     transition: 0.25s ease;
     text-decoration: none;
 }
@@ -470,7 +470,7 @@ body {
     font-family: inherit;
     font-size: 14px;
     font-weight: 600;
-    color: #29243b;
+    color: #3C532C;
     text-align: center;
     line-height: 1.8;
     transition: color 0.25s ease;
@@ -495,33 +495,19 @@ body {
 }
 
 /* رنگ هر دسته */
-.category:has(.icon-code)        { --c: #4c6ef5; --c-soft: #e7ecff; }  /* برنامه‌نویسی: آبی نیلی */
-.category:has(.icon-poll)        { --c: #f2692e; --c-soft: #ffeadf; }  /* بازاریابی: نارنجی */
-.category:has(.icon-Palette)     { --c: #e0568f; --c-soft: #fde8f1; }  /* طراحی: صورتی */
-.category:has(.icon-Finance)     { --c: #2f9e5b; --c-soft: #e2f5e9; }  /* مالی: سبز */
-.category:has(.icon-Engineering) { --c: #52667a; --c-soft: #e8eef4; }  /* مهندسی: آبی‌خاکستری */
-.category:has(.icon-Management)  { --c: #7a4fd8; --c-soft: #f0eaff; }  /* مدیریت: بنفش */
-.category:has(.icon-coins)       { --c: #e3a008; --c-soft: #fff6d6; }  /* اقتصاد: زرد طلایی */
-.category:has(.icon-Ruler)       { --c: #b8742a; --c-soft: #f8ebdc; }  /* معماری: قهوه‌ای کهربایی */
-.category:has(.icon-Education)   { --c: #14a39a; --c-soft: #ddf5f2; }  /* آموزش: سبز آبی */
-.category:has(.icon-Camera)      { --c: #ef5d4f; --c-soft: #ffe8e5; }  /* عکاسی: مرجانی */
+.category:has(.icon-code)        { --c: #3C532C; --c-soft: #F1E6CF; }  /* برنامه‌نویسی: آبی نیلی */
+.category:has(.icon-poll)        { --c: #3C532C; --c-soft: #F1E6CF; }  /* بازاریابی: نارنجی */
+.category:has(.icon-Palette)     { --c: #3C532C; --c-soft: #F1E6CF; }  /* طراحی: صورتی */
+.category:has(.icon-Finance)     { --c: #3C532C; --c-soft: #F1E6CF; }  /* مالی: سبز */
+.category:has(.icon-Engineering) { --c: #3C532C; --c-soft: #F1E6CF; }  /* مهندسی: آبی‌خاکستری */
+.category:has(.icon-Management)  { --c: #3C532C; --c-soft: #F1E6CF; }  /* مدیریت: بنفش */
+.category:has(.icon-coins)       { --c: #3C532C; --c-soft: #F1E6CF; }  /* اقتصاد: زرد طلایی */
+.category:has(.icon-Ruler)       { --c: #3C532C; --c-soft: #F1E6CF; }  /* معماری: قهوه‌ای کهربایی */
+.category:has(.icon-Education)   { --c: #3C532C; --c-soft: #F1E6CF; }  /* آموزش: سبز آبی */
+.category:has(.icon-Camera)      { --c: #3C532C; --c-soft: #F1E6CF; }  /* عکاسی: مرجانی */
 
 
-/* آیکون‌های تک‌رنگ با رنگ دسته پر می‌شوند.
-   آیکون طراحی، اقتصاد و معماری چندرنگ‌اند و رنگ خودشان را نگه می‌دارند. */
-.icon-code svg path,
-.icon-poll svg path,
-.icon-Finance svg path,
-.icon-Engineering svg path,
-.icon-Management svg path,
-.icon-Education svg path {
-    fill: var(--c) !important;
-}
-
-.icon-Camera svg path {
-    fill: none !important;
-    stroke: var(--c) !important;
-}
+/* همه‌ی آیکون‌های دسته‌بندی با ۳ رنگ سایت (سبز، نارنجی، کرم) طراحی شده‌اند و رنگ خودشان را نگه می‌دارند. */
 
 
 /* ===== جستجو ===== */
@@ -534,11 +520,11 @@ body {
 }
 
 .job-search {
-    --ic-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a84a3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
-    --ic-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a84a3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='6' height='6' rx='1'/%3E%3Crect x='14' y='4' width='6' height='6' rx='1'/%3E%3Crect x='4' y='14' width='6' height='6' rx='1'/%3E%3Crect x='14' y='14' width='6' height='6' rx='1'/%3E%3C/svg%3E");
-    --ic-pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a84a3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E");
-    --ic-case: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a84a3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='7' width='18' height='13' rx='2'/%3E%3Cpath d='M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18'/%3E%3C/svg%3E");
-    --ic-chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a84a3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    --ic-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238fa087' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
+    --ic-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238fa087' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='6' height='6' rx='1'/%3E%3Crect x='14' y='4' width='6' height='6' rx='1'/%3E%3Crect x='4' y='14' width='6' height='6' rx='1'/%3E%3Crect x='14' y='14' width='6' height='6' rx='1'/%3E%3C/svg%3E");
+    --ic-pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238fa087' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E");
+    --ic-case: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238fa087' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='7' width='18' height='13' rx='2'/%3E%3Cpath d='M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18'/%3E%3C/svg%3E");
+    --ic-chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238fa087' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
     --ic-search-white: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
 
     display: grid;
@@ -550,13 +536,13 @@ body {
     background: #ffffff;
     border: 1px solid var(--line);
     border-radius: 22px;
-    box-shadow: 0 18px 45px rgba(80, 55, 180, 0.14);
+    box-shadow: 0 18px 45px rgba(60,83,44,0.14);
 
     transition: box-shadow 0.25s ease;
 }
 
 .job-search:focus-within {
-    box-shadow: 0 22px 50px rgba(80, 55, 180, 0.20);
+    box-shadow: 0 22px 50px rgba(60,83,44,0.20);
 }
 
 
@@ -569,10 +555,10 @@ body {
     border-radius: 14px;
     outline: none;
 
-    background-color: #f6f5fb;
+    background-color: #faf9f6;
     background-repeat: no-repeat;
 
-    color: #29243b;
+    color: #3C532C;
     font-family: "iranyeka", sans-serif;
     font-size: 13px;
 
@@ -586,17 +572,17 @@ body {
 }
 
 .job-search input::placeholder {
-    color: #9993a5;
+    color: #9aa395;
 }
 
 .job-search input:hover {
-    background-color: #f0eefa;
+    background-color: #f9f6ef;
 }
 
 .job-search input:focus {
-    border-color: #8054d6;
+    border-color: #3C532C;
     background-color: #ffffff;
-    box-shadow: 0 0 0 4px rgba(128, 84, 214, 0.12);
+    box-shadow: 0 0 0 4px rgba(60,83,44,0.12);
 }
 
 .job-search button {
@@ -609,7 +595,7 @@ body {
 
     border: none;
     border-radius: 14px;
-    background: #6b47ce;
+    background: #3C532C;
     color: #ffffff;
 
     font-family: "iranyeka", sans-serif;
@@ -617,7 +603,7 @@ body {
     white-space: nowrap;
     cursor: pointer;
 
-    box-shadow: 0 8px 18px rgba(85, 40, 211, 0.28);
+    box-shadow: 0 8px 18px rgba(60,83,44,0.28);
     transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 
@@ -629,18 +615,18 @@ body {
 }
 
 .job-search button:hover {
-    background: #5030af;
+    background: #3C532C;
     transform: translateY(-2px);
-    box-shadow: 0 12px 24px rgba(85, 40, 211, 0.34);
+    box-shadow: 0 12px 24px rgba(60,83,44,0.34);
 }
 
 .job-search button:active {
     transform: translateY(0);
-    box-shadow: 0 4px 10px rgba(85, 40, 211, 0.25);
+    box-shadow: 0 4px 10px rgba(60,83,44,0.25);
 }
 
 .job-search button:focus-visible {
-    outline: 3px solid rgba(85, 40, 211, 0.30);
+    outline: 3px solid rgba(60,83,44,0.30);
     outline-offset: 2px;
 }
 
@@ -660,7 +646,7 @@ body {
 
 /* آیکون مکان برای منوی شهر */
 .cselect[data-for="jobCity"] .cselect-btn {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237653cf' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233C532C' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E");
 }
 .cselect-btn {
     position: relative;
@@ -673,12 +659,12 @@ body {
     border: 1.5px solid transparent;
     border-radius: 14px;
 
-    background-color: #f6f5fb;
+    background-color: #faf9f6;
     background-repeat: no-repeat;
     background-position: right 15px center;
     background-size: 18px;
 
-    color: #29243b;
+    color: #3C532C;
     font-size: 13px;
     white-space: nowrap;
     overflow: hidden;
@@ -710,19 +696,19 @@ body {
 }
 
 .cselect-btn.is-placeholder {
-    color: #7d7796;
+    color: #82937a;
 }
 
 .cselect-btn:hover {
-    background-color: #f0eefa;
+    background-color: #f9f6ef;
 }
 
 .cselect-btn:focus-visible,
 .cselect.is-open .cselect-btn {
     outline: none;
-    border-color: #8054d6;
+    border-color: #3C532C;
     background-color: #ffffff;
-    box-shadow: 0 0 0 4px rgba(128, 84, 214, 0.12);
+    box-shadow: 0 0 0 4px rgba(60,83,44,0.12);
 }
 
 .cselect-list {
@@ -742,7 +728,7 @@ body {
     background: #ffffff;
     border: 1px solid var(--line);
     border-radius: 16px;
-    box-shadow: 0 18px 40px rgba(80, 55, 180, 0.18);
+    box-shadow: 0 18px 40px rgba(60,83,44,0.18);
 
     animation: cs-pop 0.18s ease;
 }
@@ -770,7 +756,7 @@ body {
     padding: 10px 12px;
     border-radius: 10px;
 
-    color: #29243b;
+    color: #3C532C;
     font-size: 13px;
     cursor: pointer;
 
@@ -779,12 +765,12 @@ body {
 
 .cselect-item:hover,
 .cselect-item.is-active {
-    background: #f1edff;
-    color: #5528d3;
+    background: #fbf8f1;
+    color: #3C532C;
 }
 
 .cselect-item.is-selected {
-    color: #5528d3;
+    color: #3C532C;
     font-weight: 600;
 }
 
@@ -813,18 +799,18 @@ body {
     background-color: #ffffff;
     border: 1px solid var(--line);
     border-radius: 15px;
-    box-shadow: 0 4px 15px rgba(45, 30, 90, 0.05);
+    box-shadow: 0 4px 15px rgba(60,83,44,0.05);
     transition: 0.2s;
 }
 
 .search-results .job-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 22px rgba(45, 30, 90, 0.1);
+    box-shadow: 0 8px 22px rgba(60,83,44,0.1);
 }
 
 .search-results .job-card h3 {
     margin-bottom: 12px;
-    color: #35245c;
+    color: #3C532C;
     font-size: 15px;
 }
 
@@ -871,15 +857,15 @@ body {
 .section-title a {
     padding: 6px 14px;
     border-radius: 20px;
-    background: #f1edff;
-    color: #6534bd;
+    background: #fbf8f1;
+    color: #3C532C;
     text-decoration: none;
     font-size: 13px;
     transition: 0.25s;
 }
 
 .section-title a:hover {
-    background: #6534bd;
+    background: #3C532C;
     color: #ffffff;
 }
 
@@ -918,9 +904,9 @@ body {
     margin: 0 15px 12px;
     padding: 18px 20px;
 
-    background: var(--co-soft, #f6f2ff);
-    border: 1px solid color-mix(in srgb, var(--co, #6534bd) 14%, white);
-    border-right: 4px solid var(--co, #6534bd);
+    background: var(--co-soft, #fbf9f6);
+    border: 1px solid color-mix(in srgb, var(--co, #3C532C) 14%, white);
+    border-right: 4px solid var(--co, #3C532C);
     border-radius: 16px;
 
     transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
@@ -931,9 +917,9 @@ body {
 }
 
 .jobs-section .job-card:hover {
-    background: color-mix(in srgb, var(--co, #6534bd) 10%, white);
+    background: color-mix(in srgb, var(--co, #3C532C) 10%, white);
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px color-mix(in srgb, var(--co, #6534bd) 18%, transparent);
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--co, #3C532C) 18%, transparent);
 }
 
 .company {
@@ -942,11 +928,11 @@ body {
 }
 
 /* رنگ برند هر شرکت: --co رنگ اصلی، --co-soft زمینه‌ی کارت، --co-ink رنگ متن */
-.co-digikala { --co: #e0283f; --co-soft: #fff1f3; --co-ink: #a8182b; }
-.co-snapp    { --co: #0a9a56; --co-soft: #e9f8f0; --co-ink: #067040; }
-.co-fanava   { --co: #2f6fe4; --co-soft: #ecf2ff; --co-ink: #1f4fb0; }
-.co-tapsi    { --co: #e8590c; --co-soft: #fff1e6; --co-ink: #b04400; }
-.co-divar    { --co: #a62626; --co-soft: #fbeeee; --co-ink: #7d1b1b; }
+.co-digikala { --co: #3C532C; --co-soft: #F1E6CF; --co-ink: #3C532C; }
+.co-snapp    { --co: #3C532C; --co-soft: #F1E6CF; --co-ink: #3C532C; }
+.co-fanava   { --co: #3C532C; --co-soft: #F1E6CF; --co-ink: #3C532C; }
+.co-tapsi    { --co: #3C532C; --co-soft: #F1E6CF; --co-ink: #3C532C; }
+.co-divar    { --co: #3C532C; --co-soft: #F1E6CF; --co-ink: #3C532C; }
 
 
 /* لوگوی تصویری شرکت‌ها */
@@ -961,7 +947,7 @@ body {
 
     border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 3px 10px rgba(45, 30, 90, 0.10);
+    box-shadow: 0 3px 10px rgba(60,83,44,0.10);
 }
 
 .jobs-section .company-logo img {
@@ -975,15 +961,15 @@ body {
 .company-name {
     display: block;
     font-size: 12px;
-    color: var(--co-ink, #29243b);
+    color: var(--co-ink, #3C532C);
 }
 
 /* اطلاعات بیشتر کارت شغلی */
 .badge-new {
     padding: 2px 9px;
     border-radius: 20px;
-    background: #ddf5f2;
-    color: #0f8f86;
+    background: #F1E6CF;
+    color: #C77037;
     font-family: "iranyeka", sans-serif;
     font-size: 11px;
 }
@@ -1003,18 +989,18 @@ body {
     font-size: 11px;
 }
 
-.chip-fulltime { background: #e7ecff; color: #3b54c4; }
-.chip-parttime { background: #fff6d6; color: #946a00; }
-.chip-intern   { background: #ddf5f2; color: #0f8f86; }
-.chip-freelance{ background: #ffe8e5; color: #c8402f; }
-.chip-onsite   { background: #f1f0f5; color: #5b5670; }
-.chip-remote   { background: #fde8f1; color: #b83a74; }
+.chip-fulltime{ background: #F1E6CF; color: #3C532C; }
+.chip-parttime { background: #F1E6CF; color: #3C532C; }
+.chip-intern   { background: #F1E6CF; color: #3C532C; }
+.chip-freelance{ background: #F1E6CF; color: #3C532C; }
+.chip-onsite   { background: #F1E6CF; color: #3C532C; }
+.chip-remote   { background: #F1E6CF; color: #3C532C; }
 
 .job-salary {
     margin: 8px 0;
     font-size: 13px;
     font-weight: 600;
-    color: #1f8a4c;
+    color: #3C532C;
 }
 
 .job-tags {
@@ -1027,7 +1013,7 @@ body {
     padding: 3px 9px;
     border-radius: 8px;
     background: rgba(255, 255, 255, 0.85);
-    color: #5b5670;
+    color: #606d59;
     font-size: 11px;
 }
 
@@ -1054,29 +1040,29 @@ body {
     padding: 10px 22px;
     border: none;
     border-radius: 12px;
-    background: var(--co, #6534bd);
+    background: var(--co, #3C532C);
     color: #ffffff;
     font-family: "iranyeka", sans-serif;
     font-size: 13px;
     white-space: nowrap;
     cursor: pointer;
-    box-shadow: 0 6px 14px color-mix(in srgb, var(--co, #6534bd) 30%, transparent);
+    box-shadow: 0 6px 14px color-mix(in srgb, var(--co, #3C532C) 30%, transparent);
     transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
 }
 
 .job-action button:hover {
     transform: translateY(-2px);
     filter: brightness(1.07);
-    box-shadow: 0 10px 20px color-mix(in srgb, var(--co, #6534bd) 40%, transparent);
+    box-shadow: 0 10px 20px color-mix(in srgb, var(--co, #3C532C) 40%, transparent);
 }
 
 .job-action button:active {
     transform: translateY(0);
-    box-shadow: 0 3px 8px color-mix(in srgb, var(--co, #6534bd) 30%, transparent);
+    box-shadow: 0 3px 8px color-mix(in srgb, var(--co, #3C532C) 30%, transparent);
 }
 
 .job-action button:focus-visible {
-    outline: 3px solid color-mix(in srgb, var(--co, #6534bd) 35%, white);
+    outline: 3px solid color-mix(in srgb, var(--co, #3C532C) 35%, white);
     outline-offset: 2px;
 }
 
@@ -1095,7 +1081,7 @@ body {
 }
 
 .resume-box {
-    background: url("./image/Purple\ Resume\ Card\ with\ Glossy\ Pen_.webp") center / cover no-repeat;
+    background: url("./image/resum.webp") center / cover no-repeat;
     padding: 20px;
     border-radius: 25px;
     min-height: 200px;
@@ -1109,7 +1095,7 @@ body {
 
 .resume-box p {
     font-family: "iranyeka";
-    color: rgb(228, 214, 240);
+    color: rgb(241,230,207);
     font-size: 15px;
     margin: 15px 0;
     line-height: 1.60;
@@ -1125,8 +1111,8 @@ body {
 
     border: none;
     border-radius: 14px;
-    background: #ffffff;
-    color: #6534bd;
+    background: #F1E6CF;
+    color: #C77037;
 
     font-family: "iranyekabold";
     font-size: 14px;
@@ -1166,7 +1152,7 @@ body {
     background: #ffffff;
     border: 1px solid #eee;
     border-radius: 20px;
-    box-shadow: 0 6px 22px rgba(80, 55, 180, 0.06);
+    box-shadow: 0 6px 22px rgba(60,83,44,0.06);
 }
 
 .blog-box .section-title {
@@ -1185,14 +1171,14 @@ body {
     width: 100px;
     height: 5px;
     border-radius: 4px;
-    background: linear-gradient(90deg, #4c6ef5 25%, #14a39a 25% 50%, #e3a008 50% 75%, #e0568f 75%);
+    background: linear-gradient(90deg, #3C532C 34%, #C77037 34% 67%, #F1E6CF 67%);
 }
 
 /* رنگ برچسب هر مقاله */
-.blog-interview { --bc-soft: #eef1ff; --bc-ink: #3248b8; }
-.blog-resume    { --bc-soft: #e6f7f5; --bc-ink: #0b756e; }
-.blog-salary    { --bc-soft: #fff7dc; --bc-ink: #946a00; }
-.blog-skills    { --bc-soft: #fdeaf2; --bc-ink: #b0336a; }
+.blog-interview { --bc-soft: #F1E6CF; --bc-ink: #3C532C; }
+.blog-resume    { --bc-soft: #F1E6CF; --bc-ink: #3C532C; }
+.blog-salary    { --bc-soft: #F1E6CF; --bc-ink: #3C532C; }
+.blog-skills    { --bc-soft: #F1E6CF; --bc-ink: #3C532C; }
 
 .blog-item {
     display: flex;
@@ -1203,7 +1189,7 @@ body {
     background: #ffffff;
     border: 1px solid var(--line);
     border-radius: 18px;
-    box-shadow: 0 2px 10px rgba(80, 55, 180, 0.05);
+    box-shadow: 0 2px 10px rgba(60,83,44,0.05);
 
     color: inherit;
     text-decoration: none;
@@ -1212,10 +1198,10 @@ body {
 }
 
 .blog-item:hover {
-    background: #f7f4ff;
-    border-color: #b9a3f0;
+    background: #fbfaf8;
+    border-color: #C77037;
     transform: translateY(-3px);
-    box-shadow: 0 12px 26px rgba(101, 52, 189, 0.16);
+    box-shadow: 0 12px 26px rgba(60,83,44,0.16);
 }
 
 .blog-thumb {
@@ -1225,7 +1211,7 @@ body {
 
     border-radius: 14px;
     overflow: hidden;
-    background: var(--bc-soft, #f1edff);
+    background: var(--bc-soft, #fbf8f1);
 }
 
 .blog-thumb img {
@@ -1251,14 +1237,14 @@ body {
     align-self: flex-start;
     padding: 2px 10px;
     border-radius: 20px;
-    background: var(--bc-soft, #f1edff);
-    color: var(--bc-ink, #4320aa);
+    background: var(--bc-soft, #fbf8f1);
+    color: var(--bc-ink, #3C532C);
     font-size: 11px;
     transition: 0.25s;
 }
 
 .blog-item:hover .blog-tag {
-    background: #6534bd;
+    background: #3C532C;
     color: #ffffff;
 }
 
@@ -1266,12 +1252,12 @@ body {
     font-size: 13px;
     font-weight: 600;
     line-height: 1.7;
-    color: #29243b;
+    color: #3C532C;
     transition: color 0.25s;
 }
 
 .blog-item:hover .blog-text h4 {
-    color: #5528d3;
+    color: #3C532C;
 }
 
 .blog-meta {
@@ -1285,7 +1271,7 @@ body {
 }
 
 .blog-item:hover .blog-meta {
-    color: #6534bd;
+    color: #3C532C;
 }
 
 .blog-more {
@@ -1296,8 +1282,8 @@ body {
 
     padding: 11px;
     border-radius: 14px;
-    background: #f1edff;
-    color: #6534bd;
+    background: #fbf8f1;
+    color: #3C532C;
 
     font-size: 13px;
     text-decoration: none;
@@ -1316,7 +1302,7 @@ body {
 }
 
 .blog-more:hover {
-    background: #6534bd;
+    background: #3C532C;
     color: #ffffff;
 }
 
@@ -1326,7 +1312,7 @@ body {
 /* ===== بنر پیشنهاد ویژه: رنگ گرم برای تعادل با بنفش (اختیاری) ===== */
 .ad-banner {
     grid-area: benefits;
-    background: linear-gradient(160deg, #fff1dc, #ffd9a8);
+    background: linear-gradient(160deg, #f8f0e3, #F1E6CF);
     border-radius: 16px;
     padding: 20px;
     text-align: center;
@@ -1335,7 +1321,7 @@ body {
 
 .ad-label {
     background: white;
-    color: #6534bd;
+    color: #3C532C;
     padding: 5px 12px;
     border-radius: 20px;
     font-size: 11px;
@@ -1343,7 +1329,7 @@ body {
 
 .ad-banner h2 {
     font-size: 19px;
-    color: #5a3a0a;
+    color: #C77037;
     margin-top: 20px;
 }
 
@@ -1351,7 +1337,7 @@ body {
     font-size: 13px;
     line-height: 2;
     margin: 12px 0;
-    color: #7a5a2e;
+    color: #C77037;
 }
 
 .ad-banner img {
@@ -1363,7 +1349,7 @@ body {
 .ad-banner a {
     display: inline-block;
     color: white;
-    background: #6534bd;
+    background: #3C532C;
     padding: 10px 20px;
     border-radius: 20px;
     text-decoration: none;
@@ -1403,12 +1389,12 @@ body {
     background-size :130% auto ;
 
     border: 1px solid var(--line);
-    box-shadow: 0 8px 24px rgba(85, 40, 211, 0.08);
+    box-shadow: 0 8px 24px rgba(60,83,44,0.08);
 }
 
 /* تصاویر */
 .why-card {
-    --img: url("image/why-jobfinder_.webp");
+    --img: url("image/why.webp");
     isolation: isolate;
     padding-left: 36%;
     min-height: 245px;
@@ -1442,9 +1428,9 @@ body {
     z-index: -1;
     background: linear-gradient(
         270deg,
-        rgba(26, 13, 69, 0.758) 0%,
-        rgba(40, 20, 100, 0.773) 48%,
-        rgba(40, 20, 100, 0.026) 100%
+        rgba(60,83,44,0.758) 0%,
+        rgba(60,83,44,0.773) 48%,
+        rgba(60,83,44,0.026) 100%
     );
 }
 
@@ -1492,7 +1478,7 @@ body {
     width: 16px;
     height: 16px;
     transform: translateY(-50%);
-    background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235528d3' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12l5 5L20 6'/%3E%3C/svg%3E");
+    background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233C532C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12l5 5L20 6'/%3E%3C/svg%3E");
 }
 
 /* حباب موفق باشی */
@@ -1508,7 +1494,7 @@ body {
     background: #fff;
     color: var(--brand);
     font-size: 12px;
-    box-shadow: 0 4px 12px rgba(85, 40, 211, 0.18);
+    box-shadow: 0 4px 12px rgba(60,83,44,0.18);
 }
 
 /* تبلیغات */
@@ -1518,13 +1504,13 @@ body {
 
 .ad-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 14px 30px rgba(85, 40, 211, 0.16);
+    box-shadow: 0 14px 30px rgba(60,83,44,0.16);
 }
 
 .ad-tag {
     padding: 3px 10px;
     border-radius: 20px;
-    background: #f3efff;
+    background: #fbf8f3;
     color: var(--muted);
     font-size: 11px;
 }
@@ -1538,7 +1524,7 @@ body {
     margin: 0 0 14px;
     font-size: 12.5px;
     line-height: 1.9;
-    color: #4a4666;
+    color: #3C532C;
 }
 
 .ad-more {
@@ -1548,7 +1534,7 @@ body {
     gap: 6px;
     padding: 7px 14px;
     border-radius: 20px;
-    background: #f3efff;
+    background: #fbf8f3;
     color: var(--brand);
     font-size: 12.5px;
     font-weight: 600;
@@ -1568,7 +1554,7 @@ body {
 .ad-card:focus-visible .ad-more {
     background: var(--brand);
     color: #ffffff;
-    box-shadow: 0 6px 14px rgba(85, 40, 211, 0.28);
+    box-shadow: 0 6px 14px rgba(60,83,44,0.28);
 }
 
 .ad-card:hover .ad-more svg,
@@ -1595,8 +1581,8 @@ html {
     padding: 60px 5% 0;
 
     background:
-        radial-gradient(60% 120% at 100% 0%, rgba(122, 53, 245, 0.35), transparent 60%),
-        #1a0d45;
+        radial-gradient(60% 120% at 100% 0%, rgba(60,83,44,0.35), transparent 60%),
+        #3C532C;
     color: rgba(255, 255, 255, 0.78);
     border-radius: 32px 32px 0 0;
 
@@ -1626,7 +1612,7 @@ html {
 }
 
 .sf-logo span {
-    color: #a98bff;
+    color: #3C532C;
 }
 
 .sf-brand p {
@@ -1644,7 +1630,7 @@ html {
 }
 
 .sf-social a {
-    --b: #7a4fd8;
+    --b: #3C532C;
 
     width: 56px;
     height: 56px;
@@ -1660,9 +1646,9 @@ html {
     transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.sf-social .ig { --b: #e0568f; }
-.sf-social .tg { --b: #2aa3e8; }
-.sf-social .in { --b: #3b7bdc; }
+.sf-social .ig { --b: #C77037; }
+.sf-social .tg { --b: #3C532C; }
+.sf-social .in { --b: #3C532C; }
 
 .sf-social svg {
     width: 28px;
@@ -1694,7 +1680,7 @@ html {
     height: 4px;
     margin-top: 9px;
     border-radius: 4px;
-    background: linear-gradient(90deg, #4c6ef5 25%, #14a39a 25% 50%, #e3a008 50% 75%, #e0568f 75%);
+    background: linear-gradient(90deg, #3C532C 34%, #C77037 34% 67%, #F1E6CF 67%);
 }
 
 .sf-col > a {
@@ -1742,7 +1728,7 @@ html {
     height: 18px;
     flex: none;
     fill: none;
-    stroke: #a98bff;
+    stroke: #C77037;
     stroke-width: 1.8;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -1849,11 +1835,11 @@ html {
 
 /* ===== صفحه مشاغل (هدر و فونت از style.css می‌آید) ===== */
 .jb-page {
-    --ic-pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a2547' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E");
-    --ic-clock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a2547' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
-    --ic-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a84a3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
-    --ic-heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a2547' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20.5s-8-5-8-11a4.6 4.6 0 018-3 4.6 4.6 0 018 3c0 6-8 11-8 11z'/%3E%3C/svg%3E");
-    --ic-heart-fill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e0283f' stroke='%23e0283f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20.5s-8-5-8-11a4.6 4.6 0 018-3 4.6 4.6 0 018 3c0 6-8 11-8 11z'/%3E%3C/svg%3E");
+    --ic-pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233C532C' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E");
+    --ic-clock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233C532C' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
+    --ic-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238fa087' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
+    --ic-heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233C532C' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20.5s-8-5-8-11a4.6 4.6 0 018-3 4.6 4.6 0 018 3c0 6-8 11-8 11z'/%3E%3C/svg%3E");
+    --ic-heart-fill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23C77037' stroke='%23C77037' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20.5s-8-5-8-11a4.6 4.6 0 018-3 4.6 4.6 0 018 3c0 6-8 11-8 11z'/%3E%3C/svg%3E");
     --ic-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
 
     width: 95%;
@@ -1873,7 +1859,7 @@ html {
     background: #ffffff;
     border: 1px solid var(--line);
     border-radius: 26px;
-    box-shadow: 0 10px 30px rgba(80, 55, 180, 0.07);
+    box-shadow: 0 10px 30px rgba(60,83,44,0.07);
 }
 
 .jb-fhead {
@@ -1889,7 +1875,7 @@ html {
 .jb-reset {
     border: none;
     background: none;
-    color: #5b6ef0;
+    color: #3C532C;
     font-family: inherit;
     font-size: 13px;
     cursor: pointer;
@@ -1907,7 +1893,7 @@ html {
     gap: 12px;
     padding: 7px 0;
     font-size: 13px;
-    color: #29243b;
+    color: #3C532C;
     cursor: pointer;
 }
 
@@ -1918,22 +1904,22 @@ html {
     height: 22px;
     flex: 0 0 22px;
     border-radius: 7px;
-    background: #f0eefa center / 14px no-repeat;
+    background: #f9f6ef center / 14px no-repeat;
     cursor: pointer;
     transition: 0.2s;
 }
 
 .jb-check input:hover {
-    background-color: #e4e0f6;
+    background-color: #F1E6CF;
 }
 
 .jb-check input:checked {
-    background-color: #6b5bef;
+    background-color: #3C532C;
     background-image: var(--ic-check);
 }
 
 .jb-check input:focus-visible {
-    outline: 3px solid rgba(107, 91, 239, 0.3);
+    outline: 3px solid rgba(60,83,44,0.3);
     outline-offset: 2px;
 }
 
@@ -1949,7 +1935,7 @@ html {
     background: #ffffff;
     border: 1px solid var(--line);
     border-radius: 26px;
-    box-shadow: 0 10px 30px rgba(80, 55, 180, 0.07);
+    box-shadow: 0 10px 30px rgba(60,83,44,0.07);
 }
 
 .jb-title h1 {
@@ -1975,7 +1961,7 @@ html {
     border: 1.5px solid transparent;
     border-radius: 27px;
     outline: none;
-    background: #f6f5fb var(--ic-search) right 20px center / 20px no-repeat;
+    background: #faf9f6 var(--ic-search) right 20px center / 20px no-repeat;
     font-family: inherit;
     font-size: 14px;
     color: var(--ink);
@@ -1983,9 +1969,9 @@ html {
 }
 
 .jb-search input:focus {
-    border-color: #8054d6;
+    border-color: #3C532C;
     background-color: #fff;
-    box-shadow: 0 0 0 4px rgba(128, 84, 214, 0.12);
+    box-shadow: 0 0 0 4px rgba(60,83,44,0.12);
 }
 
 /* نوار اصلی جستجو */
@@ -2005,7 +1991,7 @@ html {
     border: 1px solid rgba(255, 255, 255, 0.85);
     border-radius: 20px;
 
-    box-shadow: 0 10px 35px rgba(58, 35, 120, 0.09);
+    box-shadow: 0 10px 35px rgba(60,83,44,0.09);
 }
 
 /* بخش ورودی جستجو */
@@ -2026,7 +2012,7 @@ html {
     flex-shrink: 0;
 
     fill: none;
-    stroke: #7653cf;
+    stroke: #3C532C;
     stroke-width: 1.8;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -2039,21 +2025,21 @@ html {
     outline: none;
     background: transparent;
 
-    color: #29213f;
+    color: #3C532C;
     font-family: inherit;
     font-size: 13px;
     text-align: right;
 }
 
 .jb-search-box input::placeholder {
-    color: #9992aa;
+    color: #9ba894;
 }
 
 /* جداکننده دو بخش */
 .jb-search-divider {
     width: 1px;
     height: 32px;
-    background: rgba(105, 78, 165, 0.18);
+    background: rgba(60,83,44,0.18);
 }
 
 /* انتخاب شهر */
@@ -2075,12 +2061,12 @@ html {
     border: 1.5px solid transparent;
     border-radius: 14px;
 
-    background-color: #f6f5fb;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237653cf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-color: #faf9f6;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%233C532C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: left 13px center;
 
-    color: #29243b;
+    color: #3C532C;
     font-family: inherit;
     font-size: 13px;
     text-align: right;
@@ -2094,19 +2080,19 @@ html {
 }
 
 .jb-city-box select:hover {
-    background-color: #f0eefa;
+    background-color: #f9f6ef;
 }
 
 .jb-city-box select:focus {
-    border-color: #8054d6;
+    border-color: #3C532C;
     background-color: #ffffff;
-    box-shadow: 0 0 0 4px rgba(128, 84, 214, 0.12);
+    box-shadow: 0 0 0 4px rgba(60,83,44,0.12);
 }
 
 /* گزینه‌های انتخاب شهر */
 .jb-city-box select option {
     background-color: #ffffff;
-    color: #35265e;
+    color: #3C532C;
     font-family: inherit;
     font-size: 13px;
     padding: 12px;
@@ -2119,7 +2105,7 @@ html {
 
     padding: 13px 25px;
 
-    background: linear-gradient(135deg, #7652d5, #4d28c9);
+    background: linear-gradient(135deg, #3C532C, #3C532C);
     color: white;
 
     font-family: inherit;
@@ -2129,12 +2115,12 @@ html {
     cursor: pointer;
     transition: 0.3s ease;
 
-    box-shadow: 0 5px 15px rgba(77, 40, 201, 0.2);
+    box-shadow: 0 5px 15px rgba(60,83,44,0.2);
 }
 
 .jb-search-submit:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(77, 40, 201, 0.3);
+    box-shadow: 0 8px 20px rgba(60,83,44,0.3);
 }
 
 /* نمایش در موبایل */
@@ -2173,7 +2159,7 @@ html {
 }
 
 .jb-card {
-    --bg: #e5dcfa;
+    --bg: #F1E6CF;
     display: flex;
     flex-direction: column;
     gap: 18px;
@@ -2185,7 +2171,7 @@ html {
 
 .jb-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 16px 34px rgba(45, 29, 106, 0.511);
+    box-shadow: 0 16px 34px rgba(60,83,44,0.511);
 }
 
 .jb-card[hidden] {
@@ -2202,13 +2188,13 @@ html {
 .jb-salary {
     font-family: "iranyekabold";
     font-size: 24px;
-    color: #1f1d2b;
+    color: #3C532C;
 }
 
 .jb-salary small {
     font-family: "iranyeka";
     font-size: 13px;
-    color: rgba(31, 29, 43, 0.6);
+    color: rgba(60,83,44,0.6);
 }
 
 .jb-role {
@@ -2221,12 +2207,12 @@ html {
 .jb-role h3 {
     font-size: 16px;
     line-height: 1.7;
-    color: #1f1d2b;
+    color: #3C532C;
 }
 
 .jb-role p {
     font-size: 12px;
-    color: rgba(31, 29, 43, 0.65);
+    color: rgba(60,83,44,0.65);
 }
 
 .jb-logo {
@@ -2257,7 +2243,7 @@ html {
     align-items: center;
     gap: 10px;
     font-size: 13px;
-    color: #29243b;
+    color: #3C532C;
 }
 
 .jb-meta li::before {
@@ -2278,10 +2264,10 @@ html {
 
 .jb-tags span {
     padding: 6px 14px;
-    border: 1px solid rgba(31, 29, 43, 0.15);
+    border: 1px solid rgba(60,83,44,0.15);
     border-radius: 20px;
     font-size: 12px;
-    color: #29243b;
+    color: #3C532C;
 }
 
 .jb-actions {
@@ -2295,7 +2281,7 @@ html {
     height: 50px;
     border: none;
     border-radius: 16px;
-    background: #1f1d2b;
+    background: #3C532C;
     color: #fff;
     font-family: inherit;
     font-size: 14px;
@@ -2304,16 +2290,16 @@ html {
 }
 
 .jb-apply:hover {
-    background: #38355a;
+    background: #3C532C;
     transform: translateY(-2px);
-    box-shadow: 0 10px 20px rgba(31, 29, 43, 0.25);
+    box-shadow: 0 10px 20px rgba(60,83,44,0.25);
 }
 
 .jb-like {
     width: 50px;
     height: 50px;
     flex: 0 0 50px;
-    border: 1.5px solid rgba(31, 29, 43, 0.2);
+    border: 1.5px solid rgba(60,83,44,0.2);
     border-radius: 16px;
     background: transparent var(--ic-heart) center / 22px no-repeat;
     cursor: pointer;
@@ -2326,7 +2312,7 @@ html {
 
 .jb-like.is-liked {
     background-image: var(--ic-heart-fill);
-    border-color: #e0283f;
+    border-color: #C77037;
 }
 
 /* ---------- کارت تبلیغ PRO ---------- */
@@ -2340,11 +2326,11 @@ html {
     min-height: 380px;
     padding: 26px;
     border-radius: 26px;
-    color: #f9f6f6;
+    color: #f9f7f6;
     background:
-        radial-gradient(120% 70% at 15% 105%, #ff2f8f 0%, transparent 60%),
-        radial-gradient(90% 70% at 105% 55%, #7a35f5 0%, transparent 65%),
-        #1b0b4a;
+        radial-gradient(120% 70% at 15% 105%, #C77037 0%, transparent 60%),
+        radial-gradient(90% 70% at 105% 55%, #3C532C 0%, transparent 65%),
+        #3C532C;
 }
 
 .jb-promo h2 {
@@ -2367,7 +2353,7 @@ html {
     height: 52px;
     border-radius: 16px;
     background: #fff;
-    color: #1b0b4a;
+    color: #3C532C;
     font-size: 14px;
     text-decoration: none;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -2384,7 +2370,7 @@ html {
     text-align: center;
     border-radius: 26px;
     background: #fff;
-    border: 1px dashed #cfc8ee;
+    border: 1px dashed #3C532C;
     color: var(--muted);
 }
 
@@ -2397,7 +2383,7 @@ html {
     margin-top: 60px;
     padding: 56px 5% 0;
 
-    background: #1b0b4a;
+    background: #3C532C;
     color: rgba(255, 255, 255, 0.78);
     border-radius: 32px 32px 0 0;
 
@@ -2422,7 +2408,7 @@ html {
 }
 
 .sf-logo span {
-    color: #a98bff;
+    color: #C77037;
 }
 
 .sf-brand p {
@@ -2449,7 +2435,7 @@ html {
 
 .sf-social a:hover {
     background: #ffffff;
-    color: #1b0b4a;
+    color: #3C532C;
     transform: translateY(-5px);
 }
 
@@ -2466,7 +2452,7 @@ html {
     height: 4px;
     margin-top: 9px;
     border-radius: 4px;
-    background: linear-gradient(90deg, #4c6ef5 25%, #14a39a 25% 50%, #e3a008 50% 75%, #e0568f 75%);
+    background: linear-gradient(90deg, #3C532C 34%, #C77037 34% 67%, #F1E6CF 67%);
 }
 
 .sf-col a {
@@ -2486,7 +2472,7 @@ html {
     height: 8px;
     flex: none;
     border-radius: 50%;
-    background: var(--d, rgba(255, 255, 255, 0.35));
+    background: #C77037;
 }
 
 .sf-col a:hover {
@@ -2548,9 +2534,9 @@ html {
 
 /* ===== صفحه‌های ثبت‌نام و ورود (بعد از style.css لود شود) ===== */
 .auth-page {
-    --pu: #8965d6;
-    --pu-d: #f9f9fc;
-    --ink: #17143b;
+    --pu: #3C532C;
+    --pu-d: #fcfbf9;
+    --ink: #3C532C;
 
     position: relative;
     isolation: isolate;
@@ -2562,9 +2548,9 @@ html {
 
     /* از بالا به پایین: لایه‌ی بنفش ملایم، عکس، رنگ پشتیبان (اگه عکس نبود) */
     background:
-        linear-gradient(135deg, rgba(36, 16, 96, 0.62), rgba(122, 79, 216, 0.34)),
+        linear-gradient(135deg, rgba(60,83,44,0.62), rgba(60,83,44,0.34)),
         url("./image/auth-bg.jpg") center / cover no-repeat,
-        linear-gradient(135deg, #2a1470, #7a4fd8);
+        linear-gradient(135deg, #3C532C, #3C532C);
 }
 
 /* دو لکه‌ی نور نرم برای عمق */
@@ -2583,13 +2569,13 @@ html {
 .auth-page::before {
     top: -170px;
     right: -130px;
-    background: radial-gradient(circle, rgba(190, 160, 255, 0.55), transparent 65%);
+    background: radial-gradient(circle, rgba(60,83,44,0.55), transparent 65%);
 }
 
 .auth-page::after {
     bottom: -200px;
     left: -140px;
-    background: radial-gradient(circle, rgba(255, 140, 210, 0.35), transparent 65%);
+    background: radial-gradient(circle, rgba(241,230,207,0.35), transparent 65%);
     animation-delay: -6s;
 }
 
@@ -2620,7 +2606,7 @@ html {
 }
 
 .auth-logo span {
-    color: #d4c2ff;
+    color: #F1E6CF;
 }
 
 .auth-back {
@@ -2663,7 +2649,7 @@ html {
     -webkit-backdrop-filter: blur(26px) saturate(170%);
     backdrop-filter: blur(26px) saturate(170%);
     box-shadow:
-        0 34px 90px rgba(21, 9, 61, 0.42),
+        0 34px 90px rgba(60,83,44,0.42),
         inset 0 1px 0 rgba(255, 255, 255, 0.397);
     color: var(--ink);
     text-align: center;
@@ -2697,9 +2683,9 @@ html {
 .auth-overlay {
     z-index: 1;
     background:
-        radial-gradient(80% 60% at 15% 0%, rgba(123, 53, 245, 0.579), transparent 60%),
-        radial-gradient(70% 60% at 100% 100%, rgba(255, 47, 144, 0.238), transparent 60%),
-        rgba(14, 8, 42, 0.5);
+        radial-gradient(80% 60% at 15% 0%, rgba(60,83,44,0.579), transparent 60%),
+        radial-gradient(70% 60% at 100% 100%, rgba(199,112,55,0.238), transparent 60%),
+        rgba(60,83,44,0.5);
 }
 
 .auth-page {
@@ -2714,7 +2700,7 @@ html {
 }
 
 .auth-logo span {
-    color: #c9b3ff;
+    color: #3C532C;
 }
 
 .auth-back {
@@ -2740,7 +2726,7 @@ html {
     border: 1px solid rgba(255, 255, 255, 0.32);
     border-radius: 30px;
     box-shadow:
-        0 30px 80px rgba(8, 4, 32, 0.50),
+        0 30px 80px rgba(60,83,44,0.50),
         inset 0 1px 0 rgba(255, 255, 255, 0.35);
     -webkit-backdrop-filter: blur(24px) saturate(160%);
     backdrop-filter: blur(24px) saturate(160%);
@@ -2749,7 +2735,7 @@ html {
 /* اگر مرورگر blur را پشتیبانی نکرد، کارت مات و خوانا بماند */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .auth-card {
-        background: rgba(28, 16, 78, 0.85);
+        background: rgba(60,83,44,0.85);
     }
 }
 
@@ -2844,7 +2830,7 @@ html {
 .reg-step.is-done .reg-label { color: #ffffff; }
 
 .reg-step.is-active .reg-label b,
-.reg-step.is-done .reg-label b { background: #ffffff; color: #4320aa; }
+.reg-step.is-done .reg-label b { background: #ffffff; color: #3C532C; }
 
 /* پنل‌ها */
 .reg-pane,
@@ -2883,11 +2869,11 @@ html {
     box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.14);
 }
 
-.field > select option { color: #17143b; background: #ffffff; }
+.field > select option { color: #3C532C; background: #ffffff; }
 
 .field.is-invalid > select {
-    border-color: #ff8fa3;
-    box-shadow: 0 0 0 4px rgba(255, 143, 163, 0.2);
+    border-color: #F1E6CF;
+    box-shadow: 0 0 0 4px rgba(241,230,207,0.2);
 }
 
 /* راست‌چین بودن فیلدهای موبایل، ایمیل و وب‌سایت */
@@ -2896,21 +2882,21 @@ html {
 .auth-form #website { direction: rtl; text-align: right; }
 
 /* خطاها و پیام‌ها: روشن و خوانا روی کادر شیشه‌ای */
-.auth-card .field-error { color: #ffd0d8; }
+.auth-card .field-error { color: #F1E6CF; }
 
 .auth-card .form-msg.is-error {
     background: rgba(255, 255, 255, 0.92);
-    color: #a8182b;
+    color: #C77037;
 }
 
 .auth-card .form-msg.is-ok {
     background: rgba(255, 255, 255, 0.92);
-    color: #1f6f3f;
+    color: #3C532C;
 }
 
 .field.is-invalid > input {
-    border-color: #ff8fa3;
-    box-shadow: 0 0 0 4px rgba(255, 143, 163, 0.2);
+    border-color: #F1E6CF;
+    box-shadow: 0 0 0 4px rgba(241,230,207,0.2);
 }
 
 /* دکمه‌ها */
@@ -2994,8 +2980,8 @@ html {
 }
 
 .field.is-invalid .gsel-btn {
-    border-color: #ff8fa3;
-    box-shadow: 0 0 0 4px rgba(255, 143, 163, 0.2);
+    border-color: #F1E6CF;
+    box-shadow: 0 0 0 4px rgba(241,230,207,0.2);
 }
 
 /* پنل شیشه‌ای */
@@ -3008,10 +2994,10 @@ html {
     padding: 8px;
     border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 18px;
-    background: linear-gradient(160deg, rgb(159, 72, 246), rgba(28, 14, 78, 0.9));
+    background: linear-gradient(160deg, rgb(60,83,44), rgba(60,83,44,0.9));
     -webkit-backdrop-filter: blur(22px) saturate(160%);
     backdrop-filter: blur(22px) saturate(160%);
-    box-shadow: 0 24px 60px rgba(8, 4, 32, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    box-shadow: 0 24px 60px rgba(60,83,44,0.55), inset 0 1px 0 rgba(255, 255, 255, 0.28);
     color: #ffffff;
     text-align: right;
     animation: gsel-pop 0.18s ease;
@@ -3060,7 +3046,7 @@ html {
 }
 
 .gsel-item.is-selected {
-    background: linear-gradient(135deg, rgba(176, 148, 255, 0.6), rgba(122, 79, 216, 0.6));
+    background: linear-gradient(135deg, rgba(60,83,44,0.6), rgba(60,83,44,0.6));
     color: #ffffff;
 }
 
@@ -3106,9 +3092,9 @@ html {
 }
 
 .role-switch label:has(input:checked) {
-    background: #ccbff7;
-    border-color: #ccbff7;
-    color: #7545f9;
+    background: #3C532C;
+    border-color: #3C532C;
+    color: #3C532C;
 }
 
 /* ---------- فیلدها ---------- */
@@ -3136,13 +3122,13 @@ html {
 }
 
 .field-error {
-    color: #ffc9d0;
+    color: #F1E6CF;
 }
 
 /* پر کردن خودکار مرورگر: رنگ سفید/زرد نگیرد */
 .field input:-webkit-autofill {
     -webkit-text-fill-color: #111112;
-    box-shadow: 0 0 0 1000px rgba(70, 45, 150, 0.65) inset;
+    box-shadow: 0 0 0 1000px rgba(60,83,44,0.65) inset;
     transition: background-color 9999s ease-out;
 }
 
@@ -3153,7 +3139,7 @@ html {
 }
 
 .auth-card a {
-    color: #d8c8ff;
+    color: #F1E6CF;
 }
 
 .auth-switch {
@@ -3163,7 +3149,7 @@ html {
 .auth-btn {
     border: none;
     background: #ffffff;
-    color: #4320aa;
+    color: #3C532C;
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
@@ -3187,8 +3173,8 @@ html {
     display: grid;
     place-items: center;
     border-radius: 18px;
-    background: linear-gradient(135deg, #8d63ea, #a28dd9);
-    box-shadow: 0 12px 26px rgba(85, 40, 211, 0.38);
+    background: linear-gradient(135deg, #3C532C, #3C532C);
+    box-shadow: 0 12px 26px rgba(60,83,44,0.38);
 }
 
 .auth-icon svg {
@@ -3210,7 +3196,7 @@ html {
 .auth-sub {
     margin-top: 4px;
     font-size: 13.5px;
-    color: #ccbfff;
+    color: #F1E6CF;
 }
 
 /* انتخاب کارجو / کارفرما */
@@ -3220,7 +3206,7 @@ html {
     gap: 6px;
     margin: 22px 0 4px;
     padding: 5px;
-    border: 1px solid rgba(122, 79, 216, 0.16);
+    border: 1px solid rgba(60,83,44,0.16);
     border-radius: 17px;
     background: rgba(255, 255, 255, 0.55);
 }
@@ -3233,14 +3219,14 @@ html {
     justify-content: center;
     gap: 8px;
     border-radius: 13px;
-    color: #584d8d;
+    color: #3C532C;
     font-size: 13.5px;
     cursor: pointer;
     transition: 0.22s;
 }
 
 .role-switch label:hover {
-    background: rgba(122, 79, 216, 0.158);
+    background: rgba(60,83,44,0.158);
 }
 
 .role-switch input {
@@ -3260,13 +3246,13 @@ html {
 }
 
 .role-switch label:has(input:checked) {
-    background: linear-gradient(135deg, #7a4fd8, #5528d3);
+    background: linear-gradient(135deg, #3C532C, #3C532C);
     color: #ffffff;
-    box-shadow: 0 8px 18px rgba(85, 40, 211, 0.32);
+    box-shadow: 0 8px 18px rgba(60,83,44,0.32);
 }
 
 .role-switch label:has(input:focus-visible) {
-    outline: 3px solid rgba(122, 79, 216, 0.35);
+    outline: 3px solid rgba(60,83,44,0.35);
     outline-offset: 2px;
 }
 
@@ -3320,7 +3306,7 @@ html {
 }
 
 .field > input::placeholder {
-    color: #c7c4cd;
+    color: #c7ccc5;
 }
 
 .field > input:hover {
@@ -3330,7 +3316,7 @@ html {
 .field > input:focus {
     border-color: var(--pu);
     background: #ffffff;
-    box-shadow: 0 0 0 4px rgba(122, 79, 216, 0.16);
+    box-shadow: 0 0 0 4px rgba(60,83,44,0.16);
 }
 
 .field .ico {
@@ -3341,7 +3327,7 @@ html {
     height: 20px;
     transform: translateY(-50%);
     fill: none;
-    stroke: #bdadff;
+    stroke: #3C532C;
     stroke-width: 1.8;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -3373,14 +3359,14 @@ html {
 }
 
 .eye:hover {
-    background: rgba(209, 198, 233, 0.1);
+    background: rgba(60,83,44,0.1);
 }
 
 .eye svg {
     width: 20px;
     height: 20px;
     fill: none;
-    stroke: #d9b7fd;
+    stroke: #3C532C;
     stroke-width: 1.8;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -3401,7 +3387,7 @@ html {
 .field-error {
     display: block;
     margin: 6px 4px 0;
-    color: #c9304a;
+    color: #C77037;
     font-size: 12px;
 }
 
@@ -3410,8 +3396,8 @@ html {
 }
 
 .field.is-invalid > input {
-    border-color: #e0566f;
-    box-shadow: 0 0 0 4px rgba(224, 86, 111, 0.12);
+    border-color: #C77037;
+    box-shadow: 0 0 0 4px rgba(199,112,55,0.12);
 }
 
 /* تیک قوانین / مرا به خاطر بسپار */
@@ -3419,7 +3405,7 @@ html {
     display: flex;
     align-items: center;
     gap: 10px;
-    color: #afa1f9;
+    color: #3C532C;
     font-size: 13px;
     line-height: 1.8;
     cursor: pointer;
@@ -3431,7 +3417,7 @@ html {
     width: 22px;
     height: 22px;
     flex: 0 0 22px;
-    border: 1.5px solid rgba(122, 79, 216, 0.35);
+    border: 1.5px solid rgba(60,83,44,0.35);
     border-radius: 7px;
     background: rgba(255, 255, 255, 0.85) center / 14px no-repeat;
     cursor: pointer;
@@ -3449,7 +3435,7 @@ html {
 }
 
 .check input:focus-visible {
-    outline: 3px solid rgba(122, 79, 216, 0.3);
+    outline: 3px solid rgba(60,83,44,0.3);
     outline-offset: 2px;
 }
 
@@ -3476,13 +3462,13 @@ html {
 }
 
 .form-msg.is-error {
-    background: rgba(224, 86, 111, 0.12);
-    color: #a8182b;
+    background: rgba(199,112,55,0.12);
+    color: #C77037;
 }
 
 .form-msg.is-ok {
-    background: rgba(47, 158, 91, 0.14);
-    color: #1f6f3f;
+    background: rgba(60,83,44,0.14);
+    color: #3C532C;
 }
 
 /* دکمه */
@@ -3495,8 +3481,8 @@ html {
     gap: 10px;
     border: none;
     border-radius: 16px;
-    background: linear-gradient(135deg, #7a4fd8, #5528d3);
-    box-shadow: 0 14px 28px rgba(85, 40, 211, 0.38);
+    background: linear-gradient(135deg, #3C532C, #3C532C);
+    box-shadow: 0 14px 28px rgba(60,83,44,0.38);
     color: #ffffff;
     font-family: inherit;
     font-size: 15px;
@@ -3506,7 +3492,7 @@ html {
 
 .auth-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 18px 34px rgba(85, 40, 211, 0.46);
+    box-shadow: 0 18px 34px rgba(60,83,44,0.46);
     filter: brightness(1.26);
 }
 
@@ -3515,7 +3501,7 @@ html {
 }
 
 .auth-btn:focus-visible {
-    outline: 3px solid rgba(122, 79, 216, 0.4);
+    outline: 3px solid rgba(60,83,44,0.4);
     outline-offset: 3px;
 }
 
@@ -3544,8 +3530,8 @@ html {
 .auth-switch {
     margin-top: 22px;
     padding-top: 18px;
-    border-top: 1px solid rgba(113, 53, 242, 0.327);
-    color: #c2b7ff;
+    border-top: 1px solid rgba(60,83,44,0.327);
+    color: #3C532C;
     font-size: 13.5px;
 }
 
@@ -3590,8 +3576,8 @@ html {
 .career-page {
     direction: rtl;
     font-family: "IRANYekan", sans-serif;
-    background: #f7f6fb;
-    color: #252238;
+    background: #fbf9f6;
+    color: #3C532C;
 }
 
 .career-page * {
@@ -3613,16 +3599,16 @@ html {
 
 .career-job-card {
     background: #fff;
-    border: 1px solid #eeeaf5;
+    border: 1px solid #f6f2e9;
     border-radius: 18px;
     padding: 22px;
-    box-shadow: 0 5px 20px rgba(49, 30, 86, 0.05);
+    box-shadow: 0 5px 20px rgba(60,83,44,0.05);
     transition: 0.25s ease;
 }
 
 .career-job-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 12px 28px rgba(49, 30, 86, 0.1);
+    box-shadow: 0 12px 28px rgba(60,83,44,0.1);
 }
 
 .career-job-top {
@@ -3636,8 +3622,8 @@ html {
     width: 48px;
     height: 48px;
     border-radius: 14px;
-    background: #eee8fb;
-    color: #6534bd;
+    background: #f9f4ea;
+    color: #3C532C;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -3647,7 +3633,7 @@ html {
 
 .career-favorite {
     border: none;
-    background: #f7f4fc;
+    background: #faf9f6;
     color: #777;
     width: 38px;
     height: 38px;
@@ -3659,13 +3645,13 @@ html {
 
 .career-favorite:hover,
 .career-favorite.active {
-    color: #e34d76;
-    background: #fff0f4;
+    color: #C77037;
+    background: #fcf7f3;
 }
 
 .career-job-card h3 {
     font-size: 17px;
-    color: #29233b;
+    color: #3C532C;
     margin: 0 0 8px;
 }
 
@@ -3683,15 +3669,15 @@ html {
 }
 
 .career-job-info span {
-    background: #f6f3fb;
-    color: #65527f;
+    background: #fbf8f3;
+    color: #3C532C;
     padding: 7px 10px;
     border-radius: 8px;
     font-size: 12px;
 }
 
 .career-salary {
-    color: #6534bd;
+    color: #3C532C;
     font-size: 14px;
     font-weight: bold;
     margin-bottom: 18px;
@@ -3703,7 +3689,7 @@ html {
     border: none;
     border-radius: 10px;
     padding: 12px 16px;
-    background: #6534bd;
+    background: #3C532C;
     color: white;
     font-size: 14px;
     cursor: pointer;
@@ -3712,7 +3698,7 @@ html {
 
 .career-details-button:hover,
 .career-apply-button:hover {
-    background: #51269f;
+    background: #3C532C;
 }
 
 .career-no-result {
@@ -3729,26 +3715,26 @@ html {
 .career-page #job-search,
 .career-page #job-type,
 .career-page #salary-sort {
-    border: 1px solid #e5dfef;
+    border: 1px solid #F1E6CF;
     background: white;
     border-radius: 10px;
     padding: 12px 14px;
     outline: none;
-    color: #332b43;
+    color: #3C532C;
     font-size: 13px;
 }
 
 .career-page #job-search:focus,
 .career-page #job-type:focus,
 .career-page #salary-sort:focus {
-    border-color: #6534bd;
-    box-shadow: 0 0 0 3px rgba(101, 52, 189, 0.1);
+    border-color: #3C532C;
+    box-shadow: 0 0 0 3px rgba(60,83,44,0.1);
 }
 
 .career-page #reset-filters {
     border: none;
-    background: #eee8f8;
-    color: #6534bd;
+    background: #f7f2e9;
+    color: #3C532C;
     border-radius: 10px;
     padding: 12px 18px;
     cursor: pointer;
@@ -3766,7 +3752,7 @@ html {
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background: rgba(25, 18, 38, 0.55);
+    background: rgba(60,83,44,0.55);
     display: none;
     align-items: center;
     justify-content: center;
@@ -3795,8 +3781,8 @@ html {
     top: 12px;
     left: 15px;
     border: none;
-    background: #f3eff8;
-    color: #6534bd;
+    background: #f8f5ef;
+    color: #3C532C;
     width: 35px;
     height: 35px;
     border-radius: 50%;
@@ -3805,7 +3791,7 @@ html {
 }
 
 .career-modal-content h2 {
-    color: #6534bd;
+    color: #3C532C;
     font-size: 21px;
     margin: 15px 0 22px;
 }
@@ -3831,25 +3817,25 @@ html {
 
 .career-modal-content label {
     font-size: 13px;
-    color: #514765;
+    color: #3C532C;
     margin-top: 8px;
 }
 
 .career-modal-content input {
     width: 100%;
     padding: 12px;
-    border: 1px solid #e5dfef;
+    border: 1px solid #F1E6CF;
     border-radius: 9px;
     outline: none;
     font-size: 13px;
 }
 
 .career-modal-content input:focus {
-    border-color: #6534bd;
+    border-color: #3C532C;
 }
 
 .career-modal-content input[type="file"] {
-    background: #faf9fc;
+    background: #fcfbf9;
 }
 
 .career-modal-content .career-apply-button {
@@ -3889,8 +3875,8 @@ html {
 
 .career-page {
     direction: rtl;
-    background: #f7f6fb;
-    color: #29233b;
+    background: #fbf9f6;
+    color: #3C532C;
     font-family: "iranyeka", sans-serif;
     margin: 0;
 }
@@ -3900,7 +3886,7 @@ html {
 .career-page .site-header {
     width: 100%;
     background: #fff;
-    box-shadow: 0 3px 18px rgba(40, 20, 80, 0.06);
+    box-shadow: 0 3px 18px rgba(60,83,44,0.06);
     position: relative;
     z-index: 10;
 }
@@ -3917,7 +3903,7 @@ html {
 }
 
 .career-page .logo {
-    color: #6534bd;
+    color: #3C532C;
     font-size: 25px;
     font-weight: 800;
     text-decoration: none;
@@ -3930,14 +3916,14 @@ html {
 }
 
 .career-page .main-nav a {
-    color: #514968;
+    color: #3C532C;
     text-decoration: none;
     font-size: 13px;
     transition: 0.2s;
 }
 
 .career-page .main-nav a:hover {
-    color: #6534bd;
+    color: #3C532C;
 }
 
 .career-page .header-actions {
@@ -3954,12 +3940,12 @@ html {
 }
 
 .career-page .login-link {
-    color: #6534bd;
-    border: 1px solid #6534bd;
+    color: #3C532C;
+    border: 1px solid #3C532C;
 }
 
 .career-page .register-link {
-    background: #6534bd;
+    background: #3C532C;
     color: white;
 }
 
@@ -3974,17 +3960,17 @@ html {
 /* Hero section */
 
 .career-page .career-hero {
-    background: linear-gradient(120deg, #eee8ff, #f8f5ff);
+    background: linear-gradient(120deg, #faf6ed, #fcfbf8);
     border-radius: 22px;
     padding: 42px 45px;
     margin-bottom: 25px;
-    border: 1px solid #e8defb;
+    border: 1px solid #F1E6CF;
 }
 
 .career-page .hero-label {
     display: inline-block;
     background: #fff;
-    color: #6534bd;
+    color: #3C532C;
     padding: 7px 15px;
     border-radius: 20px;
     font-size: 12px;
@@ -3992,7 +3978,7 @@ html {
 }
 
 .career-page .career-hero h1 {
-    color: #30204e;
+    color: #3C532C;
     font-size: 30px;
     font-weight: 800;
     margin: 0 0 12px;
@@ -4000,7 +3986,7 @@ html {
 }
 
 .career-page .career-hero p {
-    color: #746b84;
+    color: #74826e;
     font-size: 14px;
     line-height: 2.2;
     margin: 0;
@@ -4015,7 +4001,7 @@ html {
     background: white;
     padding: 15px;
     border-radius: 16px;
-    box-shadow: 0 5px 20px rgba(40, 20, 80, 0.04);
+    box-shadow: 0 5px 20px rgba(60,83,44,0.04);
     margin-bottom: 30px;
 }
 
@@ -4023,7 +4009,7 @@ html {
     flex: 1;
     min-width: 0;
     height: 48px;
-    border: 1px solid #e8e2f0;
+    border: 1px solid #F1E6CF;
     border-radius: 10px;
     padding: 0 16px;
     outline: none;
@@ -4032,8 +4018,8 @@ html {
 }
 
 .career-page .career-search input:focus {
-    border-color: #6534bd;
-    box-shadow: 0 0 0 3px rgba(101, 52, 189, 0.08);
+    border-color: #3C532C;
+    box-shadow: 0 0 0 3px rgba(60,83,44,0.08);
 }
 
 .career-page .career-search button {
@@ -4041,7 +4027,7 @@ html {
     padding: 0 25px;
     border: none;
     border-radius: 10px;
-    background: #6534bd;
+    background: #3C532C;
     color: white;
     cursor: pointer;
     font-family: inherit;
@@ -4050,7 +4036,7 @@ html {
 }
 
 .career-page .career-search button:hover {
-    background: #51269f;
+    background: #3C532C;
 }
 
 /* Content layout */
@@ -4066,14 +4052,14 @@ html {
 
 .career-page .career-filters {
     background: white;
-    border: 1px solid #eeeaf5;
+    border: 1px solid #f6f2e9;
     border-radius: 17px;
     padding: 23px;
-    box-shadow: 0 5px 20px rgba(40, 20, 80, 0.04);
+    box-shadow: 0 5px 20px rgba(60,83,44,0.04);
 }
 
 .career-page .career-filters h2 {
-    color: #33264c;
+    color: #3C532C;
     font-size: 17px;
     margin: 0 0 25px;
 }
@@ -4086,17 +4072,17 @@ html {
 }
 
 .career-page .filter-group label {
-    color: #625a70;
+    color: #626e5c;
     font-size: 13px;
 }
 
 .career-page .filter-group select {
     width: 100%;
     height: 44px;
-    border: 1px solid #e8e2f0;
+    border: 1px solid #F1E6CF;
     border-radius: 9px;
     background: #fff;
-    color: #514968;
+    color: #3C532C;
     padding: 0 10px;
     outline: none;
     font-family: inherit;
@@ -4104,7 +4090,7 @@ html {
 }
 
 .career-page .filter-group select:focus {
-    border-color: #6534bd;
+    border-color: #3C532C;
 }
 
 .career-page #reset-filters {
@@ -4112,8 +4098,8 @@ html {
     height: 43px;
     border: none;
     border-radius: 9px;
-    background: #f0eafa;
-    color: #6534bd;
+    background: #f8f4ec;
+    color: #3C532C;
     font-family: inherit;
     font-size: 13px;
     cursor: pointer;
@@ -4121,7 +4107,7 @@ html {
 }
 
 .career-page #reset-filters:hover {
-    background: #e5d9fa;
+    background: #F1E6CF;
 }
 
 /* Jobs heading */
@@ -4139,20 +4125,20 @@ html {
 }
 
 .career-page .jobs-heading h2 {
-    color: #30204e;
+    color: #3C532C;
     font-size: 21px;
     margin: 0 0 8px;
 }
 
 .career-page .jobs-heading p {
-    color: #898196;
+    color: #899483;
     font-size: 13px;
     margin: 0;
 }
 
 .career-page #job-count {
-    color: #6534bd;
-    background: #eee8fa;
+    color: #3C532C;
+    background: #f8f3ea;
     padding: 9px 13px;
     border-radius: 9px;
     white-space: nowrap;
@@ -4170,22 +4156,22 @@ html {
 .career-page .career-job-card {
     min-width: 0;
     background: white;
-    border: 1px solid #eeeaf5;
+    border: 1px solid #f6f2e9;
     border-radius: 17px;
     padding: 21px;
-    box-shadow: 0 5px 20px rgba(40, 20, 80, 0.04);
+    box-shadow: 0 5px 20px rgba(60,83,44,0.04);
     transition: 0.25s;
 }
 
 .career-page .career-job-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 25px rgba(40, 20, 80, 0.09);
+    box-shadow: 0 12px 25px rgba(60,83,44,0.09);
 }
 
 /* Empty message */
 
 .career-page .empty-message {
-    color: #827990;
+    color: #818e7b;
     background: white;
     border-radius: 14px;
     padding: 25px;
@@ -4196,8 +4182,8 @@ html {
 /* Footer */
 
 .career-page .site-footer {
-    background: #29213b;
-    color: #eee8f8;
+    background: #3C532C;
+    color: #f7f2e9;
     text-align: center;
     padding: 23px;
     font-size: 12px;
@@ -4284,82 +4270,82 @@ html {
 
 /* رنگ اختصاصی هر رشته */
 .career-page {
-    --career-accent: #6534bd;
-    --career-soft: #f0eafa;
-    --career-border: #e8e1f2;
+    --career-accent: #3C532C;
+    --career-soft: #f8f4ec;
+    --career-border: #F1E6CF;
 
     direction: rtl;
     font-family: "iranyeka", Arial, sans-serif;
-    background: #f7f6fb;
-    color: #29233b;
+    background: #fbf9f6;
+    color: #3C532C;
     margin: 0;
     overflow-x: hidden;
 }
 
 .career-page[data-category="programming"] {
-    --career-accent: #5267e8;
-    --career-soft: #eef0ff;
-    --career-border: #dfe4ff;
+    --career-accent: #3C532C;
+    --career-soft: #f6f9f4;
+    --career-border: #edf4ea;
 }
 
 .career-page[data-category="marketing"] {
-    --career-accent: #ec7a32;
-    --career-soft: #fff1e7;
-    --career-border: #ffe2cc;
+    --career-accent: #C77037;
+    --career-soft: #faf2ec;
+    --career-border: #F1E6CF;
 }
 
 .career-page[data-category="design"] {
-    --career-accent: #d85898;
-    --career-soft: #fff0f6;
-    --career-border: #f8d9e8;
+    --career-accent: #C77037;
+    --career-soft: #fcf7f3;
+    --career-border: #F1E6CF;
 }
 
 .career-page[data-category="finance"] {
-    --career-accent: #29945a;
-    --career-soft: #eaf8ef;
-    --career-border: #d4efde;
+    --career-accent: #3C532C;
+    --career-soft: #eff6ec;
+    --career-border: #F1E6CF;
 }
 
 .career-page[data-category="engineering"] {
-    --career-accent: #58738e;
-    --career-soft: #edf2f6;
-    --career-border: #dce5ed;
+    --career-accent: #3C532C;
+    --career-soft: #f0f6ed;
+    --career-border: #F1E6CF;
 }
 
 .career-page[data-category="management"] {
-    --career-accent: #7953ce;
-    --career-soft: #f2edff;
-    --career-border: #e4d9fa;
+    --career-accent: #3C532C;
+    --career-soft: #fbf8f1;
+    --career-border: #F1E6CF;
 }
 
 .career-page[data-category="economics"] {
-    --career-accent: #c08a14;
-    --career-soft: #fff7df;
-    --career-border: #f5e9bb;
+    --career-accent: #C77037;
+    --career-soft: #f9f4e5;
+    --career-border: #F1E6CF;
 }
 
 .career-page[data-category="architecture"] {
-    --career-accent: #a66c36;
+    --career-accent: #C77037;
     --career-soft: #f8efe7;
-    --career-border: #ecddcd;
+    --career-border: #F1E6CF;
 }
 
 .career-page[data-category="education"] {
-    --career-accent: #159b91;
-    --career-soft: #e8f8f6;
-    --career-border: #d0efeb;
+    --career-accent: #3C532C;
+    --career-soft: #eef5eb;
+    --career-border: #F1E6CF;
 }
 
 .career-page[data-category="photography"] {
-    --career-accent: #e15f50;
-    --career-soft: #fff0ee;
-    --career-border: #f8dcd7;
+    --career-accent: #C77037;
+    --career-soft: #fbf6f2;
+    --career-border: #F1E6CF;
 }
 
 .career-page[data-category="other"] {
     --career-accent: #727887;
-    --career-soft: #f0f1f4;
-    --career-border: #e0e2e8;
+    --career-soft: #f1f4f0;
+    --career-border: #F1E6CF;
 }
 
 
@@ -4367,7 +4353,7 @@ html {
 .career-page .site-header {
     width: 100%;
     background: #fff;
-    box-shadow: 0 3px 18px rgba(40, 20, 80, 0.06);
+    box-shadow: 0 3px 18px rgba(60,83,44,0.06);
     position: relative;
     z-index: 10;
 }
@@ -4429,14 +4415,14 @@ html {
 }
 
 .career-page .career-hero h1 {
-    color: #30204e;
+    color: #3C532C;
     font-size: 28px;
     line-height: 1.8;
     margin: 0 0 10px;
 }
 
 .career-page .career-hero p {
-    color: #746b84;
+    color: #74826e;
     font-size: 14px;
     line-height: 2.2;
     margin: 0;
@@ -4452,7 +4438,7 @@ html {
     padding: 14px;
     border: 1px solid var(--career-border);
     border-radius: 16px;
-    box-shadow: 0 5px 20px rgba(40, 20, 80, 0.04);
+    box-shadow: 0 5px 20px rgba(60,83,44,0.04);
     margin-bottom: 25px;
 }
 
@@ -4460,7 +4446,7 @@ html {
     flex: 1;
     min-width: 0;
     height: 48px;
-    border: 1px solid #e8e2f0;
+    border: 1px solid #F1E6CF;
     border-radius: 10px;
     padding: 0 16px;
     outline: none;
@@ -4507,11 +4493,11 @@ html {
     border: 1px solid var(--career-border);
     border-radius: 18px;
     padding: 22px;
-    box-shadow: 0 5px 20px rgba(40, 20, 80, 0.04);
+    box-shadow: 0 5px 20px rgba(60,83,44,0.04);
 }
 
 .career-page .career-filters h2 {
-    color: #33264c;
+    color: #3C532C;
     font-size: 17px;
     margin: 0 0 24px;
 }
@@ -4524,17 +4510,17 @@ html {
 }
 
 .career-page .filter-group label {
-    color: #625a70;
+    color: #626e5c;
     font-size: 13px;
 }
 
 .career-page .filter-group select {
     width: 100%;
     height: 44px;
-    border: 1px solid #e8e2f0;
+    border: 1px solid #F1E6CF;
     border-radius: 9px;
     background: #fff;
-    color: #514968;
+    color: #3C532C;
     padding: 0 10px;
     outline: none;
     font-family: inherit;
@@ -4583,13 +4569,13 @@ html {
 }
 
 .career-page .jobs-heading h2 {
-    color: #30204e;
+    color: #3C532C;
     font-size: 20px;
     margin: 0 0 8px;
 }
 
 .career-page .jobs-heading p {
-    color: #898196;
+    color: #899483;
     font-size: 13px;
     margin: 0;
 }
@@ -4619,18 +4605,18 @@ html {
     border: 1px solid var(--career-border);
     border-top: 3px solid var(--career-accent);
     border-radius: 17px;
-    box-shadow: 0 5px 20px rgba(40, 20, 80, 0.04);
+    box-shadow: 0 5px 20px rgba(60,83,44,0.04);
     transition: 0.25s;
 }
 
 .career-page .career-job-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 25px rgba(40, 20, 80, 0.09);
+    box-shadow: 0 12px 25px rgba(60,83,44,0.09);
 }
 
 .career-page .career-job-card h3 {
     font-size: 16px;
-    color: #29233b;
+    color: #3C532C;
     margin: 0 0 8px;
 }
 
@@ -4655,7 +4641,7 @@ html {
 
 .career-page .career-favorite {
     border: none;
-    background: #f7f4fc;
+    background: #faf9f6;
     color: #777;
     width: 38px;
     height: 38px;
@@ -4666,8 +4652,8 @@ html {
 
 .career-page .career-favorite:hover,
 .career-page .career-favorite.active {
-    color: #e34d76;
-    background: #fff0f4;
+    color: #C77037;
+    background: #fcf7f3;
 }
 
 .career-page .career-company {
@@ -4685,7 +4671,7 @@ html {
 
 .career-page .career-job-info span {
     background: var(--career-soft);
-    color: #55496a;
+    color: #3C532C;
     padding: 7px 10px;
     border-radius: 8px;
     font-size: 12px;
@@ -4722,7 +4708,7 @@ html {
     grid-column: 1 / -1;
     text-align: center;
     padding: 25px;
-    color: #827990;
+    color: #818e7b;
     background: #fff;
     border: 1px dashed var(--career-border);
     border-radius: 14px;
@@ -4737,8 +4723,8 @@ html {
 
 /* فوتر */
 .career-page .site-footer {
-    background: #29213b;
-    color: #eee8f8;
+    background: #3C532C;
+    color: #f7f2e9;
     text-align: center;
     padding: 23px;
     font-size: 12px;
@@ -4841,12 +4827,12 @@ html {
 ===================================== */
 
 .career-page[data-category="programming"] {
-    --prog: #6534bd;
-    --prog-dark: #35166f;
-    --prog-light: #f0eaff;
-    --prog-line: #e7def6;
-    background: #f8f7fc;
-    color: #29233b;
+    --prog: #3C532C;
+    --prog-dark: #3C532C;
+    --prog-light: #faf6ef;
+    --prog-line: #F1E6CF;
+    background: #fbfaf8;
+    color: #3C532C;
 }
 
 /* هدر */
@@ -4857,7 +4843,7 @@ html {
     align-items: center;
     justify-content: space-between;
     background: #fff;
-    box-shadow: 0 4px 20px rgba(50, 25, 100, .07);
+    box-shadow: 0 4px 20px rgba(60,83,44,.07);
 }
 
 .career-page[data-category="programming"] .career-logo {
@@ -4870,7 +4856,7 @@ html {
 }
 
 .career-page[data-category="programming"] .career-logo span {
-    color: #a98bff;
+    color: #3C532C;
 }
 
 .career-page[data-category="programming"] .career-back {
@@ -4911,7 +4897,7 @@ html {
     border-radius: 26px;
     background:
         radial-gradient(circle at 85% 20%, rgba(255,255,255,.24), transparent 30%),
-        linear-gradient(120deg, #35166f, #6534bd 60%, #9870eb);
+        linear-gradient(120deg, #3C532C, #3C532C 60%, #3C532C);
     color: white;
 }
 
@@ -4992,7 +4978,7 @@ html {
     border: 1px solid var(--prog-line);
     border-radius: 18px;
     background: white;
-    box-shadow: 0 7px 25px rgba(70,40,130,.07);
+    box-shadow: 0 7px 25px rgba(60,83,44,.07);
 }
 
 .career-page[data-category="programming"] .career-search-box > span {
@@ -5007,7 +4993,7 @@ html {
     border: none;
     outline: none;
     background: transparent;
-    color: #29233b;
+    color: #3C532C;
     font-family: inherit;
     font-size: 13px;
 }
@@ -5025,7 +5011,7 @@ html {
 }
 
 .career-page[data-category="programming"] .career-search-box button:hover {
-    background: #43208d;
+    background: #3C532C;
     transform: translateY(-2px);
 }
 
@@ -5037,7 +5023,7 @@ html {
     background: white;
     border: 1px solid var(--prog-line);
     border-radius: 23px;
-    box-shadow: 0 6px 25px rgba(70,40,130,.05);
+    box-shadow: 0 6px 25px rgba(60,83,44,.05);
 }
 
 .career-page[data-category="programming"] .career-section-heading {
@@ -5055,7 +5041,7 @@ html {
 
 .career-page[data-category="programming"] .career-section-heading h2 {
     margin-top: 7px;
-    color: #28213d;
+    color: #3C532C;
     font-size: 20px;
 }
 
@@ -5063,8 +5049,8 @@ html {
     padding: 11px 14px;
     border: 1px solid var(--prog-line);
     border-radius: 11px;
-    background: #faf9fd;
-    color: #514968;
+    background: #fcfbfa;
+    color: #3C532C;
     font-family: inherit;
     font-size: 12px;
     outline: none;
@@ -5084,7 +5070,7 @@ html {
     border: 1px solid var(--prog-line);
     border-radius: 25px;
     background: white;
-    color: #625a70;
+    color: #626e5c;
     font-family: inherit;
     font-size: 12px;
     cursor: pointer;
@@ -5096,7 +5082,7 @@ html {
     background: var(--prog);
     border-color: var(--prog);
     color: white;
-    box-shadow: 0 5px 13px rgba(101,52,189,.2);
+    box-shadow: 0 5px 13px rgba(60,83,44,.2);
 }
 
 
@@ -5113,27 +5099,27 @@ html {
 .career-page[data-category="programming"] .career-jobs > * {
     min-width: 0;
     padding: 22px;
-    background: linear-gradient(145deg, #fff, #faf8ff);
+    background: linear-gradient(145deg, #fff, #fdfcfa);
     border: 1px solid var(--prog-line);
     border-top: 3px solid var(--prog);
     border-radius: 19px;
-    box-shadow: 0 4px 15px rgba(60,35,110,.04);
+    box-shadow: 0 4px 15px rgba(60,83,44,.04);
     transition: .25s;
 }
 
 .career-page[data-category="programming"] .career-jobs > *:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 25px rgba(60,35,110,.11);
+    box-shadow: 0 12px 25px rgba(60,83,44,.11);
 }
 
 .career-page[data-category="programming"] .career-jobs h3 {
-    color: #30204e;
+    color: #3C532C;
     font-size: 16px;
     line-height: 1.8;
 }
 
 .career-page[data-category="programming"] .career-jobs p {
-    color: #777184;
+    color: #788273;
     font-size: 13px;
     line-height: 2;
 }
@@ -5149,7 +5135,7 @@ html {
 }
 
 .career-page[data-category="programming"] .career-jobs button:hover {
-    background: #43208d;
+    background: #3C532C;
 }
 
 .career-page[data-category="programming"] .career-empty {
@@ -5176,7 +5162,7 @@ html {
     align-items: center;
     justify-content: center;
     padding: 20px;
-    background: rgba(25,12,48,.65);
+    background: rgba(60,83,44,.65);
     backdrop-filter: blur(5px);
 }
 
@@ -5214,7 +5200,7 @@ html {
 /* فوتر */
 .career-page[data-category="programming"] .career-footer {
     padding: 30px 15px;
-    background: #21113f;
+    background: #3C532C;
     text-align: center;
     color: rgba(255,255,255,.75);
 }
@@ -5357,7 +5343,7 @@ html {
 /* ===== صفحه مقالات (بعد از style.css لود می‌شود) ===== */
 
 .ar-page {
-    --ic-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a84a3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
+    --ic-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238fa087' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
 
     width: 95%;
     max-width: 1250px;
@@ -5366,7 +5352,7 @@ html {
 }
 
 /* رنگ برچسب مقاله‌ها (چهار تای اول در style.css هست) */
-.blog-network { --bc-soft: #eaf6ff; --bc-ink: #1f6fa8; }
+.blog-network { --bc-soft: #F1E6CF; --bc-ink: #3C532C; }
 
 
 /* ---------- بالای صفحه ---------- */
@@ -5382,10 +5368,10 @@ html {
     border: 1px solid var(--line);
     border-radius: 32px;
     background:
-        radial-gradient(60% 90% at 0% 0%, rgba(154, 120, 245, 0.28), transparent 60%),
-        radial-gradient(50% 80% at 100% 100%, rgba(255, 140, 200, 0.22), transparent 60%),
-        linear-gradient(135deg, #ffffff, #efe9ff);
-    box-shadow: 0 18px 45px rgba(80, 55, 180, 0.10);
+        radial-gradient(60% 90% at 0% 0%, rgba(60,83,44,0.28), transparent 60%),
+        radial-gradient(50% 80% at 100% 100%, rgba(241,230,207,0.22), transparent 60%),
+        linear-gradient(135deg, #ffffff, #faf6ee);
+    box-shadow: 0 18px 45px rgba(60,83,44,0.10);
 }
 
 .ar-eyebrow {
@@ -5395,9 +5381,9 @@ html {
     padding: 7px 15px;
     border-radius: 20px;
     background: #ffffff;
-    color: #6534bd;
+    color: #3C532C;
     font-size: 12px;
-    box-shadow: 0 4px 14px rgba(80, 55, 180, 0.10);
+    box-shadow: 0 4px 14px rgba(60,83,44,0.10);
 }
 
 .ar-eyebrow svg {
@@ -5420,14 +5406,14 @@ html {
 
 .ar-hero h1 span {
     display: block;
-    color: #562bd2;
+    color: #3C532C;
 }
 
 .ar-hero p {
     max-width: 520px;
     font-size: 15px;
     line-height: 2.1;
-    color: #4a4666;
+    color: #3C532C;
 }
 
 /* کادر جستجو */
@@ -5441,7 +5427,7 @@ html {
     background: #ffffff;
     border: 1px solid var(--line);
     border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(80, 55, 180, 0.12);
+    box-shadow: 0 10px 30px rgba(60,83,44,0.12);
 }
 
 .ar-search input {
@@ -5454,17 +5440,17 @@ html {
     border-radius: 14px;
     outline: none;
 
-    background: #f6f5fb var(--ic-search) right 15px center / 18px no-repeat;
-    color: #29243b;
+    background: #faf9f6 var(--ic-search) right 15px center / 18px no-repeat;
+    color: #3C532C;
     font-family: inherit;
     font-size: 13px;
     transition: 0.2s;
 }
 
 .ar-search input:focus {
-    border-color: #8054d6;
+    border-color: #3C532C;
     background-color: #ffffff;
-    box-shadow: 0 0 0 4px rgba(128, 84, 214, 0.12);
+    box-shadow: 0 0 0 4px rgba(60,83,44,0.12);
 }
 
 .ar-search button {
@@ -5472,18 +5458,18 @@ html {
     padding: 0 26px;
     border: none;
     border-radius: 14px;
-    background: linear-gradient(135deg, #7652d5, #4d28c9);
+    background: linear-gradient(135deg, #3C532C, #3C532C);
     color: #ffffff;
     font-family: inherit;
     font-size: 13px;
     cursor: pointer;
-    box-shadow: 0 6px 16px rgba(77, 40, 201, 0.25);
+    box-shadow: 0 6px 16px rgba(60,83,44,0.25);
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .ar-search button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 22px rgba(77, 40, 201, 0.35);
+    box-shadow: 0 10px 22px rgba(60,83,44,0.35);
 }
 
 /* تصویر تزئینی: سه برگه‌ی کج */
@@ -5493,7 +5479,7 @@ html {
 }
 
 .ar-sheet {
-    --c: #6534bd;
+    --c: #3C532C;
 
     position: absolute;
     width: 210px;
@@ -5505,12 +5491,12 @@ html {
     background: #ffffff;
     border: 1px solid var(--line);
     border-radius: 20px;
-    box-shadow: 0 18px 40px rgba(80, 55, 180, 0.18);
+    box-shadow: 0 18px 40px rgba(60,83,44,0.18);
 }
 
-.ar-sheet.s1 { --c: #4c6ef5; top: 6px;   left: 6%;  transform: rotate(-9deg); }
-.ar-sheet.s2 { --c: #e0568f; top: 70px;  left: 34%; transform: rotate(4deg);  z-index: 2; }
-.ar-sheet.s3 { --c: #14a39a; top: 170px; left: 10%; transform: rotate(-3deg); z-index: 3; }
+.ar-sheet.s1 { --c: #3C532C; top: 6px;   left: 6%;  transform: rotate(-9deg); }
+.ar-sheet.s2 { --c: #C77037; top: 70px;  left: 34%; transform: rotate(4deg);  z-index: 2; }
+.ar-sheet.s3 { --c: #3C532C; top: 170px; left: 10%; transform: rotate(-3deg); z-index: 3; }
 
 .ar-sheet-ic {
     width: 38px;
@@ -5536,7 +5522,7 @@ html {
     display: block;
     height: 8px;
     border-radius: 5px;
-    background: #eee9f8;
+    background: #f7f3ea;
 }
 
 .ar-line.short {
@@ -5550,10 +5536,10 @@ html {
     z-index: 4;
     padding: 8px 14px;
     border-radius: 14px 14px 4px 14px;
-    background: #6b47ce;
+    background: #3C532C;
     color: #ffffff;
     font-size: 12px;
-    box-shadow: 0 10px 22px rgba(107, 71, 206, 0.35);
+    box-shadow: 0 10px 22px rgba(60,83,44,0.35);
 }
 
 /* اگر به‌جای تزئین، عکس بگذاری */
@@ -5573,8 +5559,8 @@ html {
 }
 
 .ar-chip {
-    --bc-soft: #f1edff;
-    --bc-ink: #6534bd;
+    --bc-soft: #fbf8f1;
+    --bc-ink: #3C532C;
 
     display: inline-flex;
     align-items: center;
@@ -5584,8 +5570,8 @@ html {
     border: 1.5px solid var(--line);
     border-radius: 18px;
     background: #ffffff;
-    color: #29243b;
-    box-shadow: 0 4px 14px rgba(80, 55, 180, 0.05);
+    color: #3C532C;
+    box-shadow: 0 4px 14px rgba(60,83,44,0.05);
 
     font-family: inherit;
     font-size: 13px;
@@ -5669,15 +5655,15 @@ html {
     flex: 1;
     height: 1px;
     order: 1;
-    background: linear-gradient(90deg, transparent, #d9d0f0);
+    background: linear-gradient(90deg, transparent, #F1E6CF);
 }
 
 .ar-head span {
     order: 2;
     padding: 5px 12px;
     border-radius: 20px;
-    background: #f1edff;
-    color: #6534bd;
+    background: #fbf8f1;
+    color: #3C532C;
     font-size: 12px;
 }
 
@@ -5698,7 +5684,7 @@ html {
     background: #ffffff;
     border: 1.5px solid var(--line);
     border-radius: 24px;
-    box-shadow: 0 6px 22px rgba(80, 55, 180, 0.06);
+    box-shadow: 0 6px 22px rgba(60,83,44,0.06);
 
     color: inherit;
     text-decoration: none;
@@ -5707,8 +5693,8 @@ html {
 
 .ar-card:hover {
     transform: translateY(-4px);
-    border-color: #7653cf;
-    box-shadow: 0 16px 34px rgba(118, 83, 207, 0.20);
+    border-color: #3C532C;
+    box-shadow: 0 16px 34px rgba(60,83,44,0.20);
 }
 
 @keyframes ar-in {
@@ -5728,7 +5714,7 @@ html {
     height: 180px;
     flex: none;
     overflow: hidden;
-    background: var(--bc-soft, #f1edff);
+    background: var(--bc-soft, #fbf8f1);
 }
 
 .ar-thumb img {
@@ -5755,14 +5741,14 @@ html {
     align-self: flex-start;
     padding: 3px 11px;
     border-radius: 20px;
-    background: var(--bc-soft, #f1edff);
-    color: var(--bc-ink, #4320aa);
+    background: var(--bc-soft, #fbf8f1);
+    color: var(--bc-ink, #3C532C);
     font-size: 11px;
     transition: 0.25s;
 }
 
 .ar-card:hover .ar-tag {
-    background: #6534bd;
+    background: #3C532C;
     color: #ffffff;
 }
 
@@ -5775,11 +5761,11 @@ html {
     line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    color: #29243b;
+    color: #3C532C;
     transition: color 0.25s;
 }
 .ar-card:hover .ar-body h2 {
-    color: #5528d3;
+    color: #3C532C;
 }
 
 .ar-body p {
@@ -5807,8 +5793,8 @@ html {
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background: #f1edff;
-    color: #6534bd;
+    background: #fbf8f1;
+    color: #3C532C;
     transition: 0.25s;
 }
 
@@ -5823,7 +5809,7 @@ html {
 }
 
 .ar-card:hover .ar-go {
-    background: #6534bd;
+    background: #3C532C;
     color: #ffffff;
     transform: translateX(-3px);
 }
@@ -5834,7 +5820,7 @@ html {
     text-align: center;
     border-radius: 24px;
     background: #ffffff;
-    border: 1px dashed #cfc8ee;
+    border: 1px dashed #3C532C;
     color: var(--muted);
 }
 
@@ -5881,8 +5867,8 @@ html {
 ===================================================== */
 
 .art-page {
-    --bc-soft: #f1edff;
-    --bc-ink: #5528d3;
+    --bc-soft: #fbf8f1;
+    --bc-ink: #3C532C;
 
     width: 95%;
     max-width: 1150px;
@@ -5891,11 +5877,11 @@ html {
 }
 
 /* رنگ هر دسته */
-.art-page.interview { --bc-soft: #eef1ff; --bc-ink: #3248b8; }
-.art-page.resume    { --bc-soft: #e6f7f5; --bc-ink: #0b756e; }
-.art-page.salary    { --bc-soft: #fff7dc; --bc-ink: #946a00; }
-.art-page.skills    { --bc-soft: #fdeaf2; --bc-ink: #b0336a; }
-.art-page.network   { --bc-soft: #eaf6ff; --bc-ink: #1f6fa8; }
+.art-page.interview { --bc-soft: #f6f9f4; --bc-ink: #3C532C; }
+.art-page.resume    { --bc-soft: #edf4e9; --bc-ink: #3C532C; }
+.art-page.salary    { --bc-soft: #f8f3e3; --bc-ink: #C77037; }
+.art-page.skills    { --bc-soft: #faf2ed; --bc-ink: #C77037; }
+.art-page.network   { --bc-soft: #f3f8f1; --bc-ink: #3C532C; }
 
 
 /* ---------- مسیر صفحه ---------- */
@@ -5916,13 +5902,13 @@ html {
 }
 
 .art-crumbs a:hover {
-    color: #5528d3;
+    color: #3C532C;
 }
 
 .art-crumbs > * + *::before {
     content: "‹";
     margin-left: 8px;
-    color: #a9a3c2;
+    color: #3C532C;
 }
 
 .art-crumbs span {
@@ -5988,7 +5974,7 @@ html {
     margin-top: 18px;
     font-size: 15px;
     line-height: 2.2;
-    color: #4a4666;
+    color: #3C532C;
 }
 
 .art-cover {
@@ -5997,7 +5983,7 @@ html {
     border-radius: 26px;
     overflow: hidden;
     background: var(--bc-soft);
-    box-shadow: 0 16px 38px rgba(80, 55, 180, 0.14);
+    box-shadow: 0 16px 38px rgba(60,83,44,0.14);
 }
 
 .art-cover img {
@@ -6016,7 +6002,7 @@ html {
     background: #ffffff;
     border: 1px solid var(--line);
     border-radius: 24px;
-    box-shadow: 0 10px 30px rgba(80, 55, 180, 0.08);
+    box-shadow: 0 10px 30px rgba(60,83,44,0.08);
 }
 
 .art-toc h2 {
@@ -6039,7 +6025,7 @@ html {
     gap: 10px;
     padding: 10px 12px;
     border-radius: 12px;
-    color: #4a4666;
+    color: #3C532C;
     font-size: 13.5px;
     text-decoration: none;
     transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
@@ -6052,8 +6038,8 @@ html {
 }
 
 .art-toc a:hover {
-    background: #f7f4ff;
-    color: #5528d3;
+    background: #fbfaf8;
+    color: #3C532C;
     transform: translateX(-3px);
 }
 
@@ -6085,7 +6071,7 @@ html {
     gap: 14px;
     padding: 12px 16px;
     border-radius: 20px;
-    background: #efeaff;
+    background: #faf6ef;
     font-family: "iranyekabold", "iranyeka", sans-serif;
     font-size: 20px;
     line-height: 1.7;
@@ -6099,8 +6085,8 @@ html {
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background: #fff1c2;
-    color: #e3a008;
+    background: #F1E6CF;
+    color: #C77037;
 }
 
 .art-ic svg {
@@ -6117,7 +6103,7 @@ html {
     margin: 16px 6px 0;
     font-size: 15px;
     line-height: 2.3;
-    color: #3d3858;
+    color: #3C532C;
 }
 
 .art-points {
@@ -6133,7 +6119,7 @@ html {
     padding-right: 28px;
     font-size: 14.5px;
     line-height: 2;
-    color: #4a4666;
+    color: #3C532C;
 }
 
 .art-points li::before {
@@ -6145,7 +6131,7 @@ html {
     height: 16px;
     border-radius: 50%;
     background: var(--bc-soft)
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235528d3' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233C532C' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
         center / 10px no-repeat;
 }
 
@@ -6157,7 +6143,7 @@ html {
     background: var(--bc-soft);
     font-size: 13.5px;
     line-height: 2;
-    color: #29243b;
+    color: #3C532C;
 }
 
 .art-tip strong {
@@ -6176,9 +6162,9 @@ html {
     border-radius: 26px;
     color: #ffffff;
     background:
-        radial-gradient(120% 90% at 10% 110%, rgba(255, 47, 143, 0.55) 0%, transparent 60%),
-        radial-gradient(90% 80% at 100% 0%, #7a35f5 0%, transparent 65%),
-        #1b0b4a;
+        radial-gradient(120% 90% at 10% 110%, rgba(199,112,55,0.55) 0%, transparent 60%),
+        radial-gradient(90% 80% at 100% 0%, #3C532C 0%, transparent 65%),
+        #3C532C;
 }
 
 .art-end h3 {
@@ -6199,7 +6185,7 @@ html {
     padding: 13px 26px;
     border-radius: 15px;
     background: #ffffff;
-    color: #1b0b4a;
+    color: #3C532C;
     font-size: 14px;
     text-decoration: none;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -6237,7 +6223,7 @@ html {
     background: #ffffff;
     border: 1.5px solid var(--line);
     border-radius: 20px;
-    box-shadow: 0 6px 20px rgba(80, 55, 180, 0.05);
+    box-shadow: 0 6px 20px rgba(60,83,44,0.05);
     color: inherit;
     text-decoration: none;
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
@@ -6245,15 +6231,15 @@ html {
 
 .art-rel:hover {
     transform: translateY(-4px);
-    border-color: #7653cf;
-    box-shadow: 0 14px 30px rgba(118, 83, 207, 0.18);
+    border-color: #3C532C;
+    box-shadow: 0 14px 30px rgba(60,83,44,0.18);
 }
 
 .art-rel-tag {
     padding: 3px 11px;
     border-radius: 20px;
-    background: var(--bc-soft, #f1edff);
-    color: var(--bc-ink, #4320aa);
+    background: var(--bc-soft, #fbf8f1);
+    color: var(--bc-ink, #3C532C);
     font-size: 11px;
 }
 
@@ -6261,7 +6247,7 @@ html {
     flex: 1;
     font-size: 14px;
     line-height: 1.9;
-    color: #29243b;
+    color: #3C532C;
 }
 
 .art-rel-go {
@@ -6270,8 +6256,8 @@ html {
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background: #f1edff;
-    color: #6534bd;
+    background: #fbf8f1;
+    color: #3C532C;
     transition: 0.25s;
 }
 
@@ -6286,7 +6272,7 @@ html {
 }
 
 .art-rel:hover .art-rel-go {
-    background: #6534bd;
+    background: #3C532C;
     color: #ffffff;
     transform: translateX(-3px);
 }
@@ -6339,12 +6325,12 @@ html {
 ================================================== */
 
 .resume-page {
-    --resume-purple: #6534bd;
-    --resume-blue: #477cf3;
-    --resume-ink: #201b3b;
-    --resume-muted: #817c94;
-    --resume-border: #ebe7f3;
-    background: #fbfaff;
+    --resume-purple: #3C532C;
+    --resume-blue: #3C532C;
+    --resume-ink: #3C532C;
+    --resume-muted: #85927e;
+    --resume-border: #F1E6CF;
+    background: #fdfdfc;
     color: var(--resume-ink);
     font-family: "iranyeka", Arial, sans-serif;
 }
@@ -6365,7 +6351,7 @@ html {
 .resume-header {
     width: 100%;
     background: #fff;
-    border-bottom: 1px solid #eeeaf5;
+    border-bottom: 1px solid #f6f2e9;
     position: relative;
     z-index: 10;
 }
@@ -6384,12 +6370,12 @@ html {
 .resume-logo {
     direction: ltr;
     font: 25px "iranyekabold";
-    color: #241b43;
+    color: #3C532C;
 }
 
 .resume-logo span,
 .resume-footer a span {
-    color: var(--resume-purple);
+    color: var(--c-soft);
 }
 
 .resume-nav {
@@ -6399,7 +6385,7 @@ html {
 }
 
 .resume-nav a {
-    color: #777188;
+    color: #798673;
     font-size: 13px;
     transition: .2s;
 }
@@ -6411,7 +6397,7 @@ html {
 
 .resume-back {
     font-size: 12px;
-    color: #655b7c;
+    color: #3C532C;
 }
 
 
@@ -6437,8 +6423,8 @@ html {
     display: inline-block;
     padding: 10px 15px;
     border-radius: 30px;
-    background: #f0ebff;
-    color: #704bd0;
+    background: #faf7ef;
+    color: #3C532C;
     font-size: 12px;
     font-weight: bold;
 }
@@ -6446,12 +6432,12 @@ html {
 .resume-hero-content h1 {
     font: 48px/1.6 "iranyekabold";
     margin: 22px 0 12px;
-    color: #201a39;
+    color: #3C532C;
 }
 
 .resume-hero-content h1 span {
     display: block;
-    background: linear-gradient(90deg, #477cf3, #7544d5);
+    background: linear-gradient(90deg, #3C532C, #3C532C);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -6469,12 +6455,12 @@ html {
     flex-wrap: wrap;
     gap: 18px;
     margin: 24px 0;
-    color: #5f5a72;
+    color: #63705c;
     font-size: 12px;
 }
 
 .resume-features span:first-child::first-letter {
-    color: #24a87a;
+    color: #3C532C;
 }
 
 .resume-start-btn {
@@ -6482,7 +6468,7 @@ html {
     border-radius: 13px;
     padding: 15px 25px;
     color: white;
-    background: linear-gradient(110deg, #7045df, #477cf3);
+    background: linear-gradient(110deg, #C77037, #C77037);
     box-shadow: 0 10px 25px #6249dc38;
     cursor: pointer;
     font-size: 13px;
@@ -6527,7 +6513,7 @@ html {
     height: 245px;
     top: 105px;
     border-radius: 22px;
-    background: linear-gradient(145deg, #9073ef, #5d3cc8);
+    background: linear-gradient(145deg, #3C532C, #3C532C);
     transform: rotate(-5deg);
     box-shadow: 0 30px 60px #5434a52b;
     z-index: 0;
@@ -6541,7 +6527,7 @@ html {
     width: 135px;
     height: 48px;
     border-radius: 14px 14px 0 0;
-    background: #8063df;
+    background: #3C532C;
 }
 
 .resume-folder-front {
@@ -6550,7 +6536,7 @@ html {
     width: 400px;
     height: 220px;
     border-radius: 18px 18px 24px 24px;
-    background: linear-gradient(140deg, #805ee7, #4e68d9 75%, #4778e8);
+    background: linear-gradient(140deg, #3C532C, #3C532C 75%, #3C532C);
     box-shadow: 0 25px 45px #5540b83b;
     transform: rotate(2deg);
     transform-origin: bottom;
@@ -6591,7 +6577,7 @@ html {
 
 .resume-folder-label small {
     font-size: 11px;
-    color: #e6e0ff;
+    color: #f8f2e7;
 }
 
 
@@ -6605,7 +6591,7 @@ html {
     height: 320px;
     top: 70px;
     padding: 25px;
-    border: 1px solid #e9e5f2;
+    border: 1px solid #F1E6CF;
     border-radius: 9px;
     background: #fff;
     box-shadow: 0 18px 35px #25204a20;
@@ -6635,8 +6621,8 @@ html {
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background: #eee9ff;
-    color: #6847d6;
+    background: #faf6ee;
+    color: #3C532C;
     font-weight: bold;
 }
 
@@ -6647,7 +6633,7 @@ html {
 
 .resume-mini-profile b {
     font: 10px Arial;
-    color: #34304a;
+    color: #3C532C;
 }
 
 .resume-mini-profile small {
@@ -6661,7 +6647,7 @@ html {
     width: 45%;
     height: 7px;
     border-radius: 8px;
-    background: #7455dc;
+    background: #3C532C;
     margin-bottom: 16px;
 }
 
@@ -6669,7 +6655,7 @@ html {
     width: 90%;
     height: 5px;
     border-radius: 8px;
-    background: #eeedf3;
+    background: #f5f2eb;
     margin: 11px 0;
 }
 
@@ -6679,7 +6665,7 @@ html {
 
 .resume-mini-heading {
     margin: 19px 0 9px;
-    color: #6746d5;
+    color: #3C532C;
     font-size: 9px;
     font-weight: bold;
 }
@@ -6693,7 +6679,7 @@ html {
     width: 35px;
     height: 13px;
     border-radius: 5px;
-    background: #f0edfc;
+    background: #faf6ef;
 }
 
 .resume-paper-lines i {
@@ -6702,7 +6688,7 @@ html {
     width: 100%;
     margin: 25px 0;
     border-radius: 5px;
-    background: #eeedf3;
+    background: #f5f2eb;
 }
 
 .resume-paper-lines i:nth-child(even) {
@@ -6720,7 +6706,7 @@ html {
     background: white;
     box-shadow: 0 10px 30px #29204b17;
     font-size: 11px;
-    color: #57516f;
+    color: #3C532C;
 }
 
 .resume-float-one {
@@ -6736,7 +6722,7 @@ html {
 .resume-folder-hint {
     position: absolute;
     bottom: -70px;
-    color: #9691aa;
+    color: #9aa894;
     font-size: 11px;
 }
 
@@ -6785,8 +6771,8 @@ html {
     gap: clamp(30px, 9vw, 130px);
     padding: 27px 15px;
     background: #fff;
-    border-top: 1px solid #eeeaf5;
-    border-bottom: 1px solid #eeeaf5;
+    border-top: 1px solid #f6f2e9;
+    border-bottom: 1px solid #f6f2e9;
 }
 
 .resume-steps div {
@@ -6796,13 +6782,13 @@ html {
 }
 
 .resume-steps span {
-    color: #7652dc;
+    color: #3C532C;
     font: 20px "iranyekabold";
 }
 
 .resume-steps p {
     font-size: 12px;
-    color: #777188;
+    color: #798673;
 }
 
 
@@ -6823,7 +6809,7 @@ html {
 
 .resume-section-title > span,
 .resume-preview-heading > div > span {
-    color: #8668dd;
+    color: #3C532C;
     font: 10px Arial;
     letter-spacing: 2px;
 }
@@ -6871,13 +6857,13 @@ html {
 
 .resume-form-heading h3 {
     font: 12px "iranyeka";
-    color: #817c94;
+    color: #85927e;
     margin-top: 8px;
 }
 
 .resume-required {
     font-size: 10px;
-    color: #a49db4;
+    color: #C77037;
 }
 
 .resume-fields {
@@ -6890,7 +6876,7 @@ html {
     display: flex;
     flex-direction: column;
     gap: 9px;
-    color: #49455e;
+    color: #3C532C;
     font-size: 12px;
     font-weight: bold;
 }
@@ -6899,10 +6885,10 @@ html {
 .resume-fields textarea {
     width: 100%;
     padding: 13px;
-    border: 1px solid #e8e5f0;
+    border: 1px solid #F1E6CF;
     border-radius: 10px;
-    background: #fcfbfe;
-    color: #29243b;
+    background: #fdfdfc;
+    color: #3C532C;
     outline: none;
     font-size: 12px;
     font-weight: normal;
@@ -6911,14 +6897,14 @@ html {
 
 .resume-fields input:focus,
 .resume-fields textarea:focus {
-    border-color: #9b83ec;
+    border-color: #3C532C;
     box-shadow: 0 0 0 3px #8c6ce91a;
     background: #fff;
 }
 
 .resume-fields input::placeholder,
 .resume-fields textarea::placeholder {
-    color: #b4b0c1;
+    color: #b6bfb2;
     font-size: 11px;
 }
 
@@ -6951,19 +6937,19 @@ html {
 }
 
 .resume-reset {
-    border: 1px solid #e7e3f0;
+    border: 1px solid #F1E6CF;
     background: white;
-    color: #77718d;
+    color: #7b8a74;
 }
 
 .resume-reset:hover {
-    background: #f6f3fc;
+    background: #faf8f5;
 }
 
 .resume-print {
     border: none;
     color: white;
-    background: linear-gradient(110deg, #7045df, #477cf3);
+    background: linear-gradient(110deg, #C77037, #C77037);
     box-shadow: 0 7px 18px #6249dc32;
 }
 
@@ -6976,7 +6962,7 @@ html {
 /* PREVIEW */
 
 .resume-preview-container {
-    background: #faf9fd;
+    background: #fcfbfa;
     position: sticky;
     top: 20px;
 }
@@ -6994,8 +6980,8 @@ html {
 .resume-live {
     padding: 6px 11px;
     border-radius: 20px;
-    color: #239b70;
-    background: #eaf8f1;
+    color: #C77037;
+    background: #eff6ec;
     font-size: 10px;
 }
 
@@ -7005,7 +6991,7 @@ html {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #2caa79;
+    background: #C77037;
     margin-left: 6px;
 }
 
@@ -7015,7 +7001,7 @@ html {
     position: relative;
     overflow: hidden;
     background: white;
-    border: 1px solid #eeebf4;
+    border: 1px solid #f5f1ea;
     box-shadow: 0 8px 25px #30205210;
 }
 
@@ -7025,19 +7011,19 @@ html {
     right: 0;
     left: 0;
     height: 7px;
-    background: linear-gradient(90deg, #477cf3, #7950dc);
+    background: linear-gradient(90deg, #3C532C, #3C532C);
 }
 
 .resume-cv-header h2 {
     margin: 7px 0 5px;
     font: 22px "iranyekabold";
-    color: #27213d;
+    color: #3C532C;
     overflow-wrap: anywhere;
 }
 
 .resume-cv-header h4 {
     margin-bottom: 17px;
-    color: #7454d7;
+    color: #3C532C;
     font-size: 12px;
     font-weight: normal;
 }
@@ -7047,8 +7033,8 @@ html {
     flex-wrap: wrap;
     gap: 8px 13px;
     padding-bottom: 16px;
-    border-bottom: 1px solid #eeeaf5;
-    color: #858096;
+    border-bottom: 1px solid #f6f2e9;
+    color: #889482;
     font-size: 9px;
     overflow-wrap: anywhere;
 }
@@ -7059,13 +7045,13 @@ html {
 
 .resume-cv-section h4 {
     margin-bottom: 8px;
-    color: #6949d2;
+    color: #3C532C;
     font: 12px "iranyekabold";
 }
 
 .resume-cv-section p {
     margin: 0;
-    color: #676276;
+    color: #697464;
     font-size: 10px;
     line-height: 2.2;
     white-space: pre-line;
@@ -7081,8 +7067,8 @@ html {
 .resume-cv-skills span {
     padding: 5px 9px;
     border-radius: 5px;
-    color: #6245c4;
-    background: #f1edff;
+    color: #3C532C;
+    background: #fbf8f1;
     font-size: 9px;
 }
 
@@ -7091,22 +7077,22 @@ html {
     direction: ltr;
     text-align: right;
     font-size: 9px;
-    color: #477cf3;
+    color: #3C532C;
     overflow-wrap: anywhere;
 }
 
 .resume-cv-footer {
     margin-top: 28px;
     padding-top: 12px;
-    border-top: 1px solid #eeeaf5;
+    border-top: 1px solid #f6f2e9;
     text-align: center;
-    color: #aaa5b7;
+    color: #acb5a7;
     font-size: 8px;
 }
 
 .resume-preview-note {
     margin-top: 14px;
-    color: #9993aa;
+    color: #9ba895;
     font-size: 10px;
     line-height: 2;
 }
@@ -7119,7 +7105,7 @@ html {
     align-items: center;
     gap: 20px;
     padding: 27px 7%;
-    background: #1a0d45;
+    background: #3C532C;
     color: #fff;
 }
 
@@ -7132,12 +7118,12 @@ html {
 .resume-footer p {
     margin-right: auto;
     font-size: 11px;
-    color: #d1c9e5;
+    color: #3C532C;
 }
 
 .resume-footer small {
     font-size: 10px;
-    color: #b5aaca;
+    color: #F1E6CF;
 }
 
 
@@ -7354,14 +7340,14 @@ html {
     justify-content: center;
     gap: 13px;
     margin-bottom: 30px;
-    color: #77718d;
+    color: #7b8a74;
     font-size: 13px;
 }
 
 .brands-heading span {
     width: 35px;
     height: 1px;
-    background: #dcd5f4;
+    background: #F1E6CF;
 }
 
 .brands-slider {
@@ -7436,64 +7422,64 @@ html {
 /* رنگ اختصاصی هر برند */
 
 .digikala {
-    --brand-color: #e53950;
-    color: #e53950;
+    --brand-color: #C77037;
+    color: #C77037;
     font-size: 20px;
 }
 
 .snapp {
-    --brand-color: #00b875;
-    color: #00b875;
+    --brand-color: #3C532C;
+    color: #3C532C;
     font-family: Arial, sans-serif;
     font-size: 27px;
 }
 
 .cafebazaar {
-    --brand-color: #e9a52c;
-    color: #e9a52c;
+    --brand-color: #C77037;
+    color: #C77037;
 }
 
 .alibaba {
-    --brand-color: #e95b3d;
-    color: #e95b3d;
+    --brand-color: #C77037;
+    color: #C77037;
     font-family: Arial, sans-serif;
     font-size: 24px;
 }
 
 .divar {
-    --brand-color: #ed4545;
-    color: #ed4545;
+    --brand-color: #C77037;
+    color: #C77037;
 }
 
 .tapsi {
-    --brand-color: #e7a12d;
-    color: #e7a12d !important;
+    --brand-color: #C77037;
+    color: #C77037 !important;
     font-size: 22px;
 }
 
 .tapsi:hover {
-    box-shadow: 0 8px 20px rgba(231, 162, 45, 0.35),
-                0 0 0 1px rgba(231, 162, 45, 0.2);
+    box-shadow: 0 8px 20px rgba(199,112,55,0.35),
+                0 0 0 1px rgba(199,112,55,0.2);
 }
 
 .bamilo {
-    --brand-color: #ed3b85;
-    color: #ed3b85;
+    --brand-color: #C77037;
+    color: #C77037;
 }
 
 .irancell {
-    --brand-color: #f0a000;
-    color: #f0a000;
+    --brand-color: #C77037;
+    color: #C77037;
 }
 
 .hamrah {
-    --brand-color: #00a7a5;
-    color: #00a7a5;
+    --brand-color: #3C532C;
+    color: #3C532C;
 }
 
 .jobvision {
-    --brand-color: #6042d6;
-    color: #6042d6;
+    --brand-color: #3C532C;
+    color: #3C532C;
 }
 
 
@@ -7565,8 +7551,8 @@ html {
 ========================================= */
 
 .company-page {
-    background: #f8f7fc;
-    color: #201b3b;
+    background: #fbfaf8;
+    color: #3C532C;
     font-family: "iranyeka", Arial, sans-serif;
 }
 
@@ -7580,7 +7566,7 @@ html {
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    background: linear-gradient(135deg, #33206d, #7250c9);
+    background: linear-gradient(135deg, #3C532C, #3C532C);
 }
 
 .company-hero img {
@@ -7597,9 +7583,9 @@ html {
     inset: 0;
     background: linear-gradient(
         90deg,
-        rgba(20, 13, 48, 0.75),
-        rgba(38, 22, 88, 0.48),
-        rgba(20, 13, 48, 0.65)
+        rgba(60,83,44,0.75),
+        rgba(60,83,44,0.48),
+        rgba(60,83,44,0.65)
     );
 }
 
@@ -7621,7 +7607,7 @@ html {
 
 .company-back:hover {
     background: white;
-    color: #5528d3;
+    color: #3C532C;
 }
 
 .company-hero-content {
@@ -7675,9 +7661,9 @@ html {
     align-items: center;
     gap: 22px;
     background: white;
-    border: 1px solid #eee9fa;
+    border: 1px solid #f8f4eb;
     border-radius: 22px;
-    box-shadow: 0 12px 40px rgba(48, 30, 100, 0.09);
+    box-shadow: 0 12px 40px rgba(60,83,44,0.09);
 }
 
 .company-logo {
@@ -7688,7 +7674,7 @@ html {
     align-items: center;
     justify-content: center;
     padding: 12px;
-    border: 1px solid #eeeaf5;
+    border: 1px solid #f6f2e9;
     border-radius: 18px;
     background: white;
 }
@@ -7707,18 +7693,18 @@ html {
     margin-bottom: 10px;
     font-family: "iranyekabold";
     font-size: 23px;
-    color: #211b42;
+    color: #3C532C;
 }
 
 .company-title p {
-    color: #888297;
+    color: #8a9584;
     font-size: 14px;
 }
 
 .company-main-btn {
     padding: 13px 22px;
     border-radius: 12px;
-    background: #5528d3;
+    background: #3C532C;
     color: white;
     text-decoration: none;
     font-size: 13px;
@@ -7727,9 +7713,9 @@ html {
 }
 
 .company-main-btn:hover {
-    background: #4320aa;
+    background: #3C532C;
     transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(85,40,211,0.2);
+    box-shadow: 0 8px 20px rgba(60,83,44,0.2);
 }
 
 /* منوی داخلی */
@@ -7739,18 +7725,18 @@ html {
     align-items: center;
     gap: 35px;
     padding: 28px 5px 20px;
-    border-bottom: 1px solid #eae6f2;
+    border-bottom: 1px solid #F1E6CF;
 }
 
 .company-navigation a {
-    color: #777184;
+    color: #788273;
     text-decoration: none;
     font-size: 14px;
     transition: 0.2s;
 }
 
 .company-navigation a:hover {
-    color: #5528d3;
+    color: #3C532C;
 }
 
 /* چیدمان محتوا */
@@ -7775,21 +7761,21 @@ html {
 .company-sidebar {
     padding: 28px;
     background: white;
-    border: 1px solid #eeeaf5;
+    border: 1px solid #f6f2e9;
     border-radius: 18px;
-    box-shadow: 0 5px 22px rgba(48,30,100,0.035);
+    box-shadow: 0 5px 22px rgba(60,83,44,0.035);
 }
 
 .company-box h2 {
     margin-bottom: 20px;
     font-family: "iranyekabold";
     font-size: 19px;
-    color: #282044;
+    color: #3C532C;
 }
 
 .company-box p {
     margin-bottom: 13px;
-    color: #777184;
+    color: #788273;
     font-size: 14px;
     line-height: 2.4;
     text-align: justify;
@@ -7810,14 +7796,14 @@ html {
 .company-tags span {
     padding: 10px 18px;
     border-radius: 10px;
-    background: #f2edff;
-    color: #6039c4;
+    background: #fbf8f1;
+    color: #3C532C;
     font-size: 13px;
     transition: 0.25s;
 }
 
 .company-tags span:hover {
-    background: #5528d3;
+    background: #3C532C;
     color: white;
     transform: translateY(-3px);
 }
@@ -7830,19 +7816,19 @@ html {
     justify-content: space-between;
     margin-top: 20px;
     padding: 17px 20px;
-    border: 1px solid #e9e1ff;
+    border: 1px solid #f8f3e8;
     border-radius: 12px;
-    background: #faf8ff;
-    color: #5528d3;
+    background: #fdfcfa;
+    color: #3C532C;
     text-decoration: none;
     font-size: 14px;
     transition: 0.25s;
 }
 
 .company-jobs-link:hover {
-    background: #5528d3;
+    background: #3C532C;
     color: white;
-    border-color: #5528d3;
+    border-color: #3C532C;
 }
 
 .company-jobs-link span {
@@ -7859,7 +7845,7 @@ html {
 .company-sidebar h3 {
     margin-bottom: 22px;
     padding-bottom: 17px;
-    border-bottom: 1px solid #eeeaf5;
+    border-bottom: 1px solid #f6f2e9;
     font-family: "iranyekabold";
     font-size: 17px;
 }
@@ -7869,7 +7855,7 @@ html {
     flex-direction: column;
     gap: 8px;
     padding: 14px 0;
-    border-bottom: 1px solid #f1eef6;
+    border-bottom: 1px solid #f7f4ed;
 }
 
 .company-info-item:last-child {
@@ -7877,19 +7863,19 @@ html {
 }
 
 .company-info-item span {
-    color: #9690a5;
+    color: #98a392;
     font-size: 12px;
 }
 
 .company-info-item strong,
 .company-info-item a {
-    color: #332b52;
+    color: #3C532C;
     font-size: 13px;
     text-decoration: none;
 }
 
 .company-info-item a {
-    color: #6039c4;
+    color: #3C532C;
 }
 
 /* فوتر */
@@ -7997,8 +7983,8 @@ html {
 
 .companies-directory-page {
     margin: 0;
-    background: #f8f7fc;
-    color: #211847;
+    background: #fbfaf8;
+    color: #3C532C;
     font-family: iranyeka, Tahoma, sans-serif;
     direction: rtl;
 }
@@ -8021,7 +8007,7 @@ html {
     min-height: 440px;
     overflow: hidden;
     isolation: isolate;
-    background: linear-gradient(115deg, #f5f0ff, #e8ddff 55%, #d6c5ff);
+    background: linear-gradient(115deg, #faf8f5, #f7f1e5 55%, #F1E6CF);
 }
 
 .companies-hero-art {
@@ -8045,9 +8031,9 @@ html {
     z-index: 1;
     background: linear-gradient(
         90deg,
-        rgba(248, 245, 255, .96) 0%,
-        rgba(248, 245, 255, .82) 35%,
-        rgba(248, 245, 255, .12) 75%
+        rgba(252,251,248,.96) 0%,
+        rgba(252,251,248,.82) 35%,
+        rgba(252,251,248,.12) 75%
     );
     pointer-events: none;
 }
@@ -8071,7 +8057,7 @@ html {
     align-items: center;
     gap: 10px;
 
-    color: #35216f;
+    color: #3C532C;
     font-family: Arial, sans-serif;
     font-size: 23px;
     font-weight: 900;
@@ -8088,9 +8074,9 @@ html {
     align-items: center;
     gap: 9px;
     padding: 11px 18px;
-    border: 1px solid rgba(91, 57, 169, .2);
+    border: 1px solid rgba(60,83,44,.2);
     border-radius: 30px;
-    color: #5938a9;
+    color: #3C532C;
     font-size: 12px;
     font-weight: bold;
     background: rgba(255, 255, 255, .65);
@@ -8101,8 +8087,8 @@ html {
 
 .companies-home-link:hover {
     color: white;
-    background: #5938a9;
-    border-color: #5938a9;
+    background: #3C532C;
+    border-color: #3C532C;
 }
 
 .companies-hero-content {
@@ -8126,14 +8112,14 @@ html {
     display: inline-block;
     margin-bottom: 13px;
 
-    color: #7654c7;
+    color: #3C532C;
     font: 700 11px Arial, sans-serif;
     letter-spacing: 2px;
 }
 
 .companies-hero-copy h1 {
     margin: 0 0 15px;
-    color: #211847;
+    color: #3C532C;
     font-family: iranyekabold, iranyeka, Tahoma, sans-serif;
     font-size: clamp(31px, 4.3vw, 49px);
     line-height: 1.55;
@@ -8142,7 +8128,7 @@ html {
 }
 
 .companies-hero-copy h1 span {
-    color: #7048cb;
+    color: #C77037;
     position: relative;
     right: 11%;
 }
@@ -8150,7 +8136,7 @@ html {
 .companies-hero-copy p {
     max-width: 490px;
     margin: 0;
-    color: #625a7c;
+    color: #3C532C;
     font-size: 14px;
     line-height: 2.2;
     position: relative;
@@ -8170,11 +8156,11 @@ html {
     gap: 7px;
 
     padding: 9px 13px;
-    border: 1px solid rgba(111, 75, 196, .15);
+    border: 1px solid rgba(60,83,44,.15);
     border-radius: 30px;
 
     background: rgba(255, 255, 255, .7);
-    color: #6347a9;
+    color: #3C532C;
     font-size: 11px;
     font-weight: bold;
 }
@@ -8199,7 +8185,7 @@ html {
 }
 
 .companies-section-label {
-    color: #7957ce;
+    color: #3C532C;
     font: 700 10px Arial, sans-serif;
     letter-spacing: 1.8px;
 }
@@ -8207,14 +8193,14 @@ html {
 .companies-section-header h2 {
     margin: 8px 0 7px;
 
-    color: #211847;
+    color: #3C532C;
     font-family: iranyekabold, iranyeka, Tahoma, sans-serif;
     font-size: 26px;
 }
 
 .companies-section-header p {
     margin: 0;
-    color: #89849b;
+    color: #8c9986;
     font-size: 12px;
     line-height: 2;
 }
@@ -8224,8 +8210,8 @@ html {
     padding: 10px 15px;
 
     border-radius: 30px;
-    background: #eee9fb;
-    color: #6d4abd;
+    background: #f9f4eb;
+    color: #3C532C;
 
     font-size: 11px;
     white-space: nowrap;
@@ -8247,11 +8233,11 @@ html {
     min-width: 0;
     padding: 0 16px 12px;
 
-    border: 1px solid #eeebf4;
+    border: 1px solid #f5f1ea;
     border-radius: 17px;
     background: #fff;
 
-    box-shadow: 0 7px 25px rgba(39, 26, 89, .035);
+    box-shadow: 0 7px 25px rgba(60,83,44,.035);
 }
 
 .company-category-title {
@@ -8262,9 +8248,9 @@ html {
     align-items: center;
     gap: 11px;
 
-    border-bottom: 1px solid #efedf4;
+    border-bottom: 1px solid #f6f2eb;
 
-    color: #292146;
+    color: #3C532C;
     font-family: iranyekabold, iranyeka, Tahoma, sans-serif;
     font-size: 16px;
     font-weight: 900;
@@ -8280,8 +8266,8 @@ html {
     justify-content: center;
 
     border-radius: 11px;
-    background: #f0eaff;
-    color: #7049ca;
+    background: #faf6ef;
+    color: #3C532C;
 
     font-size: 18px;
 }
@@ -8305,7 +8291,7 @@ html {
     gap: 11px;
 
     padding: 11px 0;
-    border-bottom: 1px solid #f0eef4;
+    border-bottom: 1px solid #f6f3ec;
 
     transition: .25s ease;
 }
@@ -8328,7 +8314,7 @@ html {
     justify-content: center;
 
     padding: 6px;
-    border: 1px solid #e7e4ed;
+    border: 1px solid #F1E6CF;
     border-radius: 13px;
     background: #fff;
 
@@ -8350,7 +8336,7 @@ html {
 .company-list-info h4 {
     margin: 0 0 6px;
 
-    color: #30294b;
+    color: #3C532C;
     font-family: iranyekabold, iranyeka, Tahoma, sans-serif;
     font-size: 12px;
     font-weight: 900;
@@ -8362,7 +8348,7 @@ html {
 .company-list-info p {
     margin: 0;
 
-    color: #9290a0;
+    color: #969e92;
     font-size: 10px;
     line-height: 1.8;
 }
@@ -8377,8 +8363,8 @@ html {
     justify-content: center;
 
     border-radius: 50%;
-    background: #f4f1fa;
-    color: #7756c8;
+    background: #faf7f1;
+    color: #3C532C;
 
     font-size: 14px;
     transition: .25s ease;
@@ -8389,17 +8375,17 @@ html {
 }
 
 .company-list-item:hover .company-list-logo {
-    border-color: #bfaaf3;
-    box-shadow: 0 5px 15px rgba(95, 65, 180, .12);
+    border-color: #3C532C;
+    box-shadow: 0 5px 15px rgba(60,83,44,.12);
 }
 
 .company-list-item:hover .company-list-info h4 {
-    color: #6842c2;
+    color: #3C532C;
 }
 
 .company-list-item:hover .company-list-arrow {
     color: #fff;
-    background: #936bee;
+    background: #3C532C;
 }
 .company-list-item:hover .company-list-arrow svg {
     fill: #fff;
@@ -8428,8 +8414,8 @@ html {
     border: 1px solid transparent;
     border-radius: 30px;
 
-    background: #edf0f4;
-    color: #596579;
+    background: #eff4ed;
+    color: #3C532C;
 
     font-family: inherit;
     font-size: 12px;
@@ -8440,10 +8426,10 @@ html {
 }
 
 .companies-load-more:hover {
-    border-color: #9c80e5;
-    background: #f4f0ff;
-    color: #6842c2;
-    box-shadow: 0 7px 20px rgba(93, 59, 177, .09);
+    border-color: #3C532C;
+    background: #faf8f5;
+    color: #3C532C;
+    box-shadow: 0 7px 20px rgba(60,83,44,.09);
 }
 
 .companies-load-more[hidden] {
@@ -8495,7 +8481,7 @@ html {
     }
 
     .companies-hero::after {
-        background: rgba(248, 245, 255, .48);
+        background: rgba(252,251,248,.48);
     }
 
     .companies-topbar {
@@ -8556,37 +8542,37 @@ html {
 /* profile.css - بعد از style.css لود شود */
 
 /* لینک کارفرمایان و منوی کاربر در هدر */
-.hd-employer { padding: 10px 16px; border-radius: 22px; color: #5528d3; font-size: 14px; text-decoration: none; transition: .25s; }
-.hd-employer:hover { background: #f0ebff; }
+.hd-employer { padding: 10px 16px; border-radius: 22px; color: #3C532C; font-size: 14px; text-decoration: none; transition: .25s; }
+.hd-employer:hover { background: #faf7ef; }
 .header-left a.icon-btn { text-decoration: none; }
 
 .user-menu { position: relative; }
-.user-btn { height: 45px; padding: 0 6px 0 16px; display: flex; align-items: center; gap: 10px; border: 1px solid #e4dcfa; border-radius: 25px; background: #fff; color: #25223d; font-family: inherit; font-size: 14px; cursor: pointer; transition: .25s; }
-.user-btn:hover { border-color: #5528d3; }
-.user-avatar { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; overflow: hidden; background: #5528d3; color: #fff; font-size: 15px; }
+.user-btn { height: 45px; padding: 0 6px 0 16px; display: flex; align-items: center; gap: 10px; border: 1px solid #F1E6CF; border-radius: 25px; background: #fff; color: #3C532C; font-family: inherit; font-size: 14px; cursor: pointer; transition: .25s; }
+.user-btn:hover { border-color: #3C532C; }
+.user-avatar { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; overflow: hidden; background: #3C532C; color: #fff; font-size: 15px; }
 .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
-.user-drop { position: absolute; top: calc(100% + 10px); left: 0; z-index: 1100; min-width: 220px; padding: 8px; background: #fff; border: 1px solid #eee9fa; border-radius: 18px; box-shadow: 0 18px 40px rgba(80,55,180,.18); }
+.user-drop { position: absolute; top: calc(100% + 10px); left: 0; z-index: 1100; min-width: 220px; padding: 8px; background: #fff; border: 1px solid #f8f4eb; border-radius: 18px; box-shadow: 0 18px 40px rgba(60,83,44,.18); }
 .user-drop[hidden] { display: none; }
-.user-drop a, .ud-out { display: block; width: 100%; padding: 10px 12px; border: none; border-radius: 10px; background: none; color: #29243b; font-family: inherit; font-size: 13px; text-align: right; text-decoration: none; cursor: pointer; }
-.user-drop a:hover, .ud-out:hover { background: #f1edff; color: #5528d3; }
-.ud-head { border-bottom: 1px solid #f0edf6; border-radius: 10px 10px 0 0 !important; margin-bottom: 6px; }
-.ud-head small { display: block; margin-top: 3px; color: #8a84a3; font-size: 11px; }
-.ud-out { color: #c9304a; }
+.user-drop a, .ud-out { display: block; width: 100%; padding: 10px 12px; border: none; border-radius: 10px; background: none; color: #3C532C; font-family: inherit; font-size: 13px; text-align: right; text-decoration: none; cursor: pointer; }
+.user-drop a:hover, .ud-out:hover { background: #fbf8f1; color: #3C532C; }
+.ud-head { border-bottom: 1px solid #f7f3ec; border-radius: 10px 10px 0 0 !important; margin-bottom: 6px; }
+.ud-head small { display: block; margin-top: 3px; color: #8fa087; font-size: 11px; }
+.ud-out { color: #C77037; }
 
 /* صفحه‌ی پروفایل */
 .pf-page { width: 95%; max-width: 1250px; margin: 105px auto 30px; display: grid; grid-template-columns: 280px 1fr; gap: 22px; align-items: start; }
-.pf-side { position: sticky; top: 100px; padding: 22px; background: #fff; border: 1px solid #eee9fa; border-radius: 24px; box-shadow: 0 10px 30px rgba(80,55,180,.07); }
-.pf-who { display: flex; align-items: center; gap: 14px; padding-bottom: 18px; margin-bottom: 12px; border-bottom: 1px solid #f0edf6; }
-.pf-avatar { width: 62px; height: 62px; flex: none; display: grid; place-items: center; border-radius: 50%; overflow: hidden; background: #5528d3; color: #fff; font-size: 26px; }
+.pf-side { position: sticky; top: 100px; padding: 22px; background: #fff; border: 1px solid #f8f4eb; border-radius: 24px; box-shadow: 0 10px 30px rgba(60,83,44,.07); }
+.pf-who { display: flex; align-items: center; gap: 14px; padding-bottom: 18px; margin-bottom: 12px; border-bottom: 1px solid #f7f3ec; }
+.pf-avatar { width: 62px; height: 62px; flex: none; display: grid; place-items: center; border-radius: 50%; overflow: hidden; background: #3C532C; color: #fff; font-size: 26px; }
 .pf-avatar img { width: 100%; height: 100%; object-fit: cover; }
 .pf-who h1 { font-size: 16px; font-family: "iranyekabold", "iranyeka", sans-serif; }
 .pf-who span { font-size: 12px; color: var(--muted); }
 .pf-nav { display: flex; flex-direction: column; gap: 4px; }
-.pf-nav a { padding: 11px 14px; border-radius: 12px; color: #4a4666; font-size: 13.5px; text-decoration: none; transition: .2s; }
-.pf-nav a:hover { background: #f7f4ff; color: #5528d3; }
-.pf-nav a.is-on { background: #efeaff; color: #5528d3; font-family: "iranyekabold", "iranyeka", sans-serif; }
+.pf-nav a { padding: 11px 14px; border-radius: 12px; color: #3C532C; font-size: 13.5px; text-decoration: none; transition: .2s; }
+.pf-nav a:hover { background: #fbfaf8; color: #3C532C; }
+.pf-nav a.is-on { background: #faf6ef; color: #3C532C; font-family: "iranyekabold", "iranyeka", sans-serif; }
 
-.pf-pane { padding: 26px; background: #fff; border: 1px solid #eee9fa; border-radius: 24px; box-shadow: 0 10px 30px rgba(80,55,180,.07); }
+.pf-pane { padding: 26px; background: #fff; border: 1px solid #f8f4eb; border-radius: 24px; box-shadow: 0 10px 30px rgba(60,83,44,.07); }
 .pf-pane[hidden] { display: none; }
 .pf-pane + .pf-pane { margin-top: 0; }
 .pf-pane h2 { margin-bottom: 18px; font-size: 19px; font-family: "iranyekabold", "iranyeka", sans-serif; }
@@ -8595,30 +8581,30 @@ html {
 
 .pf-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .pf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.pf-field { display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; color: #49455e; }
+.pf-field { display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; color: #3C532C; }
 .pf-field.full { grid-column: 1 / -1; }
-.pf-field input, .pf-field select, .pf-field textarea { width: 100%; height: 48px; padding: 0 14px; border: 1.5px solid #ebe7f3; border-radius: 13px; background: #f9f8fd; color: #29243b; font-family: inherit; font-size: 13px; outline: none; transition: .2s; }
+.pf-field input, .pf-field select, .pf-field textarea { width: 100%; height: 48px; padding: 0 14px; border: 1.5px solid #F1E6CF; border-radius: 13px; background: #fcfbf9; color: #3C532C; font-family: inherit; font-size: 13px; outline: none; transition: .2s; }
 .pf-field textarea { height: 110px; padding: 12px 14px; resize: vertical; line-height: 2; }
-.pf-field input:focus, .pf-field select:focus, .pf-field textarea:focus { border-color: #8054d6; background: #fff; box-shadow: 0 0 0 4px rgba(128,84,214,.12); }
+.pf-field input:focus, .pf-field select:focus, .pf-field textarea:focus { border-color: #3C532C; background: #fff; box-shadow: 0 0 0 4px rgba(60,83,44,.12); }
 
-.pf-btn { height: 46px; padding: 0 24px; border: none; border-radius: 13px; background: #6b47ce; color: #fff; font-family: inherit; font-size: 13.5px; text-decoration: none; display: inline-flex; align-items: center; cursor: pointer; transition: .25s; }
-.pf-btn:hover { background: #5030af; transform: translateY(-2px); }
-.pf-btn.ghost { background: #f1edff; color: #5528d3; }
-.pf-ok { margin-right: 12px; color: #1f6f3f; font-size: 13px; }
+.pf-btn { height: 46px; padding: 0 24px; border: none; border-radius: 13px; background: #3C532C; color: #fff; font-family: inherit; font-size: 13.5px; text-decoration: none; display: inline-flex; align-items: center; cursor: pointer; transition: .25s; }
+.pf-btn:hover { background: #3C532C; transform: translateY(-2px); }
+.pf-btn.ghost { background: #fbf8f1; color: #3C532C; }
+.pf-ok { margin-right: 12px; color: #3C532C; font-size: 13px; }
 .pf-ok[hidden] { display: none; }
 
 .pf-list { display: flex; flex-direction: column; gap: 12px; }
-.pf-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border: 1px solid #eee9fa; border-radius: 16px; background: #faf8ff; }
+.pf-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border: 1px solid #f8f4eb; border-radius: 16px; background: #fdfcfa; }
 .pf-item b { display: block; font-size: 14px; margin-bottom: 4px; }
 .pf-item small { color: var(--muted); font-size: 12px; }
-.pf-chip { padding: 4px 12px; border-radius: 20px; background: #ddf5f2; color: #0f8f86; font-size: 11px; white-space: nowrap; }
-.pf-chip.wait { background: #fff6d6; color: #946a00; }
+.pf-chip { padding: 4px 12px; border-radius: 20px; background: #F1E6CF; color: #3C532C; font-size: 11px; white-space: nowrap; }
+.pf-chip.wait { background: #F1E6CF; color: #C77037; }
 
 .pf-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.pf-stat { padding: 20px; border-radius: 18px; background: #f1edff; }
-.pf-stat strong { display: block; font-size: 26px; color: #5528d3; font-family: "iranyekabold", "iranyeka", sans-serif; }
-.pf-stat span { font-size: 12.5px; color: #625a70; }
-.pf-balance { padding: 26px; border-radius: 20px; color: #fff; background: radial-gradient(120% 90% at 100% 0%, #7a35f5, transparent 65%), #1b0b4a; }
+.pf-stat { padding: 20px; border-radius: 18px; background: #fbf8f1; }
+.pf-stat strong { display: block; font-size: 26px; color: #3C532C; font-family: "iranyekabold", "iranyeka", sans-serif; }
+.pf-stat span { font-size: 12.5px; color: #626e5c; }
+.pf-balance { padding: 26px; border-radius: 20px; color: #fff; background: radial-gradient(120% 90% at 100% 0%, #3C532C, transparent 65%), #3C532C; }
 .pf-balance strong { display: block; margin: 6px 0 16px; font-size: 30px; font-family: "iranyekabold", "iranyeka", sans-serif; }
 
 @media (max-width: 900px) {
@@ -8635,36 +8621,36 @@ html {
 
 /* ===== پروفایل: اضافه‌های کوچک ===== */
 .pf-pane { scroll-margin-top: 100px; }
-.pf-field input[readonly] { background: #f1eff8; color: #8a84a3; cursor: not-allowed; }
-.pf-field input[readonly]:focus { border-color: #ebe7f3; box-shadow: none; }
-.user-menu .user-btn:focus-visible { outline: 3px solid rgba(85, 40, 211, .3); outline-offset: 2px; }
+.pf-field input[readonly] { background: #f8f5ef; color: #8fa087; cursor: not-allowed; }
+.pf-field input[readonly]:focus { border-color: #F1E6CF; box-shadow: none; }
+.user-menu .user-btn:focus-visible { outline: 3px solid rgba(60,83,44,.3); outline-offset: 2px; }
 .header-left .hd-employer { white-space: nowrap; }
 
 /* ===== پروفایل: عکس، تنظیمات ===== */
 .pf-avatar-wrap { position: relative; flex: none; }
-.pf-cam { position: absolute; bottom: -2px; left: -2px; width: 28px; height: 28px; display: grid; place-items: center; border: 2px solid #fff; border-radius: 50%; background: #6b47ce; color: #fff; cursor: pointer; transition: .2s; }
-.pf-cam:hover { background: #5030af; transform: scale(1.08); }
+.pf-cam { position: absolute; bottom: -2px; left: -2px; width: 28px; height: 28px; display: grid; place-items: center; border: 2px solid #fff; border-radius: 50%; background: #3C532C; color: #fff; cursor: pointer; transition: .2s; }
+.pf-cam:hover { background: #3C532C; transform: scale(1.08); }
 
-.pf-photo-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 26px; padding-bottom: 24px; border-bottom: 1px solid #f0edf6; }
+.pf-photo-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 26px; padding-bottom: 24px; border-bottom: 1px solid #f7f3ec; }
 .pf-avatar-lg { width: 92px; height: 92px; font-size: 38px; }
 .pf-photo-row .pf-note { margin-top: 10px; }
 
 .pf-switches { display: flex; flex-direction: column; gap: 4px; }
-.pf-switch { display: flex; align-items: center; gap: 14px; padding: 11px 4px; font-size: 13.5px; color: #29243b; cursor: pointer; }
-.pf-switch input { -webkit-appearance: none; appearance: none; position: relative; width: 44px; height: 26px; flex: 0 0 44px; border-radius: 13px; background: #dcd6ef; cursor: pointer; transition: .25s; }
+.pf-switch { display: flex; align-items: center; gap: 14px; padding: 11px 4px; font-size: 13.5px; color: #3C532C; cursor: pointer; }
+.pf-switch input { -webkit-appearance: none; appearance: none; position: relative; width: 44px; height: 26px; flex: 0 0 44px; border-radius: 13px; background: #F1E6CF; cursor: pointer; transition: .25s; }
 .pf-switch input::after { content: ""; position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,.2); transition: .25s; }
-.pf-switch input:checked { background: #6b47ce; }
+.pf-switch input:checked { background: #3C532C; }
 .pf-switch input:checked::after { right: 21px; }
-.pf-switch input:focus-visible { outline: 3px solid rgba(107, 71, 206, .3); outline-offset: 2px; }
+.pf-switch input:focus-visible { outline: 3px solid rgba(60,83,44,.3); outline-offset: 2px; }
 
-.pf-err { margin-right: 12px; color: #c9304a; font-size: 13px; }
+.pf-err { margin-right: 12px; color: #C77037; font-size: 13px; }
 .pf-err[hidden] { display: none; }
 
-.pf-danger { margin-top: 26px; padding: 20px; border: 1px solid #f6c9d1; border-radius: 16px; background: #fff6f8; }
-.pf-danger b { display: block; margin-bottom: 6px; color: #a8182b; font-size: 14px; }
+.pf-danger { margin-top: 26px; padding: 20px; border: 1px solid #F1E6CF; border-radius: 16px; background: #fdfaf8; }
+.pf-danger b { display: block; margin-bottom: 6px; color: #C77037; font-size: 14px; }
 .pf-danger .pf-note { margin-bottom: 14px; }
-.pf-btn.pf-btn-danger { background: #c9304a; }
-.pf-btn.pf-btn-danger:hover { background: #a8182b; }
+.pf-btn.pf-btn-danger { background: #C77037; }
+.pf-btn.pf-btn-danger:hover { background: #C77037; }
 
 /* ===== پنجره‌ی «اول وارد شوید» برای ارسال رزومه ===== */
 .jf-gate {
@@ -8676,12 +8662,12 @@ html {
     color: var(--ink);
     direction: rtl;
     text-align: center;
-    box-shadow: 0 24px 60px rgba(23, 20, 59, 0.3);
+    box-shadow: 0 24px 60px rgba(60,83,44,0.3);
 }
 
 /* مات و تار شدن کل صفحه */
 .jf-gate::backdrop {
-    background: rgba(23, 20, 59, 0.45);
+    background: rgba(60,83,44,0.45);
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
 }
@@ -8711,7 +8697,7 @@ html:has(.jf-gate[open]) {
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background: #f0ebff;
+    background: #faf7ef;
     font-size: 28px;
 }
 
@@ -8865,7 +8851,7 @@ html:has(.jf-gate[open]) {
 }
 
 .company-back:hover svg path {
-    fill: #6104c8;
+    fill: #3C532C;
     transition: fill 0.3s ease;
 }
 
@@ -8884,7 +8870,7 @@ html:has(.jf-gate[open]) {
     height: 19px;
     padding: 0 5px;
     border-radius: 50px;
-    background: #e83e65;
+    background: #C77037;
     color: #fff;
     font-size: 10px;
     display: flex;
@@ -8909,9 +8895,9 @@ html:has(.jf-gate[open]) {
     overflow: hidden;
     direction: rtl;
     background: #fff;
-    border: 1px solid #eee9fa;
+    border: 1px solid #f8f4eb;
     border-radius: 20px;
-    box-shadow: 0 15px 50px rgba(35, 20, 75, .17);
+    box-shadow: 0 15px 50px rgba(60,83,44,.17);
     font-family: iranyeka, sans-serif;
     animation: jfNotificationIn .25s ease;
 }
@@ -8925,18 +8911,18 @@ html:has(.jf-gate[open]) {
     justify-content: space-between;
     align-items: center;
     padding: 18px;
-    border-bottom: 1px solid #f0edf6;
+    border-bottom: 1px solid #f7f3ec;
 }
 
 .jf-notification-head strong {
-    color: #30204f;
+    color: #3C532C;
     font-size: 16px;
 }
 
 .jf-notification-close {
     border: none;
-    background: #f3efff;
-    color: #7049ca;
+    background: #fbf8f3;
+    color: #3C532C;
     width: 30px;
     height: 30px;
     border-radius: 50%;
@@ -8955,7 +8941,7 @@ html:has(.jf-gate[open]) {
     align-items: flex-start;
     gap: 11px;
     padding: 14px 10px;
-    border-bottom: 1px solid #f0edf6;
+    border-bottom: 1px solid #f7f3ec;
     border-radius: 12px;
 }
 
@@ -8964,7 +8950,7 @@ html:has(.jf-gate[open]) {
 }
 
 .jf-notification-item:not(.is-read) {
-    background: #f8f5ff;
+    background: #fcfbf8;
 }
 
 .jf-notification-icon {
@@ -8974,7 +8960,7 @@ html:has(.jf-gate[open]) {
     display: grid;
     place-items: center;
     border-radius: 12px;
-    background: #eee8ff;
+    background: #faf6ed;
 }
 
 .jf-notification-content {
@@ -8985,18 +8971,18 @@ html:has(.jf-gate[open]) {
 .jf-notification-content strong {
     display: block;
     font-size: 13px;
-    color: #38245f;
+    color: #3C532C;
 }
 
 .jf-notification-content p {
     margin: 6px 0;
-    color: #777184;
+    color: #788273;
     font-size: 12px;
     line-height: 1.9;
 }
 
 .jf-notification-content small {
-    color: #aaa3b5;
+    color: #aab3a5;
     font-size: 10px;
 }
 
@@ -9009,7 +8995,7 @@ html:has(.jf-gate[open]) {
 }
 
 .jf-notification-delete:hover {
-    color: #e04464;
+    color: #C77037;
 }
 
 .jf-notification-empty {
@@ -9033,10 +9019,10 @@ html:has(.jf-gate[open]) {
     width: 320px;
     max-width: calc(100vw - 40px);
     padding: 17px;
-    border: 1px solid #eee8fa;
+    border: 1px solid #f8f3ea;
     border-radius: 16px;
     background: #fff;
-    box-shadow: 0 12px 35px rgba(35, 20, 75, .15);
+    box-shadow: 0 12px 35px rgba(60,83,44,.15);
     direction: rtl;
     font-family: iranyeka, sans-serif;
     opacity: 0;
@@ -9050,13 +9036,13 @@ html:has(.jf-gate[open]) {
 }
 
 .jf-notification-toast strong {
-    color: #6038bd;
+    color: #3C532C;
     font-size: 14px;
 }
 
 .jf-notification-toast p {
     margin: 7px 0 0;
-    color: #6f687b;
+    color: #6f796a;
     font-size: 12px;
     line-height: 1.8;
 }
@@ -9070,14 +9056,14 @@ html:has(.jf-gate[open]) {
     border-radius: 22px;
     margin: auto;
     background: #fff;
-    color: #30204f;
+    color: #3C532C;
     direction: rtl;
     font-family: iranyeka, sans-serif;
-    box-shadow: 0 20px 60px rgba(30, 15, 70, .25);
+    box-shadow: 0 20px 60px rgba(60,83,44,.25);
 }
 
 .jf-notification-consent::backdrop {
-    background: rgba(25, 15, 50, .4);
+    background: rgba(60,83,44,.4);
     backdrop-filter: blur(6px);
 }
 
@@ -9093,7 +9079,7 @@ html:has(.jf-gate[open]) {
     display: grid;
     place-items: center;
     border-radius: 20px;
-    background: #f0eaff;
+    background: #faf6ef;
     font-size: 30px;
 }
 
@@ -9103,7 +9089,7 @@ html:has(.jf-gate[open]) {
 }
 
 .jf-consent-content p {
-    color: #777184;
+    color: #788273;
     font-size: 13px;
     line-height: 2.2;
 }
@@ -9124,15 +9110,15 @@ html:has(.jf-gate[open]) {
 }
 
 .jf-consent-yes {
-    border: 1px solid #6038bd;
-    background: #6038bd;
+    border: 1px solid #3C532C;
+    background: #3C532C;
     color: #fff;
 }
 
 .jf-consent-no {
-    border: 1px solid #e8e3f0;
+    border: 1px solid #F1E6CF;
     background: #fff;
-    color: #5e566d;
+    color: #5e6b58;
 }
 
 @keyframes jfNotificationIn {
@@ -9170,7 +9156,7 @@ html:has(.jf-gate[open]) {
     height: 19px;
     padding: 0 5px;
     border-radius: 50px;
-    background: #e34d76;
+    background: #C77037;
     color: #fff;
     font-size: 11px;
     display: flex;
@@ -9181,10 +9167,10 @@ html:has(.jf-gate[open]) {
 .jf-company-favorite {
     width: 48px;
     height: 48px;
-    border: 1px solid #eee6fb;
+    border: 1px solid #f8f3e9;
     border-radius: 14px;
-    background: #f7f3ff;
-    color: #8d78bd;
+    background: #fbfaf7;
+    color: #3C532C;
     font-size: 28px;
     cursor: pointer;
     transition: .25s;
@@ -9193,8 +9179,8 @@ html:has(.jf-gate[open]) {
 
 .jf-company-favorite:hover,
 .jf-company-favorite.active {
-    background: #f0e9ff;
-    color: #6038bd;
+    background: #faf6ee;
+    color: #3C532C;
 }
 
 .pf-company-favorites {
@@ -9208,14 +9194,14 @@ html:has(.jf-gate[open]) {
     align-items: center;
     gap: 15px;
     padding: 18px;
-    border: 1px solid #eee9f5;
+    border: 1px solid #f5f1e9;
     border-radius: 16px;
     background: #fff;
     transition: .2s;
 }
 
 .pf-company-card:hover {
-    box-shadow: 0 8px 25px rgba(70, 40, 130, .08);
+    box-shadow: 0 8px 25px rgba(60,83,44,.08);
 }
 
 .pf-company-logo {
@@ -9225,7 +9211,7 @@ html:has(.jf-gate[open]) {
     display: grid;
     place-items: center;
     border-radius: 13px;
-    background: #f5f0ff;
+    background: #faf8f5;
     overflow: hidden;
 }
 
@@ -9237,7 +9223,7 @@ html:has(.jf-gate[open]) {
 }
 
 .pf-company-logo span {
-    color: #6038bd;
+    color: #3C532C;
     font-size: 23px;
 }
 
@@ -9248,7 +9234,7 @@ html:has(.jf-gate[open]) {
 .pf-company-info h3 {
     margin: 0 0 7px;
     font-size: 15px;
-    color: #30234c;
+    color: #3C532C;
 }
 
 .pf-company-info small {
@@ -9267,31 +9253,31 @@ html:has(.jf-gate[open]) {
 }
 
 .pf-company-view {
-    background: #6038bd;
+    background: #3C532C;
     color: white;
 }
 
 .pf-company-remove {
-    border: 1px solid #f1dce4;
+    border: 1px solid #F1E6CF;
     background: white;
-    color: #d34b70;
+    color: #C77037;
 }
 
 .pf-company-empty {
     padding: 45px 20px;
     text-align: center;
-    border: 1px dashed #ded4f0;
+    border: 1px dashed #F1E6CF;
     border-radius: 17px;
     background: #fff;
 }
 
 .pf-company-empty div {
-    color: #a68bdf;
+    color: #3C532C;
     font-size: 48px;
 }
 
 .pf-company-empty h3 {
-    color: #30234c;
+    color: #3C532C;
     font-size: 16px;
 }
 
@@ -9306,7 +9292,7 @@ html:has(.jf-gate[open]) {
     margin-top: 12px;
     padding: 11px 20px;
     border-radius: 10px;
-    background: #6038bd;
+    background: #3C532C;
     color: white;
     text-decoration: none;
     font-size: 13px;
@@ -9356,7 +9342,7 @@ html, body {
     gap: 5px;
     border: none;
     border-radius: 14px;
-    background: #f0ebff;
+    background: #faf7ef;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
     transition: background 0.25s ease;
@@ -9364,7 +9350,7 @@ html, body {
 
 .menu-toggle:hover,
 .menu-toggle:focus-visible {
-    background: #e4dbff;
+    background: #F1E6CF;
     outline: none;
 }
 
@@ -9373,7 +9359,7 @@ html, body {
     width: 20px;
     height: 2.5px;
     border-radius: 2px;
-    background: #4d28c9;
+    background: #3C532C;
     transition: transform 0.3s ease, opacity 0.2s ease;
 }
 
@@ -9410,9 +9396,9 @@ html, body {
         padding: 10px;
 
         background: #ffffff;
-        border: 1px solid #eee9fa;
+        border: 1px solid #f8f4eb;
         border-radius: 22px;
-        box-shadow: 0 22px 50px rgba(80, 55, 180, 0.22);
+        box-shadow: 0 22px 50px rgba(60,83,44,0.22);
 
         opacity: 0;
         visibility: hidden;
@@ -9441,8 +9427,8 @@ html, body {
 
     .header.has-burger .navbar a:hover,
     .header.has-burger .navbar a.active {
-        background: #f1edff;
-        color: #5931d4;
+        background: #fbf8f1;
+        color: #3C532C;
     }
 
     /* پس‌زمینه‌ی تار پشت منو */
@@ -9451,7 +9437,7 @@ html, body {
         position: fixed;
         inset: 0;
         z-index: 900;
-        background: rgba(23, 20, 59, 0.38);
+        background: rgba(60,83,44,0.38);
         -webkit-backdrop-filter: blur(3px);
         backdrop-filter: blur(3px);
         opacity: 0;
@@ -9539,7 +9525,7 @@ html, body {
         min-height: 0;
         padding: 84px 0 34px;
         border-radius: 0 0 24px 24px;
-        background: linear-gradient(180deg, #f3eeff, #e6defd);
+        background: linear-gradient(180deg, #fbf8f2, #f7f1e4);
     }
 
     .hero-overlay {
@@ -9807,8 +9793,8 @@ html, body {
     margin-top: 60px;
     padding: 60px 5% 0;
     background:
-        radial-gradient(60% 120% at 100% 0%, rgba(122, 53, 245, 0.35), transparent 60%),
-        #1a0d45;
+        radial-gradient(60% 120% at 100% 0%, rgba(60,83,44,0.35), transparent 60%),
+        #3C532C;
     color: rgba(255, 255, 255, 0.78);
     text-align: start;
     font-size: 13px;
@@ -10221,7 +10207,7 @@ body.career-page {
         max-height: 760px;
         padding: 110px 0 40px;
         border-radius: 0 0 24px 24px;
-        background: url("./image/hero.png") 75% center / cover no-repeat, #efe9ff;
+        background: url("./image/hero.png") 75% center / cover no-repeat, #faf6ee;
     }
 
     .hero-video {
@@ -10243,9 +10229,9 @@ body.career-page {
         display: block;
         background: linear-gradient(
             180deg,
-            rgba(243, 238, 255, 0.85) 0%,
-            rgba(243, 238, 255, 0.55) 55%,
-            rgba(243, 238, 255, 0.15) 100%
+            rgba(251,248,242,0.85) 0%,
+            rgba(251,248,242,0.55) 55%,
+            rgba(251,248,242,0.15) 100%
         );
     }
 
@@ -10302,10 +10288,10 @@ body.career-page {
     height: 48px;
     padding: 0 14px 0 40px;
     display: block;
-    border: 1.5px solid #ebe7f3;
+    border: 1.5px solid #F1E6CF;
     border-radius: 13px;
-    background: #f9f8fd url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237653cf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") left 14px center / 16px no-repeat;
-    color: #29243b;
+    background: #fcfbf9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233C532C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") left 14px center / 16px no-repeat;
+    color: #3C532C;
     font-family: inherit;
     font-size: 13px;
     text-align: right;
@@ -10317,19 +10303,19 @@ body.career-page {
 }
 
 .pf-select-btn.is-placeholder {
-    color: #8a84a3;
+    color: #8fa087;
 }
 
 .pf-select-btn:hover {
-    background-color: #f3f0fb;
+    background-color: #faf7f1;
 }
 
 .pf-select-btn:focus-visible,
 .pf-select.is-open .pf-select-btn {
     outline: none;
-    border-color: #8054d6;
+    border-color: #3C532C;
     background-color: #ffffff;
-    box-shadow: 0 0 0 4px rgba(128, 84, 214, 0.12);
+    box-shadow: 0 0 0 4px rgba(60,83,44,0.12);
 }
 
 .pf-select-list {
@@ -10347,7 +10333,7 @@ body.career-page {
     background: #ffffff;
     border: 1px solid var(--line);
     border-radius: 14px;
-    box-shadow: 0 16px 36px rgba(80, 55, 180, 0.2);
+    box-shadow: 0 16px 36px rgba(60,83,44,0.2);
     animation: cs-pop 0.18s ease;
 }
 
@@ -10366,7 +10352,7 @@ body.career-page {
     justify-content: space-between;
     padding: 9px 12px;
     border-radius: 10px;
-    color: #29243b;
+    color: #3C532C;
     font-size: 13px;
     line-height: 1.7;
     cursor: pointer;
@@ -10375,12 +10361,12 @@ body.career-page {
 
 .pf-select-item:hover,
 .pf-select-item.is-active {
-    background: #f1edff;
-    color: #5528d3;
+    background: #fbf8f1;
+    color: #3C532C;
 }
 
 .pf-select-item.is-selected {
-    color: #5528d3;
+    color: #3C532C;
     font-weight: 600;
 }
 
@@ -10563,7 +10549,7 @@ body.career-page {
         transform: translateX(105%);
         visibility: hidden;
         transition: transform 0.3s ease, visibility 0.3s;
-        box-shadow: -20px 0 50px rgba(23, 20, 59, 0.25);
+        box-shadow: -20px 0 50px rgba(60,83,44,0.25);
     }
 
     .jb-filters.is-open {
@@ -10576,7 +10562,7 @@ body.career-page {
         position: fixed;
         inset: 0;
         z-index: 1150;
-        background: rgba(23, 20, 59, 0.45);
+        background: rgba(60,83,44,0.45);
         -webkit-backdrop-filter: blur(3px);
         backdrop-filter: blur(3px);
         opacity: 0;
@@ -10602,8 +10588,8 @@ body.career-page {
         padding: 0 20px;
         border: none;
         border-radius: 14px;
-        background: #f1edff;
-        color: #5528d3;
+        background: #fbf8f1;
+        color: #3C532C;
         font-family: inherit;
         font-size: 14px;
         cursor: pointer;
@@ -10626,8 +10612,8 @@ body.career-page {
         height: 36px;
         border: none;
         border-radius: 50%;
-        background: #f1edff;
-        color: #5528d3;
+        background: #fbf8f1;
+        color: #3C532C;
         font-size: 22px;
         line-height: 1;
         cursor: pointer;
@@ -10650,7 +10636,7 @@ body.career-page {
         margin-top: 16px;
         border: none;
         border-radius: 14px;
-        background: #6b47ce;
+        background: #3C532C;
         color: #ffffff;
         font-family: inherit;
         font-size: 14px;
@@ -10778,7 +10764,7 @@ body.career-page {
         min-height: 0;
         max-height: none;
         padding: 96px 0 0;
-        background: linear-gradient(180deg, #f6f2ff 0%, #ece5ff 100%);
+        background: linear-gradient(180deg, #fbf9f6 0%, #f9f4eb 100%);
         border-radius: 0 0 24px 24px;
     }
 
@@ -10902,9 +10888,9 @@ body.career-page {
         display: block;
         background: linear-gradient(
             180deg,
-            rgba(248, 245, 255, 0.92) 0%,
-            rgba(248, 245, 255, 0.78) 45%,
-            rgba(248, 245, 255, 0.28) 100%
+            rgba(252,251,248,0.92) 0%,
+            rgba(252,251,248,0.78) 45%,
+            rgba(252,251,248,0.28) 100%
         );
     }
 
@@ -10948,8 +10934,8 @@ body.career-page {
         margin: 8px 0 4px;
         border: none;
         border-radius: 12px;
-        background: #f1edff;
-        color: #6534bd;
+        background: #fbf8f1;
+        color: #3C532C;
         font-family: inherit;
         font-size: 13px;
         cursor: pointer;
@@ -10958,7 +10944,7 @@ body.career-page {
 
     .cat-more:hover,
     .cat-more:active {
-        background: #6534bd;
+        background: #3C532C;
         color: #ffffff;
     }
 
@@ -10987,7 +10973,7 @@ body.career-page {
         min-height: 0;
         max-height: none;
         padding: 72px 0 18px;
-        background: #efe9ff;
+        background: #faf6ee;
         border-radius: 0 0 24px 24px;
     }
 
@@ -11012,9 +10998,9 @@ body.career-page {
         display: block;
         background: linear-gradient(
             270deg,
-            rgba(243, 238, 255, 0.88) 0%,
-            rgba(243, 238, 255, 0.6) 48%,
-            rgba(243, 238, 255, 0) 80%
+            rgba(251,248,242,0.88) 0%,
+            rgba(251,248,242,0.6) 48%,
+            rgba(251,248,242,0) 80%
         );
     }
 
@@ -11139,7 +11125,7 @@ body.career-page {
         min-height: 0;
         max-height: none;
         padding: 96px 0 0;
-        background: linear-gradient(180deg, #f6f2ff 0%, #ece5ff 100%);
+        background: linear-gradient(180deg, #fbf9f6 0%, #f9f4eb 100%);
         border-radius: 0 0 24px 24px;
     }
 
@@ -11263,9 +11249,9 @@ body.career-page {
         display: block;
         background: linear-gradient(
             180deg,
-            rgba(248, 245, 255, 0.92) 0%,
-            rgba(248, 245, 255, 0.78) 45%,
-            rgba(248, 245, 255, 0.28) 100%
+            rgba(252,251,248,0.92) 0%,
+            rgba(252,251,248,0.78) 45%,
+            rgba(252,251,248,0.28) 100%
         );
     }
 
@@ -11309,8 +11295,8 @@ body.career-page {
         margin: 8px 0 4px;
         border: none;
         border-radius: 12px;
-        background: #f1edff;
-        color: #6534bd;
+        background: #fbf8f1;
+        color: #3C532C;
         font-family: inherit;
         font-size: 13px;
         cursor: pointer;
@@ -11319,7 +11305,7 @@ body.career-page {
 
     .cat-more:hover,
     .cat-more:active {
-        background: #6534bd;
+        background: #3C532C;
         color: #ffffff;
     }
 
@@ -11348,7 +11334,7 @@ body.career-page {
         min-height: 0;
         max-height: none;
         padding: 72px 0 18px;
-        background: #efe9ff;
+        background: #faf6ee;
         border-radius: 0 0 24px 24px;
     }
 
@@ -11373,9 +11359,9 @@ body.career-page {
         display: block;
         background: linear-gradient(
             270deg,
-            rgba(243, 238, 255, 0.88) 0%,
-            rgba(243, 238, 255, 0.6) 48%,
-            rgba(243, 238, 255, 0) 80%
+            rgba(251,248,242,0.88) 0%,
+            rgba(251,248,242,0.6) 48%,
+            rgba(251,248,242,0) 80%
         );
     }
 
@@ -11529,12 +11515,12 @@ body.career-page {
 
     .hero .hero-overlay {
         background:
-            linear-gradient(0deg, rgba(243, 238, 255, var(--home-overlay-bottom)) 0%, rgba(243, 238, 255, 0) 45%),
+            linear-gradient(0deg, rgba(251,248,242,var(--home-overlay-bottom)) 0%, rgba(251,248,242,0) 45%),
             linear-gradient(
                 270deg,
-                rgba(243, 238, 255, var(--home-overlay-a)) 0%,
-                rgba(243, 238, 255, calc(var(--home-overlay-a) * 0.7)) var(--home-overlay-stop),
-                rgba(243, 238, 255, 0) 100%
+                rgba(251,248,242,var(--home-overlay-a)) 0%,
+                rgba(251,248,242,calc(var(--home-overlay-a) * 0.7)) var(--home-overlay-stop),
+                rgba(251,248,242,0) 100%
             ) !important;
     }
 
@@ -11544,3 +11530,41 @@ body.career-page {
     }
 }
 
+
+
+/* =====================================================================
+   پالت رنگی جدید: سبز #3C532C — نارنجی #C77037 — کرم #F1E6CF
+===================================================================== */
+:root {
+    --brand: #3C532C;
+    --brand-dark: #3C532C;
+    --accent: #C77037;
+    --accent-dark: #C77037;
+    --cream: #F1E6CF;
+    --ink: #3C532C;
+    --bg: #F1E6CF;
+    --line: #F1E6CF;
+}
+
+body { background: var(--bg); }
+
+.navbar a:hover { color: var(--accent); }
+.navbar a::after { background: var(--accent); }
+.navbar a.active { color: var(--brand); }
+.navbar a.active::after { background: var(--accent); }
+
+.login-btn { background: var(--accent); color: #fff; }
+.login-btn:hover {
+    background: var(--accent-dark);
+    box-shadow: 0 7px 15px rgba(199,112,55,0.35);
+}
+
+.jb-badge { background: var(--accent); }
+.icon-btn:hover { background: rgba(60,83,44,0.1); color: var(--brand); }
+
+
+
+
+.icon-btn svg polygon {
+    fill: #C77037 !important;
+}
