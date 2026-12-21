@@ -15,7 +15,7 @@ class Skill(models.Model):
     category = models.CharField(max_length=100, blank=True)
     description = models.TextField(blank=True)
 
-    def str(self):
+    def __str__(self):
         return self.name
 
 
@@ -31,7 +31,7 @@ class Job(models.Model):
         DRAFT = 'draft', 'پیش نویس'
         ACTIVE = 'active', 'فعال'
         CLOSED = 'closed', 'بسته شده'
-    is_active = models.BooleanField(default=True)
+    is_active = models.BooleanField(default=False)
 
     id = models.UUIDField(
         primary_key=True,
@@ -53,7 +53,23 @@ class Job(models.Model):
         choices=EmploymentType.choices,
         default=EmploymentType.FULL_TIME
     )
+    category = models.CharField(
+    max_length=100,
+    blank=True,
+    default=""
+)
 
+    work_schedule = models.CharField(
+    max_length=50,
+    blank=True,
+    default=""
+)
+
+    work_style = models.CharField(
+    max_length=50,
+    blank=True,
+    default=""
+)
     salary_min = models.DecimalField(
         max_digits=12,
         decimal_places=2,
@@ -80,7 +96,7 @@ class Job(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     deadline = models.DateField(null=True, blank=True)
 
-    def str(self):
+    def __str__(self):
         return self.title
 
 
@@ -113,9 +129,9 @@ class JobSkill(models.Model):
                 name='unique_job_skill'
             )
         ]
-    def str(self):
-        return f'{self.candidate} - {self.job}'
-
+    def __str__(self):
+       return f'{self.skill.name} - {self.job.title}'
+    
 class JobApplication(models.Model):
 
     class Status(models.TextChoices):

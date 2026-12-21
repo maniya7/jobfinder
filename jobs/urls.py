@@ -1,5 +1,7 @@
 from django.urls import path
-from .views import DeactivateOldJobsAPIView
+from .views import DeactivateOldJobsAPIView, JobListAPIView, JobCreateAPIView, JobApplicationCreateAPIView, EmployerJobApplicationsAPIView, EmployerUpdateApplicationStatusAPIView, EmployerJobListAPIView, EmployerJobDetailAPIView, JobDetailAPIView, EmployerJobSkillListCreateAPIView, EmployerJobSkillDetailAPIView, CandidateJobApplicationsAPIView, SkillListAPIView, AdminSkillListCreateAPIView, AdminSkillDetailAPIView, EmployerUpdateJobStatusAPIView, EmployerDownloadResumeAPIView, CandidateCancelApplicationAPIView, CandidateApplicationDetailAPIView, EmployerApplicationDetailAPIView
+
+
 
 urlpatterns = [
     path(
@@ -7,4 +9,92 @@ urlpatterns = [
         DeactivateOldJobsAPIView.as_view(),
         name='deactivate-old-jobs'
     ),
+    path("list/", JobListAPIView.as_view(), name="job-list"),
+    path("create/", JobCreateAPIView.as_view(), name="job-create"),
+    path(
+    "apply/",
+    JobApplicationCreateAPIView.as_view(),
+    name="job-apply"
+    ),
+    path(
+    "applications/received/",
+    EmployerJobApplicationsAPIView.as_view(),
+    name="received-applications"
+    ),
+    path(
+    "applications/<uuid:pk>/status/",
+    EmployerUpdateApplicationStatusAPIView.as_view(),
+    name="update-application-status"
+    ),
+    path(
+    "my-jobs/",
+    EmployerJobListAPIView.as_view(),
+    name="employer-job-list"
+),
+    path(
+    "my-jobs/<uuid:pk>/",
+    EmployerJobDetailAPIView.as_view(),
+    name="employer-job-detail"
+),
+   path(
+    "detail/<uuid:pk>/",
+    JobDetailAPIView.as_view(),
+    name="job-detail"
+),
+   path(
+    "my-jobs/<uuid:job_id>/skills/",
+    EmployerJobSkillListCreateAPIView.as_view(),
+    name="employer-job-skills"
+),
+   path(
+    "my-job-skills/<uuid:pk>/",
+    EmployerJobSkillDetailAPIView.as_view(),
+    name="employer-job-skill-detail"
+),
+   path(
+    "my-applications/",
+    CandidateJobApplicationsAPIView.as_view(),
+    name="candidate-job-applications"
+),
+   path(
+    "skills/",
+    SkillListAPIView.as_view(),
+    name="skill-list"
+),
+   path(
+    "admin/skills/",
+    AdminSkillListCreateAPIView.as_view(),
+    name="admin-skill-list-create"
+),
+path(
+    "admin/skills/<uuid:pk>/",
+    AdminSkillDetailAPIView.as_view(),
+    name="admin-skill-detail"
+),
+
+path(
+    "my-jobs/<uuid:pk>/status/",
+    EmployerUpdateJobStatusAPIView.as_view(),
+    name="employer-update-job-status"
+),
+path(
+    "applications/<uuid:pk>/resume/",
+    EmployerDownloadResumeAPIView.as_view(),
+    name="employer-download-resume"
+),
+path(
+    "my-applications/<uuid:pk>/cancel/",
+    CandidateCancelApplicationAPIView.as_view(),
+    name="candidate-cancel-application"
+),
+path(
+    "my-applications/<uuid:pk>/",
+    CandidateApplicationDetailAPIView.as_view(),
+    name="candidate-application-detail"
+),
+path(
+    "applications/received/<uuid:pk>/",
+    EmployerApplicationDetailAPIView.as_view(),
+    name="employer-application-detail"
+),
 ]

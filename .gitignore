@@ -1,9 +1,10 @@
 # Virtual environment
 venv/
 env/
+.venv/
 
 # Python
-pycache/
+__pycache__/
 *.pyc
 
 # Django
@@ -16,3 +17,10 @@ db - backup*
 
 # Environment variables
 .env
+
+# User uploaded files
+media/
+
+# Backup files
+requirements-backup.txt
+jobfinder/
