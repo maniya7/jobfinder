@@ -6,42 +6,44 @@
     <title>ورود | JobFinder</title>
 
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="auth.css">
-    <script src="auth.js" defer></script>
+    <script src="script.js" defer></script>
+
+    <style>
+        /* دکمه‌ی قفل‌شده: کم‌رنگ تا تیک زده شود */
+        .auth-btn { transition: transform 0.25s, box-shadow 0.25s, filter 0.25s, opacity 0.3s; }
+        .auth-btn.is-locked,
+        .auth-btn.is-locked:hover {
+            opacity: 0.4;
+            filter: saturate(0.5);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .auth-btn.is-locked:hover svg { transform: none; }
+    </style>
+<!-- آیکون تب مرورگر -->
+<link rel="icon" href="./image/fanava_.webp" sizes="any">
+<link rel="icon" type="image/svg+xml" href="./image/favicon.svg">
+<link rel="icon" type="image/webp" sizes="32x32" href="./image/favicon-32_.webp">
+<link rel="icon" type="image/webp" sizes="192x192" href="./image/favicon-192_.webp">
+<link rel="apple-touch-icon" href="./image/apple-touch-icon_.webp">
+
 </head>
-
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="auth.css">
-    <link rel="stylesheet" href="auth-bg.css">
-    <script src="auth.js" defer></script>
-
-<!-- ۲) درست بعد از <body> و «قبل از» <main class=
-    
-    
-    "auth-page"> این‌ها را بذار.
-        اسم فایل ویدیو و عکس را با فایل‌های خودت عوض کن -->
 <body>
 
-<video class="auth-video" autoplay muted loop playsinline preload="auto" poster="./image/auth-poster.jpg">
+<video class="auth-video" autoplay muted loop playsinline preload="auto" poster="./image/auth-poster.webp">
     <source src="./image/Naon.mp4" type="video/mp4">
 </video>
 <div class="auth-overlay"></div>
-
-
-    <!-- ====== login.html و register.html: هر دو را این‌طور کن ====== -->
-
-<!-- ۱) توی <head>، بعد از auth.css یک خط اضافه کن -->
 
 <main class="auth-page">
 
     <header class="auth-top">
         <a class="auth-logo" href="index.html"><span>Job</span>Finder</a>
-        <a class="auth-back" href="index.html">بازگشت به سایت <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="20" height=19"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 32 32" fill="#6104c8"> <path d="M12.738,6.556l-8.16,8.098c-0.747,0.746-0.747,1.958,0,2.701l8.16,8.102c0.754,0.746,1.974,0.742,2.728,0 c0.746-0.747,0.746-1.954,0-2.701l-4.774-4.736h15.314c1.106,0,2.001-0.894,2.001-2c0-1.105-0.895-2-2.001-2H10.663l4.803-4.761 c0.746-0.746,0.746-1.954,0-2.7C14.712,5.811,13.492,5.81,12.738,6.556z" fill="#fff"></path> </svg></svg></a>
+        <a class="auth-back" href="index.html">بازگشت به سایت <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="20" height="19"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 32 32" fill="#6104c8"> <path d="M12.738,6.556l-8.16,8.098c-0.747,0.746-0.747,1.958,0,2.701l8.16,8.102c0.754,0.746,1.974,0.742,2.728,0 c0.746-0.747,0.746-1.954,0-2.701l-4.774-4.736h15.314c1.106,0,2.001-0.894,2.001-2c0-1.105-0.895-2-2.001-2H10.663l4.803-4.761 c0.746-0.746,0.746-1.954,0-2.7C14.712,5.811,13.492,5.81,12.738,6.556z" fill="#fff"></path> </svg></svg></a>
     </header>
 
-    
     <section class="auth-card">
-
 
         <div class="auth-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/></svg>
@@ -63,7 +65,7 @@
                 <input type="password" id="password" placeholder="رمز عبور" autocomplete="current-password">
                 <button type="button" class="eye" aria-label="نمایش رمز عبور">
                     <svg class="eye-open" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-                    <svg class="eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0112 6c6.5 0 10 6 10 6a17 17 0 01-3.2 3.9M6.6 6.7A17 17 0 002 12s3.5 7 10 7a9.6 9.6 0 004.4-1"/></svg>
+                    <svg class="eye-off" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg>
                 </button>
                 <small class="field-error"></small>
             </div>
@@ -75,7 +77,7 @@
 
             <div class="form-msg" role="status" aria-live="polite"></div>
 
-            <button type="submit" class="auth-btn">
+            <button type="submit" class="auth-btn is-locked" id="loginBtn" disabled>
                 ورود
                 <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
             </button>
@@ -87,6 +89,56 @@
     </section>
 
 </main>
+
+<script>
+(function () {
+
+
+    document.querySelectorAll(".eye").forEach(function (eye) {
+        var input = eye.parentElement.querySelector("input");
+        var iconOpen = eye.querySelector(".eye-open");
+        var iconOff = eye.querySelector(".eye-off");
+
+        function paint() {
+            var hidden = input.type === "password";
+            iconOff.style.display = hidden ? "block" : "none";
+            iconOpen.style.display = hidden ? "none" : "block";
+            eye.classList.toggle("is-on", !hidden);
+            eye.setAttribute("aria-label", hidden ? "نمایش رمز عبور" : "پنهان کردن رمز عبور");
+        }
+
+        eye.addEventListener("click", function (e) {
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+            input.type = input.type === "password" ? "text" : "password";
+            paint();
+        }, true);
+
+        paint();
+    });
+
+    /* ===== قفل دکمه‌ی ورود تا زدن «مرا به خاطر بسپار» ===== */
+    var form = document.getElementById("loginForm");
+    var remember = document.getElementById("remember");
+    var btn = document.getElementById("loginBtn");
+
+    function sync() {
+        btn.disabled = !remember.checked;
+        btn.classList.toggle("is-locked", !remember.checked);
+    }
+
+    remember.addEventListener("change", sync);
+    sync();
+
+    form.addEventListener("submit", function (e) {
+        if (!remember.checked) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+        }
+    }, true);
+
+})();
+</script>
 
 </body>
 </html>

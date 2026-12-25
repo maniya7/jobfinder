@@ -9,12 +9,38 @@
     <link rel="stylesheet" href="auth.css">
     <link rel="stylesheet" href="auth-bg.css">
     <link rel="stylesheet" href="register-steps.css">
-    <!-- در این صفحه فقط register.js لود شود (script.js و auth.js نباید اینجا باشند) -->
     <script src="script.js" defer></script>
+
+    <style>
+        /* چشم رمز: چشم خط‌خورده = رمز پنهان | چشم باز = رمز نمایان */
+        .auth-form .eye .eye-open { display: none; }
+        .auth-form .eye .eye-off  { display: block; }
+        .auth-form .eye.is-on .eye-open { display: block; }
+        .auth-form .eye.is-on .eye-off  { display: none; }
+
+        /* دکمه‌ی قفل‌شده: کم‌رنگ تا هر دو تیک زده شود */
+        .auth-btn { transition: transform 0.25s, box-shadow 0.25s, filter 0.25s, opacity 0.3s; }
+        .auth-btn.is-locked,
+        .auth-btn.is-locked:hover {
+            opacity: 0.4;
+            filter: saturate(0.5);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .auth-btn.is-locked:hover svg { transform: none; }
+    </style>
+<!-- آیکون تب مرورگر -->
+<link rel="icon" href="./image/fanava_.webp" sizes="any">
+<link rel="icon" type="image/svg+xml" href="./image/favicon.svg">
+<link rel="icon" type="image/webp" sizes="32x32" href="./image/favicon-32_.webp">
+<link rel="icon" type="image/webp" sizes="192x192" href="./image/favicon-192_.webp">
+<link rel="apple-touch-icon" href="./image/apple-touch-icon_.webp">
+
 </head>
 <body>
 
-<video class="auth-video" autoplay muted loop playsinline preload="auto" poster="./image/auth-poster.jpg">
+<video class="auth-video" autoplay muted loop playsinline preload="auto" poster="./image/auth-poster.webp">
     <source src="./image/Naon.mp4" type="video/mp4">
 </video>
 <div class="auth-overlay"></div>
@@ -28,7 +54,6 @@
 
     <section class="auth-card">
 
-        <!-- نوار دو مرحله‌ای: داخل کادر، بالای آیکون -->
         <ol class="reg-steps" aria-label="مراحل ثبت‌نام">
             <li class="reg-step is-active" data-step-item="1">
                 <span class="reg-bar"><i></i></span>
@@ -36,7 +61,7 @@
             </li>
             <li class="reg-step" data-step-item="2">
                 <span class="reg-bar"><i></i></span>
-                <span class="reg-label"><b>۲</b> <em id="step2Label">اطلاعات تحصیلی</em></span>
+                <span class="reg-label"><b>۲</b> <em id="step2Label">اطلاعات تکمیلی</em></span>
             </li>
         </ol>
 
@@ -65,7 +90,6 @@
                     </label>
                 </div>
 
-                <!-- نام و نام خانوادگی: یک کادر -->
                 <div class="field">
                     <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>
                     <input type="text" id="fullName" placeholder="نام و نام خانوادگی" autocomplete="name">
@@ -188,7 +212,7 @@
 
                 <div class="btn-row">
                     <button type="button" class="auth-btn ghost" id="backBtn">قبلی</button>
-                    <button type="submit" class="auth-btn">
+                    <button type="submit" class="auth-btn is-locked" id="createBtn" disabled>
                         ساخت حساب کاربری
                         <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
                     </button>
@@ -202,6 +226,35 @@
     </section>
 
 </main>
+
+<script>
+/* قفل دکمه‌ی «ساخت حساب کاربری» تا زدن هر دو تیک (قوانین + مرا به خاطر بسپار) */
+(function () {
+    var form = document.getElementById("registerWizard");
+    var terms = document.getElementById("terms");
+    var remember = document.getElementById("remember");
+    var btn = document.getElementById("createBtn");
+
+    function ready() { return terms.checked && remember.checked; }
+
+    function sync() {
+        btn.disabled = !ready();
+        btn.classList.toggle("is-locked", !ready());
+    }
+
+    terms.addEventListener("change", sync);
+    remember.addEventListener("change", sync);
+    sync();
+
+    /* جلوی ثبت با کلید Enter وقتی هنوز تیک‌ها نخورده */
+    form.addEventListener("submit", function (e) {
+        if (!ready()) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+        }
+    }, true);
+})();
+</script>
 
 </body>
 </html>
