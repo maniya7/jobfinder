@@ -24,3 +24,15 @@ media/
 # Backup files
 requirements-backup.txt
 jobfinder/
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test and cache
+.pytest_cache/
+.coverage
+htmlcov/

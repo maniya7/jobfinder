@@ -1,3 +1,4 @@
+from django.db import transaction
 from rest_framework import serializers
 
 from accounts.choices import EDUCATION_CHOICES, PROVINCE_CHOICES
@@ -36,26 +37,25 @@ class ResumeSerializer(serializers.ModelSerializer):
         ]
         read_only_fields = ["id", "created_at"]
 
-        def validate(self, attrs):
-         is_default = attrs.get("is_default", False)
-         is_active = attrs.get(
-            "is_active",
-            getattr(self.instance, "is_active", True)
-        )
+    def validate(self, attrs):
+     is_default = attrs.get("is_default", False)
+     is_active = attrs.get(
+        "is_active",
+        getattr(self.instance, "is_active", True)
+     )
 
-         if is_default and not is_active:
-             raise serializers.ValidationError({
-                "is_default": "رزومه غیرفعال نمی‌تواند رزومه پیش‌فرض باشد."
-            })
+     if is_default and not is_active:
+        raise serializers.ValidationError({
+            "is_default": "رزومه غیرفعال نمی‌تواند رزومه پیش‌فرض باشد."
+        })
 
-         return attrs
-
+     return attrs
+    @transaction.atomic
     def update(self, instance, validated_data):
         is_default = validated_data.get(
             "is_default",
             instance.is_default
         )
-
         is_active = validated_data.get(
             "is_active",
             instance.is_active
@@ -63,7 +63,6 @@ class ResumeSerializer(serializers.ModelSerializer):
 
         if not is_active:
             validated_data["is_default"] = False
-
         elif is_default:
             Resume.objects.filter(
                 candidate=instance.candidate
@@ -72,6 +71,8 @@ class ResumeSerializer(serializers.ModelSerializer):
             ).update(is_default=False)
 
         return super().update(instance, validated_data)
+
+    @transaction.atomic
     def create(self, validated_data):
         candidate = self.context["request"].user.candidate
 
@@ -84,6 +85,7 @@ class ResumeSerializer(serializers.ModelSerializer):
             candidate=candidate,
             **validated_data
         )
+
 
 class ExperienceSerializer(serializers.ModelSerializer):
 
@@ -120,6 +122,7 @@ class ExperienceSerializer(serializers.ModelSerializer):
 
         return attrs
 
+
 class EducationSerializer(serializers.ModelSerializer):
 
     class Meta:
@@ -144,6 +147,7 @@ class EducationSerializer(serializers.ModelSerializer):
             })
 
         return attrs
+
 
 class CandidateSkillSerializer(serializers.ModelSerializer):
 
@@ -178,34 +182,72 @@ class CandidateSkillSerializer(serializers.ModelSerializer):
 
         return attrs
 
+
 class CandidateProfileSerializer(AccountInfoMixin, serializers.ModelSerializer):
     name = serializers.CharField(
-    source="contact_name",
-    max_length=150,
-    required=False,
-    write_only=True
-)
+        source="contact_name",
+        max_length=150,
+        required=False,
+        write_only=True
+    )
+
     gender = serializers.ChoiceField(
         choices=[("female", "female"), ("male", "male")],
         required=False,
         allow_blank=True,
     )
-    city = serializers.ChoiceField(source="location", choices=PROVINCE_CHOICES, required=False)
-    major = serializers.CharField(source="field_of_study", max_length=100, required=False)
-    degree = serializers.ChoiceField(source="education_level", choices=EDUCATION_CHOICES, required=False)
-    photo = serializers.URLField(source="photo_url", max_length=500, required=False, allow_blank=True)
+
+    city = serializers.ChoiceField(
+        source="location",
+        choices=PROVINCE_CHOICES,
+        required=False
+    )
+
+    major = serializers.CharField(
+        source="field_of_study",
+        max_length=100,
+        required=False
+    )
+
+    degree = serializers.ChoiceField(
+        source="education_level",
+        choices=EDUCATION_CHOICES,
+        required=False
+    )
+
+    photo = serializers.URLField(
+        source="photo_url",
+        max_length=500,
+        required=False,
+        allow_blank=True
+    )
+
     profile_completed = serializers.SerializerMethodField()
 
     class Meta:
         model = Candidate
-        fields = ["name", "gender", "city", "major", "degree", "photo", "profile_completed"]
+        fields = [
+            "name",
+            "gender",
+            "city",
+            "major",
+            "degree",
+            "photo",
+            "profile_completed"
+        ]
 
     def get_profile_completed(self, obj):
-        return bool(obj.education_level and obj.field_of_study and obj.location)
+        return bool(
+            obj.education_level
+            and obj.field_of_study
+            and obj.location
+        )
 
     def update(self, instance, validated_data):
         name = validated_data.pop("contact_name", None)
         instance = super().update(instance, validated_data)
+
         if name:
             save_contact_name(self.context["request"].user, name)
+
         return instance

@@ -1,14 +1,15 @@
-
-from datetime import timedelta
 from decimal import Decimal, InvalidOperation
 
 from django.db.models import Q
 from django.utils import timezone
 from django.shortcuts import get_object_or_404
+from django.http import FileResponse
+from rest_framework.exceptions import ValidationError
 
 from rest_framework import generics
 from rest_framework.views import APIView
 from rest_framework.response import Response
+from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import (
     AllowAny,
     IsAuthenticated,
@@ -33,7 +34,6 @@ from .serializers import (
     SkillSerializer,
     JobStatusSerializer,
 )
-from django.http import FileResponse
 
 
 class DeactivateOldJobsAPIView(APIView):
@@ -57,6 +57,7 @@ class DeactivateOldJobsAPIView(APIView):
         })
 
 
+
 class JobListAPIView(generics.ListAPIView):
     serializer_class = JobSerializer
     permission_classes = [AllowAny]
@@ -68,18 +69,14 @@ class JobListAPIView(generics.ListAPIView):
         ).select_related(
             "employer",
             "employer__company"
-        )
-
-        # حذف آگهی‌های منقضی‌شده
-        queryset = queryset.filter(
+        ).filter(
             Q(deadline__isnull=True) |
             Q(deadline__gt=timezone.now().date())
         )
 
         params = self.request.query_params
 
-        # جست‌وجو
-        search = params.get("q")
+        search = params.get("q", "").strip()
         if search:
             queryset = queryset.filter(
                 Q(title__icontains=search) |
@@ -89,73 +86,144 @@ class JobListAPIView(generics.ListAPIView):
                 Q(employer__company__brand_name__icontains=search)
             )
 
-        # نوع همکاری
-        employment = (
-            params.get("employment_type")
-            or params.get("employment")
-        )
+        employment = params.get("employment_type") or params.get("employment")
+        employment_map = {
+            "fullday": "full_time",
+            "flexible": "part_time",
+            "shift": "contract",
+            "distant": "remote",
+        }
+
         if employment:
-            queryset = queryset.filter(
-                employment_type=employment
-            )
+            employment = employment_map.get(employment.lower(), employment)
+            queryset = queryset.filter(employment_type=employment)
 
-        # دسته‌بندی شغلی
         category = params.get("category")
-        if category:
-            queryset = queryset.filter(
-                category__iexact=category
-            )
+        if category and category.lower() != "all":
+            queryset = queryset.filter(category__iexact=category)
 
-        # برنامه کاری
-        work_schedule = params.get("work_schedule")
-        if work_schedule:
-            queryset = queryset.filter(
-                work_schedule__iexact=work_schedule
-            )
+        schedule = params.get("work_schedule") or params.get("schedule")
+        schedule_map = {
+            "fulltime": "تمام وقت",
+            "parttime": "پاره وقت",
+            "internship": "کارآموزی",
+            "project": "پروژه‌ای",
+            "volunteer": "داوطلبانه",
+        }
 
-        # شیوه انجام کار
-        work_style = params.get("work_style")
-        if work_style:
-            queryset = queryset.filter(
-                work_style__iexact=work_style
-            )
+        if schedule:
+            schedule = schedule_map.get(schedule.lower(), schedule)
+            queryset = queryset.filter(work_schedule__iexact=schedule)
 
-        # حداقل حقوق
-        min_salary = params.get("min_salary")
-        if min_salary:
+        style = params.get("work_style") or params.get("style")
+        style_map = {
+            "office": "حضوری",
+            "remote": "دورکاری",
+            "hybrid": "ترکیبی",
+        }
+
+        if style:
+            style = style_map.get(style.lower(), style)
+            queryset = queryset.filter(work_style__iexact=style)
+
+        min_salary = params.get("salary_min") or params.get("min_salary")
+        max_salary = params.get("salary_max") or params.get("max_salary")
+
+        if min_salary is not None:
             try:
-                queryset = queryset.filter(
-                    salary_max__gte=Decimal(min_salary)
-                )
+                min_salary = Decimal(min_salary)
+                if min_salary < 0:
+                    raise ValueError
             except (InvalidOperation, ValueError):
-                pass
+                raise ValidationError({
+                    "salary_min": "حداقل حقوق معتبر نیست."
+                })
 
-        # حداکثر حقوق
-        max_salary = params.get("max_salary")
-        if max_salary:
+        if max_salary is not None:
             try:
-                queryset = queryset.filter(
-                    salary_min__lte=Decimal(max_salary)
-                )
+                max_salary = Decimal(max_salary)
+                if max_salary < 0:
+                    raise ValueError
             except (InvalidOperation, ValueError):
-                pass
+                raise ValidationError({
+                    "salary_max": "حداکثر حقوق معتبر نیست."
+                })
 
-        # شهر
+        if (
+            min_salary is not None
+            and max_salary is not None
+            and min_salary > max_salary
+        ):
+            raise ValidationError({
+                "salary": "حداقل حقوق نمی‌تواند بیشتر از حداکثر حقوق باشد."
+            })
+
+        if min_salary is not None:
+            queryset = queryset.filter(salary_max__gte=min_salary)
+
+        if max_salary is not None:
+            queryset = queryset.filter(salary_min__lte=max_salary)
+
+        experience = (
+            params.get("experience_required")
+            or params.get("experience")
+        )
+
+        if experience is not None:
+            try:
+                experience = int(experience)
+                if experience < 0:
+                    raise ValueError
+            except (TypeError, ValueError):
+                raise ValidationError({
+                    "experience_required": "سابقه کاری معتبر نیست."
+                })
+
+            queryset = queryset.filter(
+                experience_required__gte=experience
+            )
+
         city = params.get("city")
-        if city:
-            queryset = queryset.filter(
-                location__icontains=city
-            )
+        city_map = {
+            "tehran": "تهران",
+            "qazvin": "قزوین",
+            "karaj": "کرج",
+            "isfahan": "اصفهان",
+        }
 
-        return queryset.order_by("-created_at")
+        if city and city.lower() != "all":
+            if city.lower() == "remote":
+                queryset = queryset.filter(work_style__iexact="دورکاری")
+            else:
+                city = city_map.get(city.lower(), city)
+                queryset = queryset.filter(location__icontains=city)
 
+        # مرتب‌سازی
+        ordering = params.get("ordering", "newest").strip().lower()
+
+        ordering_map = {
+            "newest": "-created_at",
+            "oldest": "created_at",
+            "created_at": "created_at",
+            "-created_at": "-created_at",
+            "salary_asc": "salary_min",
+            "salary_desc": "-salary_max",
+        }
+
+        queryset = queryset.order_by(
+            ordering_map.get(ordering, "-created_at")
+        )
+
+        return queryset
 
 class JobCreateAPIView(generics.CreateAPIView):
     serializer_class = JobCreateSerializer
     permission_classes = [IsAuthenticated, IsEmployerAccount]
 
     def perform_create(self, serializer):
-        serializer.save(employer=self.request.user.employer)
+        serializer.save(
+            employer=self.request.user.employer
+        )
 
 
 class JobApplicationCreateAPIView(generics.CreateAPIView):
@@ -163,7 +231,9 @@ class JobApplicationCreateAPIView(generics.CreateAPIView):
     permission_classes = [IsAuthenticated, IsCandidateAccount]
 
     def perform_create(self, serializer):
-        serializer.save(candidate=self.request.user.candidate)
+        serializer.save(
+            candidate=self.request.user.candidate
+        )
 
 
 class EmployerJobApplicationsAPIView(generics.ListAPIView):
@@ -196,6 +266,9 @@ class EmployerJobListAPIView(generics.ListAPIView):
     def get_queryset(self):
         return Job.objects.filter(
             employer=self.request.user.employer
+        ).select_related(
+            "employer",
+            "employer__company"
         ).order_by("-created_at")
 
 
@@ -227,6 +300,9 @@ class JobDetailAPIView(generics.RetrieveAPIView):
         return Job.objects.filter(
             is_active=True,
             status="active"
+        ).select_related(
+            "employer",
+            "employer__company"
         ).filter(
             Q(deadline__isnull=True) |
             Q(deadline__gt=timezone.now().date())
@@ -244,13 +320,14 @@ class EmployerJobSkillListCreateAPIView(generics.ListCreateAPIView):
         ).select_related("skill")
 
     def perform_create(self, serializer):
-     job = get_object_or_404(
-        Job,
-        pk=self.kwargs["job_id"],
-        employer=self.request.user.employer
-    )
+        job = get_object_or_404(
+            Job,
+            pk=self.kwargs["job_id"],
+            employer=self.request.user.employer
+        )
 
-     serializer.save(job=job)
+        serializer.save(job=job)
+
 
 class EmployerJobSkillDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
     serializer_class = JobSkillSerializer
@@ -283,6 +360,7 @@ class SkillListAPIView(generics.ListAPIView):
         queryset = Skill.objects.all().order_by("name")
 
         search = self.request.query_params.get("q")
+
         if search:
             queryset = queryset.filter(
                 Q(name__icontains=search) |
@@ -345,12 +423,12 @@ class CandidateCancelApplicationAPIView(generics.DestroyAPIView):
 
     def perform_destroy(self, instance):
         if instance.status != "pending":
-            from rest_framework.exceptions import ValidationError
             raise ValidationError({
                 "detail": "فقط درخواست‌های در انتظار بررسی قابل لغو هستند."
             })
 
         instance.delete()
+
 
 class CandidateApplicationDetailAPIView(generics.RetrieveAPIView):
     serializer_class = CandidateJobApplicationSerializer
@@ -363,6 +441,8 @@ class CandidateApplicationDetailAPIView(generics.RetrieveAPIView):
             "job",
             "resume"
         )
+
+
 class EmployerApplicationDetailAPIView(generics.RetrieveAPIView):
     serializer_class = EmployerJobApplicationSerializer
     permission_classes = [IsAuthenticated, IsEmployerAccount]

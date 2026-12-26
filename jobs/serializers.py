@@ -1,10 +1,57 @@
 from rest_framework import serializers
-from .models import Job, JobApplication, JobSkill, Skill
 from django.utils import timezone
+
 from candidates.models import Resume
+
+from .models import Job, JobApplication, JobSkill, Skill
 
 
 class JobSerializer(serializers.ModelSerializer):
+    company = serializers.CharField(
+        source="employer.company.name",
+        read_only=True,
+        allow_null=True
+    )
+
+    company_name = serializers.CharField(
+        source="employer.company.name",
+        read_only=True,
+        allow_null=True
+    )
+
+    company_brand = serializers.CharField(
+        source="employer.company.brand_name",
+        read_only=True,
+        allow_null=True
+    )
+
+    company_logo = serializers.SerializerMethodField()
+
+    city = serializers.CharField(
+        source="location",
+        read_only=True,
+        allow_null=True
+    )
+
+    type = serializers.CharField(
+        source="employment_type",
+        read_only=True,
+        allow_null=True
+    )
+
+    def get_company_logo(self, obj):
+        company = obj.employer.company
+
+        if company.logo:
+            logo_url = company.logo.url
+            request = self.context.get("request")
+
+            if request is not None:
+                return request.build_absolute_uri(logo_url)
+
+            return logo_url
+
+        return company.logo_url or None
 
     class Meta:
         model = Job
@@ -15,12 +62,10 @@ class JobSerializer(serializers.ModelSerializer):
             "created_at",
         ]
 
+
 class JobCreateSerializer(serializers.ModelSerializer):
 
     def validate(self, attrs):
-        from django.utils import timezone
-        from rest_framework import serializers
-
         min_salary = attrs.get(
             "salary_min",
             getattr(self.instance, "salary_min", None)
@@ -31,7 +76,6 @@ class JobCreateSerializer(serializers.ModelSerializer):
             getattr(self.instance, "salary_max", None)
         )
 
-        # بررسی منفی نبودن حقوق
         if min_salary is not None and min_salary < 0:
             raise serializers.ValidationError({
                 "salary_min": "حقوق نمی‌تواند منفی باشد."
@@ -42,7 +86,6 @@ class JobCreateSerializer(serializers.ModelSerializer):
                 "salary_max": "حقوق نمی‌تواند منفی باشد."
             })
 
-        # بررسی ترتیب حقوق
         if (
             min_salary is not None
             and max_salary is not None
@@ -52,7 +95,6 @@ class JobCreateSerializer(serializers.ModelSerializer):
                 "salary_max": "حداکثر حقوق نمی‌تواند کمتر از حداقل حقوق باشد."
             })
 
-        # بررسی سابقه کار
         experience = attrs.get(
             "experience_required",
             getattr(self.instance, "experience_required", None)
@@ -63,26 +105,27 @@ class JobCreateSerializer(serializers.ModelSerializer):
                 "experience_required": "سابقه کار نمی‌تواند منفی باشد."
             })
 
-        # بررسی تاریخ انقضا
         deadline = attrs.get(
             "deadline",
             getattr(self.instance, "deadline", None)
         )
 
         if (
-           deadline is not None
-           and (self.instance is None or "deadline" in attrs)
-           and deadline <= timezone.now().date()
-       ):
-          raise serializers.ValidationError({
-          "deadline": "تاریخ انقضای آگهی باید در آینده باشد."
-       })
+            deadline is not None
+            and (self.instance is None or "deadline" in attrs)
+            and deadline <= timezone.now().date()
+        ):
+            raise serializers.ValidationError({
+                "deadline": "تاریخ انقضای آگهی باید در آینده باشد."
+            })
+
         return attrs
 
     class Meta:
         model = Job
         exclude = ["id", "employer", "created_at"]
         read_only_fields = ["is_active", "status"]
+
 
 class JobStatusSerializer(serializers.ModelSerializer):
 
@@ -91,8 +134,6 @@ class JobStatusSerializer(serializers.ModelSerializer):
         fields = ["status"]
 
     def validate_status(self, value):
-        from django.utils import timezone
-
         if value not in ["draft", "active", "closed"]:
             raise serializers.ValidationError(
                 "وضعیت انتخاب‌شده معتبر نیست."
@@ -115,7 +156,6 @@ class JobStatusSerializer(serializers.ModelSerializer):
         )
 
         instance.is_active = instance.status == "active"
-
         instance.save()
 
         return instance
@@ -136,8 +176,6 @@ class JobApplicationSerializer(serializers.ModelSerializer):
         read_only_fields = ["id", "status", "applied_at"]
 
     def validate(self, attrs):
-        from django.utils import timezone
-
         candidate = self.context["request"].user.candidate
 
         job = attrs.get(
@@ -155,7 +193,6 @@ class JobApplicationSerializer(serializers.ModelSerializer):
             getattr(self.instance, "resume", None)
         )
 
-        # انتخاب رزومه پیش‌فرض
         if resume is None and self.instance is None:
             resume = Resume.objects.filter(
                 candidate=candidate,
@@ -166,19 +203,16 @@ class JobApplicationSerializer(serializers.ModelSerializer):
             if resume:
                 attrs["resume"] = resume
 
-        # بررسی فعال بودن آگهی
         if not job.is_active or job.status != "active":
             raise serializers.ValidationError({
                 "job": "این آگهی در حال حاضر فعال نیست."
             })
 
-        # بررسی انقضای آگهی
         if job.deadline and job.deadline <= timezone.now().date():
             raise serializers.ValidationError({
                 "job": "مهلت ارسال درخواست برای این آگهی تمام شده است."
             })
 
-        # بررسی مالکیت رزومه
         if resume:
             if resume.candidate != candidate:
                 raise serializers.ValidationError({
@@ -190,7 +224,6 @@ class JobApplicationSerializer(serializers.ModelSerializer):
                     "resume": "این رزومه غیرفعال است."
                 })
 
-        # جلوگیری از درخواست تکراری
         existing = JobApplication.objects.filter(
             candidate=candidate,
             job=job
@@ -205,6 +238,8 @@ class JobApplicationSerializer(serializers.ModelSerializer):
             })
 
         return attrs
+
+
 class EmployerJobApplicationSerializer(serializers.ModelSerializer):
     candidate_name = serializers.CharField(
         source="candidate.user.profile.full_name",
@@ -238,12 +273,14 @@ class EmployerJobApplicationSerializer(serializers.ModelSerializer):
     def get_resume_title(self, obj):
         if obj.resume:
             return obj.resume.title
+
         return None
 
     def get_resume_file_available(self, obj):
         return bool(
             obj.resume and obj.resume.file
         )
+
 
 class JobApplicationStatusSerializer(serializers.ModelSerializer):
 
@@ -264,6 +301,7 @@ class JobApplicationStatusSerializer(serializers.ModelSerializer):
             )
 
         return value
+
 
 class JobSkillSerializer(serializers.ModelSerializer):
     skill_name = serializers.CharField(
@@ -292,8 +330,10 @@ class JobSkillSerializer(serializers.ModelSerializer):
 
         if job is None:
             view = self.context.get("view")
+
             if view:
                 job_id = view.kwargs.get("job_id")
+
                 if job_id:
                     job = Job.objects.filter(pk=job_id).first()
 
@@ -331,7 +371,9 @@ class CandidateJobApplicationSerializer(serializers.ModelSerializer):
         ]
         read_only_fields = fields
 
+
 class SkillSerializer(serializers.ModelSerializer):
+
     class Meta:
         model = Skill
         fields = ["id", "name", "category", "description"]
