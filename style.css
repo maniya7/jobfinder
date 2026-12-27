@@ -10207,7 +10207,7 @@ body.career-page {
         max-height: 760px;
         padding: 110px 0 40px;
         border-radius: 0 0 24px 24px;
-        background: url("./image/hero.png") 75% center / cover no-repeat, #faf6ee;
+        background: url("./image/") 75% center / cover no-repeat, #faf6ee;
     }
 
     .hero-video {
@@ -11587,7 +11587,7 @@ body { background: var(--bg); }
     width: 38px;
     height: 38px;
     margin-left: 3px;
-    background: url("favicon.svg") center / contain no-repeat;
+    background: url("image/favicon.svg") center / contain no-repeat;
 }
 
 .resume-footer {

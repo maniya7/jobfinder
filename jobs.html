@@ -6,9 +6,7 @@
     <title>مشاغل | JobFinder</title>
 
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="jobs.css">
     <script src="script.js" defer></script>
-    <script src="menu.js" defer></script>
 <!-- آیکون تب مرورگر -->
 <link rel="icon" href="./image/fanava_.webp" sizes="any">
 <link rel="icon" type="image/svg+xml" href="./image/favicon.svg">
@@ -143,6 +141,22 @@
                 <label class="jb-check"><input type="checkbox" name="style" value="office"> حضوری</label>
                 <label class="jb-check"><input type="checkbox" name="style" value="hybrid"> ترکیبی</label>
                 <label class="jb-check"><input type="checkbox" name="style" value="remote"> دورکاری</label>
+            </div>
+
+            <div class="jb-group is-open">
+                <h3>حقوق (میلیون تومان)</h3>
+                <label class="jb-check">حداقل <input type="number" id="jbMin" min="0" placeholder="مثلاً ۱۰" style="width:90px;margin-right:8px"></label>
+                <label class="jb-check">حداکثر <input type="number" id="jbMax" min="0" placeholder="مثلاً ۵۰" style="width:90px;margin-right:8px"></label>
+            </div>
+
+            <div class="jb-group is-open">
+                <h3>مرتب‌سازی</h3>
+                <label class="jb-check"><select id="jbOrder">
+                    <option value="newest">جدیدترین</option>
+                    <option value="oldest">قدیمی‌ترین</option>
+                    <option value="salary_asc">حقوق: کم به زیاد</option>
+                    <option value="salary_desc">حقوق: زیاد به کم</option>
+                </select></label>
             </div>
 
           </form>
