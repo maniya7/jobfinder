@@ -123,8 +123,23 @@ class JobCreateSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Job
-        exclude = ["id", "employer", "created_at"]
-        read_only_fields = ["is_active", "status"]
+        fields = [
+            "id",
+            "title",
+            "description",
+            "employment_type",
+            "category",
+            "work_schedule",
+            "work_style",
+            "salary_min",
+            "salary_max",
+            "location",
+            "experience_required",
+            "deadline",
+            "is_active",
+            "status",
+        ]
+        read_only_fields = ["id", "is_active", "status"]
 
 
 class JobStatusSerializer(serializers.ModelSerializer):

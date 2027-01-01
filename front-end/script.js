@@ -167,7 +167,7 @@ document.querySelectorAll(
 })();
 
 
-/* ===== ۴) صفحه مشاغل: فیلتر، جستجو، شهر، نمای لیستی (قلب در بخش پایین فایل مدیریت می‌شود) ===== */
+/* ===== ۴) صفحه مشاغل: فیلتر، جستجو، شهر، نمای لیستی (داده واقعی از بک‌اند) ===== */
 (function () {
     const form = document.getElementById("jbFilters");
     if (!form) return;
@@ -176,71 +176,75 @@ document.querySelectorAll(
     const minInput = document.getElementById("jbMin");
     const maxInput = document.getElementById("jbMax");
     const citySelect = document.getElementById("jobCity");
-    const count = document.getElementById("jbCount");
-    const empty = document.getElementById("jbEmpty");
+    const orderSelect = document.getElementById("jbOrder");
     const grid = document.querySelector(".jb-grid");
-    const cards = [...document.querySelectorAll(".jb-card")];
 
-    // یکسان‌سازی حروف فارسی/عربی و نیم‌فاصله برای جستجو
-    const norm = (text) =>
-        text.toLowerCase().replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/\u200c/g, "").trim();
+    // کارت‌های نمونه را کنار می‌گذاریم؛ فقط آگهی‌های واقعی از /api/jobs/list/ نمایش داده می‌شوند
+    if (grid) grid.querySelectorAll(".jb-card").forEach((card) => card.remove());
 
     const checked = (name) =>
         [...form.querySelectorAll(`input[name="${name}"]:checked`)].map((i) => i.value);
 
-    // شهر کارت از همان خط «📍 شهر» خوانده می‌شود؛ «دورکاری» کارت‌های دورکار را پیدا می‌کند
-    function matchCity(card, city, label) {
-        if (city === "all") return true;
-        if (city === "remote") return card.dataset.style === "remote";
+    // بک‌اند برای هر فیلتر یک مقدار می‌پذیرد؛ اولین گزینه‌ی تیک‌خورده ارسال می‌شود
+    const first = (name) => checked(name)[0] || "";
 
-        const pin = card.querySelector(".pin");
-        return pin ? norm(pin.textContent) === label : false;
-    }
+    function collect(page) {
+        const params = new URLSearchParams();
+        const word = (query?.value || "").trim();
+        if (word) params.set("q", word);
 
-    function apply() {
-        const groups = ["category", "schedule", "employment", "style"].map((name) => [name, checked(name)]);
-
-        const min = Number(minInput?.value) || 0;
-        const max = Number(maxInput?.value) || Infinity;
-        const word = norm(query?.value || "");
         const city = citySelect ? citySelect.value : "all";
-        const cityLabel = citySelect ? norm(citySelect.options[citySelect.selectedIndex].text) : "";
+        if (city && city !== "all") params.set("city", city);
 
-        let shown = 0;
+        [["category", "category"], ["schedule", "work_schedule"], ["employment", "employment"], ["style", "work_style"]]
+            .forEach(([inputName, apiName]) => {
+                const value = first(inputName);
+                if (value) params.set(apiName, value);
+            });
 
-        cards.forEach((card) => {
-            const salary = Number(card.dataset.salary);
+        // فیلدهای حقوق صفحه به میلیون تومان است؛ بک‌اند به تومان مقایسه می‌کند
+        if (minInput?.value !== "" && minInput?.value != null) {
+            const min = Number(minInput.value);
+            if (Number.isFinite(min) && min >= 0) params.set("salary_min", String(min * 1000000));
+        }
+        if (maxInput?.value !== "" && maxInput?.value != null) {
+            const max = Number(maxInput.value);
+            if (Number.isFinite(max) && max >= 0) params.set("salary_max", String(max * 1000000));
+        }
 
-            const ok =
-                groups.every(([group, values]) => !values.length || values.includes(card.dataset[group])) &&
-                salary >= min && salary <= max &&
-                matchCity(card, city, cityLabel) &&
-                (!word || norm(card.querySelector(".jb-role").textContent).includes(word));
-
-            card.hidden = !ok;
-            if (ok) shown++;
-        });
-
-        if (count) count.textContent = shown ? `${shown.toLocaleString("fa-IR")} شغل پیدا شد` : "شغلی پیدا نشد";
-        if (empty) empty.hidden = shown !== 0;
+        if (orderSelect?.value) params.set("ordering", orderSelect.value);
+        if (page && page > 1) params.set("page", String(page));
+        return params;
     }
 
-    form.addEventListener("input", apply);
-    if (query) query.addEventListener("input", apply);
-    if (citySelect) citySelect.addEventListener("change", apply);
+    let timer = null;
+    function reload(delay) {
+        clearTimeout(timer);
+        if (delay) timer = setTimeout(() => window.JFJobs?.load(1), delay);
+        else window.JFJobs?.load(1);
+    }
+
+    window.JFJobsFilters = { collect, reload };
+
+    form.addEventListener("input", () => reload(300));
+    form.addEventListener("change", () => reload(0));
+    if (query) query.addEventListener("input", () => reload(300));
+    if (citySelect) citySelect.addEventListener("change", () => reload(0));
+    if (orderSelect) orderSelect.addEventListener("change", () => reload(0));
 
     // دکمه‌ی جستجو و کلید Enter
-    document.getElementById("jbSearchBtn")?.addEventListener("click", apply);
-    query?.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); apply(); } });
+    document.getElementById("jbSearchBtn")?.addEventListener("click", () => reload(0));
+    query?.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); reload(0); } });
 
-    // دکمه‌ی بازنشانی: فیلترها + کلمه + شهر
+    // دکمه‌ی بازنشانی: فیلترها + کلمه + شهر + مرتب‌سازی
     form.addEventListener("reset", () => {
         if (query) query.value = "";
         if (citySelect) {
             citySelect.value = "all";
             citySelect.dispatchEvent(new Event("cs-sync"));
         }
-        setTimeout(apply);
+        if (orderSelect) orderSelect.value = "newest";
+        setTimeout(() => reload(0), 0);
     });
 
     // پر کردن فیلترها از لینکی که صفحه اصلی ساخته (?q=...&category=...&city=...&type=...)
@@ -307,14 +311,10 @@ document.querySelectorAll(
             document.querySelectorAll(".jb-view button").forEach((b) => b.classList.toggle("is-on", b === btn));
         })
     );
-
-    apply();
 })();
 
 /* =========================================================
-   auth.js — ثبت‌نام و ورود (register.html و login.html)
-   نسخه‌ی نمایشی: اطلاعات توی localStorage مرورگر می‌ماند.
-   برای سایت واقعی باید به سرور (بک‌اند) وصل شود.
+   JF API — ارتباط متمرکز با بک‌اند جنگو و احراز هویت JWT
    ========================================================= */
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -339,28 +339,376 @@ function normalizeId(raw) {
     return null;
 }
 
-/* رمز را قبل از ذخیره هش می‌کند (فقط برای نمایشی بودن؛ نه امنیت واقعی) */
-async function hashText(text) {
-    if (window.crypto && crypto.subtle) {
-        const buffer = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-        return [...new Uint8Array(buffer)].map((b) => b.toString(16).padStart(2, "0")).join("");
-    }
-    let h = 0;
-    for (const ch of text) h = (h * 31 + ch.charCodeAt(0)) | 0;
-    return "x" + h;
-}
+const JF_API_BASE = "http://127.0.0.1:8000";
+const JF_KEYS = {
+    access: "jf_access_token",
+    refresh: "jf_refresh_token",
+    session: "jf_session",
+    remember: "jf_remember",
+};
+const JF_LEGACY_USERS_KEY = "jf_users";
+const JF_PROFILES_KEY = "jf_profiles";
 
-const readUsers = () => {
-    try { return JSON.parse(localStorage.getItem("jf_users")) || []; }
-    catch { return []; }
+const JF_MESSAGES = {
+    network: "اتصال به سرور برقرار نشد. لطفاً مطمئن شوید سرور در حال اجراست و دوباره تلاش کنید.",
+    session: "نشست شما منقضی شده است. لطفاً دوباره وارد شوید.",
+    server: "خطا در سرور. لطفاً کمی بعد دوباره تلاش کنید.",
+    validation: "لطفاً اطلاعات وارد شده را بررسی کنید.",
+    generic: "درخواست با خطا مواجه شد. لطفاً دوباره تلاش کنید.",
+    forbidden: "اجازه انجام این عملیات را ندارید.",
+    notFound: "مورد درخواستی یافت نشد.",
+    credentials: "اطلاعات ورود نادرست است.",
 };
 
-const saveUsers = (users) => localStorage.setItem("jf_users", JSON.stringify(users));
+const JF_FIELD_LABELS = {
+    identifier: "ایمیل یا شماره موبایل",
+    email: "ایمیل",
+    mobile: "شماره موبایل",
+    pass: "رمز عبور",
+    password: "رمز عبور",
+    password_confirm: "تکرار رمز عبور",
+    name: "نام و نام خانوادگی",
+    terms: "پذیرش قوانین",
+    role: "نوع حساب",
+    education: "آخرین مقطع تحصیلی",
+    major: "رشته تحصیلی",
+    province: "استان",
+    organization: "نام مؤسسه یا سازمان",
+    brand: "نام برند",
+    activity: "زمینه فعالیت",
+    website: "آدرس وب‌سایت",
+    title: "عنوان آگهی",
+    description: "توضیحات آگهی",
+    employment_type: "نوع استخدام",
+    work_schedule: "برنامه کاری",
+    work_style: "سبک کار",
+    salary_min: "حداقل حقوق",
+    salary_max: "حداکثر حقوق",
+    location: "محل کار",
+    experience_required: "سابقه مورد نیاز",
+    deadline: "تاریخ انقضا",
+    job: "آگهی",
+    resume: "رزومه",
+    cover_letter: "متن معرفی",
+    status: "وضعیت",
+};
 
-function saveSession(user, remember) {
-    const session = JSON.stringify({ id: user.id, name: user.name, role: user.role });
-    (remember ? localStorage : sessionStorage).setItem("jf_session", session);
+const JF_PASSWORD_HINTS = [
+    [/too short/i, "رمز عبور خیلی کوتاه است (حداقل ۸ کاراکتر)."],
+    [/too common/i, "این رمز عبور خیلی رایج است؛ رمز پیچیده‌تری انتخاب کن."],
+    [/entirely numeric/i, "رمز عبور نباید فقط شامل اعداد باشد."],
+    [/too similar/i, "رمز عبور بیش از حد به اطلاعات حساب شما شبیه است."],
+];
+
+function jfApiError(message, kind, status, data) {
+    const error = new Error(message);
+    error.kind = kind;
+    error.status = status;
+    error.data = data;
+    return error;
 }
+
+/* فقط توکن و نشست نگهداری می‌شود؛ هیچ رمز یا هش رمزی در مرورگر ذخیره نمی‌شود */
+function jfClearAuth() {
+    [localStorage, sessionStorage].forEach((store) => {
+        [...Object.values(JF_KEYS), JF_LEGACY_USERS_KEY].forEach((key) => {
+            try { store.removeItem(key); } catch (e) {}
+        });
+    });
+}
+
+function jfTokenStore() {
+    const hasLocal =
+        localStorage.getItem(JF_KEYS.access) ||
+        localStorage.getItem(JF_KEYS.refresh) ||
+        localStorage.getItem(JF_KEYS.remember) === "1";
+    return hasLocal ? localStorage : sessionStorage;
+}
+
+function jfGetToken(kind) {
+    const key = kind === "refresh" ? JF_KEYS.refresh : JF_KEYS.access;
+    return jfTokenStore().getItem(key);
+}
+
+function jfSaveTokens(access, refresh, remember) {
+    const store = remember ? localStorage : sessionStorage;
+    [localStorage, sessionStorage].forEach((s) => {
+        try {
+            s.removeItem(JF_KEYS.access);
+            s.removeItem(JF_KEYS.refresh);
+            s.removeItem(JF_KEYS.remember);
+        } catch (e) {}
+    });
+    store.setItem(JF_KEYS.access, access);
+    if (refresh) store.setItem(JF_KEYS.refresh, refresh);
+    store.setItem(JF_KEYS.remember, remember ? "1" : "0");
+}
+
+function jfReadSession() {
+    try {
+        const raw = jfTokenStore().getItem(JF_KEYS.session);
+        return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+}
+
+function jfSaveSession(session, remember) {
+    (remember ? localStorage : sessionStorage).setItem(
+        JF_KEYS.session,
+        JSON.stringify(session)
+    );
+}
+
+function jfIsRemembered() {
+    return localStorage.getItem(JF_KEYS.remember) === "1" ||
+        (!sessionStorage.getItem(JF_KEYS.remember) && jfTokenStore() === localStorage);
+}
+
+function jfRoleFromAccountType(accountType) {
+    return accountType === "employer" ? "employer" : "seeker";
+}
+
+function jfSessionFromAuth(auth, me, extra) {
+    const accountType = (me && me.account_type) || (auth && auth.account_type);
+    const mobile = (me && me.phone_number) || (extra && extra.mobile) || (auth && auth.mobile) || "";
+    const email = (me && me.email) || (auth && auth.email) || (extra && extra.email) || "";
+    return {
+        id: mobile || email || String((auth && auth.id) || ""),
+        name: (me && me.full_name) || (auth && auth.full_name) || "",
+        role: jfRoleFromAccountType(accountType),
+        mobile,
+        email,
+    };
+}
+
+/* اطلاعات غیرحساس ثبت‌نام را برای پر کردن خودکار صفحه پروفایل نگه می‌دارد */
+function jfRememberSignupProfile(role, profile, session) {
+    const key = session.mobile || session.email || session.id;
+    if (!key) return;
+    let all = {};
+    try { all = JSON.parse(localStorage.getItem(JF_PROFILES_KEY) || "{}") || {}; }
+    catch (e) { all = {}; }
+
+    const mapped = role === "employer"
+        ? {
+              city: profile.province,
+              org: profile.organization,
+              brand: profile.brand,
+              activity: profile.activity,
+              website: profile.website
+          }
+        : { degree: profile.education, major: profile.major, city: profile.province };
+
+    all[key] = Object.assign({}, all[key], mapped);
+    try { localStorage.setItem(JF_PROFILES_KEY, JSON.stringify(all)); } catch (e) {}
+}
+
+function jfActivateAuth(auth, remember, signup) {
+    jfSaveTokens(auth.access, auth.refresh, remember);
+    const session = jfSessionFromAuth(auth, null, signup);
+    jfSaveSession(session, remember);
+    if (signup && signup.role && signup.profile) {
+        jfRememberSignupProfile(signup.role, signup.profile, session);
+    }
+    return session;
+}
+
+function jfPersianMessage(message, fallback) {
+    if (!message) return fallback;
+    if (/[\u0600-\u06FF]/.test(message)) return message;
+    const hint = JF_PASSWORD_HINTS.find(([pattern]) => pattern.test(message));
+    return hint ? hint[1] : fallback;
+}
+
+function jfFirstMessage(value) {
+    if (typeof value === "string") return value;
+    if (Array.isArray(value)) return value.find((x) => typeof x === "string" && x) || "";
+    if (value && typeof value === "object") {
+        for (const key of Object.keys(value)) {
+            const found = jfFirstMessage(value[key]);
+            if (found) return found;
+        }
+    }
+    return "";
+}
+
+function jfMessageFromErrors(data, fallback) {
+    if (!data || typeof data !== "object") return fallback;
+
+    const detail = jfFirstMessage(data.detail);
+    if (detail) return jfPersianMessage(detail, fallback);
+
+    const nonField = jfFirstMessage(data.non_field_errors);
+    if (nonField) return jfPersianMessage(nonField, fallback);
+
+    const parts = [];
+    const collect = (obj, parentKey) => {
+        if (Array.isArray(obj)) {
+            obj.forEach((item) => {
+                if (typeof item === "string" && item) {
+                    const label = JF_FIELD_LABELS[parentKey];
+                    const msg = jfPersianMessage(item, fallback);
+                    parts.push(label ? `${label}: ${msg}` : msg);
+                }
+            });
+            return;
+        }
+        if (!obj || typeof obj !== "object") return;
+        Object.keys(obj).forEach((key) => {
+            if (key === "detail" || key === "non_field_errors") return;
+            collect(obj[key], key);
+        });
+    };
+    collect(data, "");
+
+    return parts.length ? parts.slice(0, 3).join(" • ") : fallback;
+}
+
+function jfApplyFieldErrors(form, data, mapping) {
+    if (!data || typeof data !== "object") return;
+    Object.keys(mapping).forEach((key) => {
+        if (!data[key]) return;
+        const message = jfFirstMessage(data[key]);
+        if (message) setError(mapping[key], jfPersianMessage(message, ""));
+    });
+}
+
+async function jfParseResponse(response) {
+    try { return await response.json(); }
+    catch (e) { return {}; }
+}
+
+function jfAccessExpiringSoon(token) {
+    try {
+        const part = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+        const payload = JSON.parse(atob(part));
+        return !payload.exp || payload.exp * 1000 - Date.now() < 30000;
+    } catch (e) { return false; }
+}
+
+let jfRefreshPromise = null;
+
+async function jfRefreshTokens() {
+    if (jfRefreshPromise) return jfRefreshPromise;
+
+    const refresh = jfGetToken("refresh");
+    if (!refresh) throw jfApiError(JF_MESSAGES.session, "auth", 401);
+
+    jfRefreshPromise = (async () => {
+        let response;
+        try {
+            response = await fetch(`${JF_API_BASE}/api/accounts/token/refresh/`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                body: JSON.stringify({ refresh })
+            });
+            const data = await jfParseResponse(response);
+            if (!response.ok || !data.access) {
+                jfClearAuth();
+                throw jfApiError(JF_MESSAGES.session, "auth", response.status, data);
+            }
+            jfSaveTokens(data.access, refresh, jfIsRemembered());
+            return data.access;
+        } catch (err) {
+            if (err.kind === "network") throw jfApiError(JF_MESSAGES.network, "network", 0);
+            if (err.kind === "auth") throw err;
+            jfClearAuth();
+            throw jfApiError(JF_MESSAGES.session, "auth", response ? response.status : 401);
+        } finally {
+            jfRefreshPromise = null;
+        }
+    })();
+
+    return jfRefreshPromise;
+}
+
+async function jfApiRequest(path, options = {}) {
+    const { method = "GET", body = null, auth = true, retry = true } = options;
+    const headers = { "Accept": "application/json" };
+    if (body !== null) headers["Content-Type"] = "application/json";
+    if (auth) {
+        const access = jfGetToken("access");
+        if (access) headers["Authorization"] = `Bearer ${access}`;
+    }
+
+    let response;
+    try {
+        response = await fetch(JF_API_BASE + path, {
+            method,
+            headers,
+            body: body !== null ? JSON.stringify(body) : undefined
+        });
+    } catch (err) {
+        throw jfApiError(JF_MESSAGES.network, "network", 0);
+    }
+
+    const data = await jfParseResponse(response);
+
+    if (response.status === 401 && auth && retry && jfGetToken("refresh")) {
+        await jfRefreshTokens();
+        return jfApiRequest(path, { method, body, auth, retry: false });
+    }
+
+    if (response.ok) return data;
+
+    if (response.status === 401) {
+        if (auth && jfGetToken("access")) jfClearAuth();
+        throw jfApiError(
+            jfPersianMessage(data.detail, auth ? JF_MESSAGES.session : JF_MESSAGES.credentials),
+            auth ? "auth" : "credentials",
+            401,
+            data
+        );
+    }
+    if (response.status === 400 || response.status === 422) {
+        throw jfApiError(
+            jfMessageFromErrors(data, JF_MESSAGES.validation),
+            "validation",
+            response.status,
+            data
+        );
+    }
+    if (response.status === 403) {
+        throw jfApiError(jfPersianMessage(data.detail, JF_MESSAGES.forbidden), "forbidden", 403, data);
+    }
+    if (response.status === 404) throw jfApiError(JF_MESSAGES.notFound, "notFound", 404, data);
+    if (response.status >= 500) throw jfApiError(JF_MESSAGES.server, "server", response.status, data);
+    throw jfApiError(jfMessageFromErrors(data, JF_MESSAGES.generic), "error", response.status, data);
+}
+
+async function jfFetchMe() {
+    const me = await jfApiRequest("/api/accounts/me/", { auth: true });
+    const session = Object.assign({}, jfReadSession() || {}, {
+        id: me.phone_number || me.email || String(me.id || ""),
+        name: me.full_name || "",
+        mobile: me.phone_number || "",
+        email: me.email || "",
+        role: jfRoleFromAccountType(me.account_type)
+    });
+    jfSaveSession(session, jfIsRemembered());
+    return me;
+}
+
+async function jfSyncSession() {
+    const access = jfGetToken("access");
+    if (!access && !jfGetToken("refresh")) {
+        if (localStorage.getItem(JF_KEYS.session) || sessionStorage.getItem(JF_KEYS.session)) {
+            jfClearAuth();
+        }
+        return null;
+    }
+    try {
+        if (!access || jfAccessExpiringSoon(access)) await jfRefreshTokens();
+        return await jfFetchMe();
+    } catch (err) {
+        if (err.kind === "auth") {
+            jfClearAuth();
+            location.reload();
+        }
+        return null;
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => { jfSyncSession(); });
 
 /* خطای زیر هر فیلد */
 function setError(input, message) {
@@ -405,8 +753,7 @@ const goHome = () => setTimeout(() => (window.location.href = "index.html"), 110
 
 
 /* =========================================================
-   register.js — ثبت‌نام دو مرحله‌ای (کاملاً مستقل از auth.js)
-   فرمت ذخیره‌ی کاربر با login.html سازگار است (jf_users / jf_session)
+   register.js — ثبت‌نام دو مرحله‌ای (متصل به POST /api/accounts/register/)
    ========================================================= */
 (function () {
     const form = document.getElementById("registerWizard");
@@ -416,46 +763,6 @@ const goHome = () => setTimeout(() => (window.location.href = "index.html"), 110
     const $ = (selector, root = form) => root.querySelector(selector);
 
     /* ---------- ابزارها ---------- */
-    const fa2en = (text) =>
-        String(text)
-            .replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
-            .replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
-
-    function normalizeId(raw) {
-        const value = fa2en(raw).trim().replace(/[\s-]/g, "");
-
-        if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
-            return { type: "email", value: value.toLowerCase() };
-        }
-
-        let mobile = value.replace(/^(\+98|0098)/, "0");
-        if (/^9\d{9}$/.test(mobile)) mobile = "0" + mobile;
-        if (/^09\d{9}$/.test(mobile)) return { type: "mobile", value: mobile };
-
-        return null;
-    }
-
-    async function hashText(text) {
-        if (window.crypto && crypto.subtle) {
-            const buffer = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-            return [...new Uint8Array(buffer)].map((b) => b.toString(16).padStart(2, "0")).join("");
-        }
-        let h = 0;
-        for (const ch of text) h = (h * 31 + ch.charCodeAt(0)) | 0;
-        return "x" + h;
-    }
-
-    const readUsers = () => {
-        try { return JSON.parse(localStorage.getItem("jf_users")) || []; }
-        catch { return []; }
-    };
-    const saveUsers = (users) => localStorage.setItem("jf_users", JSON.stringify(users));
-
-    function saveSession(user, remember) {
-        const session = JSON.stringify({ id: user.id, name: user.name, role: user.role });
-        (remember ? localStorage : sessionStorage).setItem("jf_session", session);
-    }
-
     function setError(input, message) {
         const field = input.closest(".field");
         if (!field) return;
@@ -819,20 +1126,24 @@ const goHome = () => setTimeout(() => (window.location.href = "index.html"), 110
         const mobile = normalizeId(f.mobile.value).value;
         const email = normalizeId(f.email.value).value;
 
-        const users = readUsers();
-        if (users.some((u) => u.id === mobile || u.id === email)) {
-            return showMessage("این ایمیل یا شماره قبلاً ثبت شده. وارد حسابت شو.", "error");
-        }
-
         const button = $('button[type="submit"]');
+        const restoreButton = () => {
+            const unlocked = f.terms.checked && f.remember.checked;
+            button.disabled = !unlocked;
+            button.classList.toggle("is-locked", !unlocked);
+        };
+        if (button.disabled) return;
         button.disabled = true;
 
-        const base = {
+        const payload = {
             name: f.name.value.trim().replace(/\s+/g, " "),
             role: r,
             mobile,
             email,
-            pass: await hashText(f.pass.value),
+            password: f.pass.value,
+            password_confirm: f.confirm.value,
+            terms: f.terms.checked,
+            remember: f.remember.checked,
             profile:
                 r === "seeker"
                     ? { education: f.edu.value, major: f.major.value.trim(), province: f.sProvince.value }
@@ -840,18 +1151,37 @@ const goHome = () => setTimeout(() => (window.location.href = "index.html"), 110
                           province: f.eProvince.value,
                           organization: f.org.value.trim(),
                           brand: f.brand.value.trim(),
-                          activity: f.activity.value.trim(),
+                          activity: f.activity.value,
                           website: f.website.value.trim()
                       }
         };
 
-        // با هر دو (موبایل و ایمیل) می‌شود وارد شد
-        users.push({ ...base, id: mobile }, { ...base, id: email });
-        saveUsers(users);
-        saveSession({ ...base, id: mobile }, f.remember.checked);
+        try {
+            const auth = await jfApiRequest("/api/accounts/register/", {
+                method: "POST",
+                body: payload,
+                auth: false
+            });
+            jfActivateAuth(auth, f.remember.checked, payload);
+            try { await jfFetchMe(); } catch (e) {}
 
-        showMessage("حساب شما ساخته شد. در حال انتقال...", "ok");
-        setTimeout(() => (window.location.href = "index.html"), 1100);
+            showMessage("حساب شما ساخته شد. در حال انتقال...", "ok");
+            setTimeout(() => (window.location.href = "index.html"), 1100);
+        } catch (err) {
+            restoreButton();
+            if (err.kind === "validation") {
+                jfApplyFieldErrors(form, err.data, {
+                    name: f.name,
+                    mobile: f.mobile,
+                    email: f.email,
+                    pass: f.pass,
+                    password: f.pass,
+                    password_confirm: f.confirm,
+                    terms: f.terms
+                });
+            }
+            showMessage(err.message || "ثبت‌نام انجام نشد. لطفاً دوباره تلاش کنید.", "error");
+        }
     });
 
     // register.html?role=employer  →  گزینه‌ی کارفرما از قبل انتخاب شود
@@ -863,83 +1193,6 @@ const goHome = () => setTimeout(() => (window.location.href = "index.html"), 110
 
     syncRole();
 })();
-
-(function () {
-    const form = document.getElementById("registerForm");
-    if (!form) return;
-
-    const f = {
-        first: $("#firstName", form),
-        last: $("#lastName", form),
-        company: $("#companyName", form),
-        id: $("#identifier", form),
-        pass: $("#password", form),
-        confirm: $("#confirmPassword", form),
-        terms: $("#terms", form)
-    };
-
-    const companyField = $("#companyField", form);
-    const role = () => form.querySelector('input[name="role"]:checked').value;
-
-    // کارفرما: فیلد نام شرکت نشان داده می‌شود
-    form.querySelectorAll('input[name="role"]').forEach((radio) =>
-        radio.addEventListener("change", () => {
-            companyField.hidden = role() !== "employer";
-            setError(f.company, "");
-        })
-    );
-
-    watchInputs(form);
-    f.terms.addEventListener("change", () => setError(f.terms, ""));
-
-    form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        showMessage(form, "");
-
-        const errors = [];
-        const check = (input, message) => { setError(input, message); if (message) errors.push(input); };
-
-        check(f.first, f.first.value.trim().length < 2 ? "نام را وارد کن" : "");
-        check(f.last, f.last.value.trim().length < 2 ? "نام خانوادگی را وارد کن" : "");
-
-        if (role() === "employer") {
-            check(f.company, f.company.value.trim().length < 2 ? "نام شرکت را وارد کن" : "");
-        }
-
-        const id = normalizeId(f.id.value);
-        check(f.id, id ? "" : "ایمیل یا شماره موبایل معتبر وارد کن (مثلاً 09123456789)");
-
-        check(f.pass, f.pass.value.length < 8 ? "رمز عبور باید حداقل ۸ کاراکتر باشد" : "");
-        check(f.confirm, f.confirm.value !== f.pass.value || !f.confirm.value ? "تکرار رمز با رمز عبور یکی نیست" : "");
-        check(f.terms, f.terms.checked ? "" : "برای ادامه باید قوانین را بپذیری");
-
-        if (errors.length) return errors[0].focus();
-
-        const users = readUsers();
-        if (users.some((u) => u.id === id.value)) {
-            return showMessage(form, "این ایمیل یا شماره قبلاً ثبت شده. وارد حسابت شو.", "error");
-        }
-
-        const button = $(".auth-btn", form);
-        button.disabled = true;
-
-        const user = {
-            id: id.value,
-            name: `${f.first.value.trim()} ${f.last.value.trim()}`,
-            role: role(),
-            company: role() === "employer" ? f.company.value.trim() : "",
-            pass: await hashText(f.pass.value)
-        };
-
-        users.push(user);
-        saveUsers(users);
-        saveSession(user, true);
-
-        showMessage(form, "حساب شما ساخته شد. در حال انتقال...", "ok");
-        goHome();
-    });
-})();
-
 
 /* ===== ورود ===== */
 (function () {
@@ -964,616 +1217,238 @@ const goHome = () => setTimeout(() => (window.location.href = "index.html"), 110
         if (!passInput.value) return passInput.focus();
 
         const button = $(".auth-btn", form);
+        const restoreButton = () => {
+            button.disabled = !remember.checked;
+            button.classList.toggle("is-locked", !remember.checked);
+        };
+        if (button.disabled) return;
         button.disabled = true;
 
-        const hashed = await hashText(passInput.value);
-        const user = readUsers().find((u) => u.id === id.value && u.pass === hashed);
+        try {
+            const auth = await jfApiRequest("/api/accounts/login/", {
+                method: "POST",
+                body: {
+                    identifier: id.value,
+                    password: passInput.value,
+                    remember_me: remember.checked
+                },
+                auth: false
+            });
+            jfActivateAuth(auth, remember.checked, null);
+            try { await jfFetchMe(); } catch (err) {}
 
-        if (!user) {
-            button.disabled = false;
-            return showMessage(form, "ایمیل/شماره یا رمز عبور اشتباه است.", "error");
+            showMessage(form, "خوش آمدی! در حال انتقال...", "ok");
+            goHome();
+        } catch (err) {
+            restoreButton();
+            if (err.kind === "validation") {
+                jfApplyFieldErrors(form, err.data, {
+                    identifier: idInput,
+                    password: passInput
+                });
+            }
+            showMessage(form, err.message || "ورود انجام نشد. لطفاً دوباره تلاش کنید.", "error");
         }
-
-        saveSession(user, remember.checked);
-        showMessage(form, "خوش آمدی! در حال انتقال...", "ok");
-        goHome();
     });
 })();
 
 
 //////////////////////////////////////////////////////////////////
 (() => {
-    // اطلاعات نمونه فرصت‌های شغلی
-    const careerData = {
-        programming: [
-            {
-                id: 1,
-                title: "برنامه‌نویس فرانت‌اند",
-                company: "شرکت داده‌پردازان",
-                city: "تهران",
-                type: "remote",
-                salary: 35000000,
-                salaryLabel: "۳۰ تا ۴۰ میلیون تومان",
-                description: "ما به دنبال برنامه‌نویس فرانت‌اند مسلط به HTML، CSS و JavaScript هستیم.",
-                skills: "HTML، CSS، JavaScript، React"
-            },
-            {
-                id: 2,
-                title: "برنامه‌نویس بک‌اند",
-                company: "توسعه وب نوین",
-                city: "اصفهان",
-                type: "onsite",
-                salary: 45000000,
-                salaryLabel: "۴۰ تا ۵۰ میلیون تومان",
-                description: "توسعه و نگهداری سرویس‌های سمت سرور و طراحی API.",
-                skills: "Node.js، Python، SQL"
-            },
-            {
-                id: 3,
-                title: "طراح و توسعه‌دهنده وب",
-                company: "استودیو دیجیتال",
-                city: "تهران",
-                type: "hybrid",
-                salary: 28000000,
-                salaryLabel: "۲۵ تا ۳۰ میلیون تومان",
-                description: "طراحی و پیاده‌سازی وب‌سایت‌های مدرن و واکنش‌گرا.",
-                skills: "HTML، CSS، JavaScript"
-            }
-        ],
-
-        marketing: [
-            {
-                id: 4,
-                title: "کارشناس دیجیتال مارکتینگ",
-                company: "آژانس تبلیغاتی آوا",
-                city: "تهران",
-                type: "hybrid",
-                salary: 30000000,
-                salaryLabel: "۲۵ تا ۳۵ میلیون تومان",
-                description: "برنامه‌ریزی و اجرای کمپین‌های بازاریابی دیجیتال.",
-                skills: "SEO، Google Ads، تحلیل داده"
-            },
-            {
-                id: 5,
-                title: "کارشناس تولید محتوا",
-                company: "رسانه خلاق",
-                city: "شیراز",
-                type: "remote",
-                salary: 22000000,
-                salaryLabel: "۲۰ تا ۲۵ میلیون تومان",
-                description: "تولید محتوای متنی و مدیریت محتوای شبکه‌های اجتماعی.",
-                skills: "تولید محتوا، نویسندگی، شبکه اجتماعی"
-            },
-            {
-                id: 6,
-                title: "کارشناس فروش",
-                company: "گروه تجاری سپهر",
-                city: "تهران",
-                type: "onsite",
-                salary: 25000000,
-                salaryLabel: "۲۰ تا ۳۰ میلیون تومان",
-                description: "ارتباط با مشتریان و پیگیری فرایند فروش.",
-                skills: "فروش، مذاکره، ارتباط با مشتری"
-            }
-        ],
-
-        design: [
-            {
-                id: 7,
-                title: "طراح گرافیک",
-                company: "استودیو رنگین",
-                city: "تهران",
-                type: "hybrid",
-                salary: 28000000,
-                salaryLabel: "۲۵ تا ۳۰ میلیون تومان",
-                description: "طراحی پوستر، بنر و محتوای بصری برای برندها.",
-                skills: "Photoshop، Illustrator"
-            },
-            {
-                id: 8,
-                title: "طراح UI/UX",
-                company: "فناوری آرتا",
-                city: "اصفهان",
-                type: "remote",
-                salary: 40000000,
-                salaryLabel: "۳۵ تا ۴۵ میلیون تومان",
-                description: "طراحی تجربه کاربری و رابط کاربری محصولات دیجیتال.",
-                skills: "Figma، UI، UX"
-            },
-            {
-                id: 9,
-                title: "طراح رابط کاربری",
-                company: "وب‌سازان",
-                city: "تهران",
-                type: "onsite",
-                salary: 32000000,
-                salaryLabel: "۳۰ تا ۳۵ میلیون تومان",
-                description: "طراحی صفحات وب و همکاری با تیم توسعه.",
-                skills: "Figma، طراحی وب"
-            }
-        ],
-
-        finance: [
-            {
-                id: 10,
-                title: "حسابدار",
-                company: "شرکت بازرگانی پارس",
-                city: "تهران",
-                type: "onsite",
-                salary: 27000000,
-                salaryLabel: "۲۵ تا ۳۰ میلیون تومان",
-                description: "ثبت اسناد مالی و تهیه گزارش‌های حسابداری.",
-                skills: "Excel، حسابداری، نرم‌افزار مالی"
-            },
-            {
-                id: 11,
-                title: "کارشناس مالی",
-                company: "مجموعه اقتصادی آریا",
-                city: "مشهد",
-                type: "hybrid",
-                salary: 35000000,
-                salaryLabel: "۳۰ تا ۴۰ میلیون تومان",
-                description: "تحلیل اطلاعات مالی و تهیه گزارش‌های مدیریتی.",
-                skills: "Excel، تحلیل مالی"
-            },
-            {
-                id: 12,
-                title: "کمک حسابدار",
-                company: "شرکت تجارت نو",
-                city: "شیراز",
-                type: "onsite",
-                salary: 18000000,
-                salaryLabel: "۱۵ تا ۲۰ میلیون تومان",
-                description: "کمک در ثبت اسناد و انجام امور روزانه حسابداری.",
-                skills: "Excel، حسابداری"
-            }
-        ],
-
-        engineering: [
-            {
-                id: 13,
-                title: "مهندس برق",
-                company: "صنایع الکترونیک",
-                city: "تهران",
-                type: "onsite",
-                salary: 38000000,
-                salaryLabel: "۳۵ تا ۴۰ میلیون تومان",
-                description: "طراحی و نظارت بر سیستم‌های الکتریکی.",
-                skills: "مدارهای الکتریکی، AutoCAD"
-            },
-            {
-                id: 14,
-                title: "مهندس مکانیک",
-                company: "صنعت گستر",
-                city: "تبریز",
-                type: "onsite",
-                salary: 42000000,
-                salaryLabel: "۴۰ تا ۴۵ میلیون تومان",
-                description: "طراحی قطعات و بررسی فرایندهای تولید.",
-                skills: "SolidWorks، طراحی صنعتی"
-            },
-            {
-                id: 15,
-                title: "کارشناس کنترل کیفیت",
-                company: "تولیدی پیشرو",
-                city: "اصفهان",
-                type: "hybrid",
-                salary: 30000000,
-                salaryLabel: "۲۵ تا ۳۵ میلیون تومان",
-                description: "بررسی کیفیت محصولات و تهیه گزارش‌های کنترل کیفیت.",
-                skills: "کنترل کیفیت، استانداردها"
-            }
-        ],
-
-        management: [
-            {
-                id: 16,
-                title: "کارشناس منابع انسانی",
-                company: "گروه کسب‌وکار آتیه",
-                city: "تهران",
-                type: "onsite",
-                salary: 30000000,
-                salaryLabel: "۲۵ تا ۳۵ میلیون تومان",
-                description: "مدیریت فرایند جذب نیرو و امور منابع انسانی.",
-                skills: "منابع انسانی، مصاحبه، ارتباطات"
-            },
-            {
-                id: 17,
-                title: "مدیر پروژه",
-                company: "شرکت راهکار نو",
-                city: "تهران",
-                type: "hybrid",
-                salary: 50000000,
-                salaryLabel: "۴۵ تا ۵۵ میلیون تومان",
-                description: "برنامه‌ریزی و مدیریت پروژه‌های سازمانی.",
-                skills: "مدیریت پروژه، برنامه‌ریزی"
-            }
-        ],
-
-        economics: [
-            {
-                id: 18,
-                title: "تحلیلگر اقتصادی",
-                company: "مرکز مطالعات اقتصادی",
-                city: "تهران",
-                type: "hybrid",
-                salary: 40000000,
-                salaryLabel: "۳۵ تا ۴۵ میلیون تومان",
-                description: "تحلیل داده‌های اقتصادی و تهیه گزارش‌های تخصصی.",
-                skills: "اقتصاد، Excel، تحلیل داده"
-            },
-            {
-                id: 19,
-                title: "کارشناس تحقیقات بازار",
-                company: "گروه مشاوره بازار",
-                city: "مشهد",
-                type: "remote",
-                salary: 28000000,
-                salaryLabel: "۲۵ تا ۳۰ میلیون تومان",
-                description: "بررسی بازار و تحلیل رفتار مصرف‌کنندگان.",
-                skills: "تحقیقات بازار، تحلیل داده"
-            }
-        ],
-
-        architecture: [
-            {
-                id: 20,
-                title: "مهندس معمار",
-                company: "دفتر معماری طرح نو",
-                city: "تهران",
-                type: "onsite",
-                salary: 35000000,
-                salaryLabel: "۳۰ تا ۴۰ میلیون تومان",
-                description: "طراحی نقشه‌ها و ارائه طرح‌های معماری.",
-                skills: "AutoCAD، Revit، طراحی"
-            },
-            {
-                id: 21,
-                title: "طراح داخلی",
-                company: "استودیو فضا",
-                city: "اصفهان",
-                type: "hybrid",
-                salary: 30000000,
-                salaryLabel: "۲۵ تا ۳۵ میلیون تومان",
-                description: "طراحی دکوراسیون داخلی فضاهای مسکونی و تجاری.",
-                skills: "3D Max، AutoCAD"
-            }
-        ],
-
-        education: [
-            {
-                id: 22,
-                title: "مدرس زبان انگلیسی",
-                company: "آموزشگاه دانش",
-                city: "تهران",
-                type: "hybrid",
-                salary: 22000000,
-                salaryLabel: "۲۰ تا ۲۵ میلیون تومان",
-                description: "تدریس زبان انگلیسی به زبان‌آموزان.",
-                skills: "زبان انگلیسی، تدریس"
-            },
-            {
-                id: 23,
-                title: "کارشناس آموزش",
-                company: "موسسه آموزشی فردا",
-                city: "شیراز",
-                type: "onsite",
-                salary: 25000000,
-                salaryLabel: "۲۰ تا ۳۰ میلیون تومان",
-                description: "برنامه‌ریزی دوره‌های آموزشی و ارزیابی عملکرد.",
-                skills: "آموزش، برنامه‌ریزی"
-            }
-        ],
-
-        photography: [
-            {
-                id: 24,
-                title: "عکاس تبلیغاتی",
-                company: "استودیو تصویر",
-                city: "تهران",
-                type: "onsite",
-                salary: 30000000,
-                salaryLabel: "۲۵ تا ۳۵ میلیون تومان",
-                description: "عکاسی از محصولات و آماده‌سازی تصاویر تبلیغاتی.",
-                skills: "عکاسی، نورپردازی، Photoshop"
-            },
-            {
-                id: 25,
-                title: "تدوینگر ویدئو",
-                company: "رسانه تصویر نو",
-                city: "اصفهان",
-                type: "remote",
-                salary: 28000000,
-                salaryLabel: "۲۵ تا ۳۰ میلیون تومان",
-                description: "تدوین ویدئوهای تبلیغاتی و محتوای شبکه‌های اجتماعی.",
-                skills: "Premiere، After Effects"
-            }
-        ],
-
-        other: [
-            {
-                id: 26,
-                title: "کارشناس پشتیبانی",
-                company: "شرکت ارتباط نو",
-                city: "تهران",
-                type: "onsite",
-                salary: 20000000,
-                salaryLabel: "۱۸ تا ۲۲ میلیون تومان",
-                description: "پاسخ‌گویی به مشتریان و پیگیری درخواست‌های پشتیبانی.",
-                skills: "ارتباط با مشتری، حل مسئله"
-            },
-            {
-                id: 27,
-                title: "منشی و مسئول دفتر",
-                company: "مجموعه اداری پارس",
-                city: "مشهد",
-                type: "onsite",
-                salary: 18000000,
-                salaryLabel: "۱۵ تا ۲۰ میلیون تومان",
-                description: "انجام امور اداری و هماهنگی جلسات.",
-                skills: "Word، Excel، امور اداری"
-            }
-        ]
-    };
-
-    // عناصر صفحه
+    /* ???????? ????????? ????: ???????? ????? ?? /api/jobs/list/ ? ?????? ?? /api/jobs/detail/ */
     const page = document.querySelector('[data-page="career"]');
-
     if (!page) return;
 
     const category = page.dataset.category;
-    const jobsList = document.getElementById("jobs-list");
-    const searchInput = document.getElementById("job-search");
-    const searchButton = document.getElementById("search-btn");
-    const jobType = document.getElementById("job-type");
-    const salarySort = document.getElementById("salary-sort");
-    const resetButton = document.getElementById("reset-filters");
-    const jobCount = document.getElementById("job-count");
-    const emptyMessage = document.getElementById("empty-message");
+    const jobsList = document.getElementById('jobs-list');
+    const searchInput = document.getElementById('job-search');
+    const searchButton = document.getElementById('search-btn');
+    const jobType = document.getElementById('job-type');
+    const salarySort = document.getElementById('salary-sort');
+    const resetButton = document.getElementById('reset-filters');
+    const jobCount = document.getElementById('job-count');
+    const emptyMessage = document.getElementById('empty-message');
 
     if (!jobsList) return;
 
-    const jobs = careerData[category] || [];
-    const favorites = new Set(
-        JSON.parse(localStorage.getItem("careerFavorites") || "[]")
-    );
+    const esc = (s) => window.JFJobs
+        ? window.JFJobs.esc(s)
+        : String(s == null ? '' : s).replace(/[&<>"']/g, (c) =>
+            ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-    // ساخت پنجره جزئیات و درخواست شغل
-    const modal = document.createElement("div");
-    modal.className = "career-modal";
+    let favorites = new Set();
+    try { favorites = new Set(JSON.parse(localStorage.getItem('careerFavorites') || '[]')); } catch (e) {}
+    let jobs = [];
+
+    /* ????? ?????? ? ??????? ??? */
+    const modal = document.createElement('div');
+    modal.className = 'career-modal';
     modal.innerHTML = `
         <div class="career-modal-content">
-            <button class="career-modal-close" type="button">×</button>
+            <button class="career-modal-close" type="button">?</button>
             <div id="career-modal-body"></div>
         </div>
     `;
     document.body.appendChild(modal);
-
-    const modalBody = modal.querySelector("#career-modal-body");
+    const modalBody = modal.querySelector('#career-modal-body');
 
     function openModal(content) {
         modalBody.innerHTML = content;
-        modal.classList.add("active");
-        document.body.style.overflow = "hidden";
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
     }
-
     function closeModal() {
-        modal.classList.remove("active");
-        document.body.style.overflow = "";
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
     }
+    modal.querySelector('.career-modal-close').addEventListener('click', closeModal);
+    modal.addEventListener('click', (event) => { if (event.target === modal) closeModal(); });
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeModal(); });
 
-    modal.querySelector(".career-modal-close").addEventListener("click", closeModal);
-
-    modal.addEventListener("click", (event) => {
-        if (event.target === modal) closeModal();
-    });
-
-    document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") closeModal();
-    });
-
-    // نوع همکاری به فارسی
-    function getTypeName(type) {
-        const types = {
-            onsite: "حضوری",
-            remote: "دورکاری",
-            hybrid: "ترکیبی"
+    function fromApi(job) {
+        return {
+            id: job.id,
+            title: job.title || '',
+            company: job.company || job.company_name || '',
+            city: job.city || job.location || '',
+            type: job.work_style || '',
+            salaryLabel: window.JFJobs ? window.JFJobs.fmtSalary(job.salary_min, job.salary_max) : '',
+            description: job.description || ''
         };
-
-        return types[type] || type;
     }
 
-    // نمایش کارت‌های شغلی
     function renderJobs(list) {
-        jobsList.innerHTML = "";
-
-        if (jobCount) {
-            jobCount.textContent = `${list.length} فرصت شغلی پیدا شد`;
-        }
-
-        if (emptyMessage) {
-            emptyMessage.style.display = list.length ? "none" : "block";
-        }
+        jobsList.innerHTML = '';
+        if (jobCount) jobCount.textContent = (window.JFJobs ? window.JFJobs.toFa(list.length) : list.length) + ' ???? ???? ???? ??';
+        if (emptyMessage) emptyMessage.hidden = list.length > 0;
 
         if (!list.length) {
-            jobsList.innerHTML = `
-                <div class="career-no-result">
-                    <p>متأسفانه شغلی با این مشخصات پیدا نشد.</p>
-                </div>
-            `;
+            jobsList.innerHTML = '<div class="career-no-result"><p>???????? ???? ?? ??? ?????? ???? ???.</p></div>';
             return;
         }
 
         list.forEach((job) => {
             const isFavorite = favorites.has(job.id);
-
-            const card = document.createElement("article");
-            card.className = "career-job-card";
-
+            const card = document.createElement('article');
+            card.className = 'career-job-card';
             card.innerHTML = `
                 <div class="career-job-top">
                     <div class="career-company-icon">J</div>
-
-                    <button
-                        class="career-favorite ${isFavorite ? "active" : ""}"
-                        type="button"
-                        data-favorite="${job.id}"
-                        aria-label="افزودن به علاقه‌مندی‌ها"
-                    >
-                        ${isFavorite ? "♥" : "♡"}
+                    <button class="career-favorite ${isFavorite ? 'active' : ''}" type="button"
+                            data-favorite="${esc(job.id)}" aria-label="?????? ?? ?????????????">
+                        ${isFavorite ? '?' : '?'}
                     </button>
                 </div>
-
-                <h3>${job.title}</h3>
-                <p class="career-company">${job.company}</p>
-
+                <h3>${esc(job.title)}</h3>
+                <p class="career-company">${esc(job.company)}</p>
                 <div class="career-job-info">
-                    <span>📍 ${job.city}</span>
-                    <span>💼 ${getTypeName(job.type)}</span>
+                    <span>?? ${esc(job.city)}</span>
+                    <span>?? ${esc(job.type)}</span>
                 </div>
-
-                <p class="career-salary">
-                    حقوق: ${job.salaryLabel}
-                </p>
-
-                <button
-                    class="career-details-button"
-                    type="button"
-                    data-details="${job.id}"
-                >
-                    مشاهده جزئیات  
+                <p class="career-salary">????: ${esc(job.salaryLabel)}</p>
+                <button class="career-details-button" type="button" data-details="${esc(job.id)}">
+                    ?????? ??????
                 </button>
             `;
-
             jobsList.appendChild(card);
         });
     }
 
-    // جست‌وجو و فیلتر
-    function filterJobs() {
-        const searchText = searchInput
-            ? searchInput.value.trim().toLowerCase()
-            : "";
+    let timer = null;
+    async function load(delay) {
+        clearTimeout(timer);
+        if (delay) { timer = setTimeout(() => load(0), delay); return; }
 
-        const selectedType = jobType ? jobType.value : "all";
-        const selectedSort = salarySort ? salarySort.value : "default";
+        if (jobCount) jobCount.textContent = '?? ??? ????????...';
+        const params = new URLSearchParams({ category, page_size: '100' });
+        const word = (searchInput ? searchInput.value : '').trim();
+        if (word) params.set('q', word);
 
-        let filteredJobs = jobs.filter((job) => {
-            const searchableText = `
-                ${job.title}
-                ${job.company}
-                ${job.city}
-                ${job.skills}
-            `.toLowerCase();
+        const styleMap = { onsite: '?????', remote: '???????', hybrid: '??????' };
+        if (jobType && styleMap[jobType.value]) params.set('work_style', styleMap[jobType.value]);
+        const sortMap = { default: 'newest', high: 'salary_desc', low: 'salary_asc' };
+        params.set('ordering', sortMap[salarySort && salarySort.value] || 'newest');
 
-            const matchesSearch = searchableText.includes(searchText);
-
-            const matchesType =
-                selectedType === "all" ||
-                selectedType === "" ||
-                job.type === selectedType;
-
-            return matchesSearch && matchesType;
-        });
-
-        if (selectedSort === "low") {
-            filteredJobs.sort((a, b) => a.salary - b.salary);
+        try {
+            const data = await jfApiRequest('/api/jobs/list/?' + params.toString(), { auth: false });
+            jobs = (data.results || []).map(fromApi);
+            renderJobs(jobs);
+        } catch (err) {
+            jobs = [];
+            jobsList.innerHTML = '<div class="career-no-result"><p>' + esc(err.message || '??? ?? ???????? ???????.') + '</p></div>';
+            if (jobCount) jobCount.textContent = '??? ?? ???????? ???????';
+            if (emptyMessage) emptyMessage.hidden = true;
         }
-
-        if (selectedSort === "high") {
-            filteredJobs.sort((a, b) => b.salary - a.salary);
-        }
-
-        renderJobs(filteredJobs);
     }
 
-    // ذخیره و حذف علاقه‌مندی
     function toggleFavorite(id) {
-        if (favorites.has(id)) {
-            favorites.delete(id);
-        } else {
-            favorites.add(id);
+        if (window.JFJobs && !window.JFJobs.requireSeeker()) return;
+        const job = jobs.find((x) => x.id === id);
+        const had = favorites.has(id);
+        if (had) favorites.delete(id); else favorites.add(id);
+        try { localStorage.setItem('careerFavorites', JSON.stringify([...favorites])); } catch (e) {}
+        renderJobs(jobs);
+        if (job && typeof window.JFNotify === 'function') {
+            window.JFNotify(
+                had ? '?? ????????????? ??? ??' : '?? ????????????? ????? ?? ??',
+                job.title + ' - ' + job.company
+            );
         }
-
-        localStorage.setItem(
-            "careerFavorites",
-            JSON.stringify([...favorites])
-        );
-
-        filterJobs();
+        document.dispatchEvent(new Event('jf:favorites-changed'));
     }
 
-    // نمایش جزئیات شغل
-    function showJobDetails(id) {
-        const job = jobs.find((item) => item.id === id);
-
-        if (!job) return;
-
-        openModal(`
-            <h2>${job.title}</h2>
-
-            <p><strong>شرکت:</strong> ${job.company}</p>
-            <p><strong>شهر:</strong> ${job.city}</p>
-            <p><strong>نوع همکاری:</strong> ${getTypeName(job.type)}</p>
-            <p><strong>حقوق:</strong> ${job.salaryLabel}</p>
-
-            <h3>درباره موقعیت شغلی</h3>
-            <p>${job.description}</p>
-
-            <h3>مهارت‌های مورد نیاز</h3>
-            <p>${job.skills}</p>
-
-            <button
-                class="career-apply-button"
-                type="button"
-                data-apply="${job.id}"
-            >
-                ارسال رزومه 
-            </button>
-        `);
+    async function showJobDetails(id) {
+        try {
+            const job = await jfApiRequest('/api/jobs/detail/' + encodeURIComponent(id) + '/', { auth: false });
+            openModal(`
+                <h2>${esc(job.title)}</h2>
+                <p><strong>????:</strong> ${esc(job.company || job.company_name || '')}</p>
+                <p><strong>???:</strong> ${esc(job.city || job.location || '')}</p>
+                <p><strong>??? ???????:</strong> ${esc(window.JFJobs ? window.JFJobs.employmentLabel(job.employment_type) : job.employment_type)}</p>
+                <p><strong>?????? ????:</strong> ${esc(job.work_schedule || '?')}</p>
+                <p><strong>??? ???:</strong> ${esc(job.work_style || '?')}</p>
+                <p><strong>????:</strong> ${esc(window.JFJobs ? window.JFJobs.fmtSalary(job.salary_min, job.salary_max) : '')}</p>
+                <p><strong>????? ???? ????:</strong> ${esc(job.experience_required || 0)} ???</p>
+                <h3>?????? ?????? ????</h3>
+                <p>${esc(job.description || '').replace(/\n/g, '<br>')}</p>
+                <button class="career-apply-button" type="button" data-apply="${esc(job.id)}">
+                    ????? ?????
+                </button>
+            `);
+        } catch (err) {
+            openModal('<h2>??? ?? ????? ????</h2><p>' + esc(err.message || '???? ???? ???.') + '</p>');
+        }
     }
 
-    // مدیریت کلیک‌ها
-    jobsList.addEventListener("click", (event) => {
-        const favoriteButton = event.target.closest("[data-favorite]");
-        const detailsButton = event.target.closest("[data-details]");
-
-        if (favoriteButton) {
-            toggleFavorite(Number(favoriteButton.dataset.favorite));
-        }
-
-        if (detailsButton) {
-            showJobDetails(Number(detailsButton.dataset.details));
-        }
+    jobsList.addEventListener('click', (event) => {
+        const favoriteButton = event.target.closest('[data-favorite]');
+        const detailsButton = event.target.closest('[data-details]');
+        if (favoriteButton) { toggleFavorite(favoriteButton.dataset.favorite); return; }
+        if (detailsButton) showJobDetails(detailsButton.dataset.details);
     });
 
-    // اتصال فیلترها
-    if (searchInput) {
-        searchInput.addEventListener("input", filterJobs);
-    }
-    if (searchButton) {
-        searchButton.addEventListener("click", filterJobs);
-    }
-    if (jobType) {
-        jobType.addEventListener("change", filterJobs);
-    }
+    modalBody.addEventListener('click', (event) => {
+        const apply = event.target.closest('[data-apply]');
+        if (!apply) return;
+        const job = jobs.find((x) => x.id === apply.dataset.apply) || { id: apply.dataset.apply };
+        closeModal();
+        if (window.JFJobs) window.JFJobs.openApply(job);
+    });
 
-    if (salarySort) {
-        salarySort.addEventListener("change", filterJobs);
-    }
-
+    if (searchInput) searchInput.addEventListener('input', () => load(300));
+    if (searchButton) searchButton.addEventListener('click', () => load(0));
+    if (jobType) jobType.addEventListener('change', () => load(0));
+    if (salarySort) salarySort.addEventListener('change', () => load(0));
     if (resetButton) {
-        resetButton.addEventListener("click", () => {
-            if (searchInput) searchInput.value = "";
-            if (jobType) jobType.value = "all";
-            if (salarySort) salarySort.value = "default";
-
-            filterJobs();
+        resetButton.addEventListener('click', () => {
+            if (searchInput) searchInput.value = '';
+            if (jobType) { jobType.value = 'all'; jobType.dispatchEvent(new Event('cs-sync')); }
+            if (salarySort) { salarySort.value = 'default'; salarySort.dispatchEvent(new Event('cs-sync')); }
+            load(0);
         });
     }
 
-    // نمایش اولیه آگهی‌ها
-    renderJobs(jobs);
+    load(0);
 })();
 
 const categoryPages = {
@@ -1803,6 +1678,49 @@ form.addEventListener("keydown", function (e) {
     });
 
     startButton.addEventListener("click", openResume);
+    // ===== LOAD EXISTING RESUME FOR EDITING =====
+    const editingResumeId = new URLSearchParams(window.location.search).get("resume");
+
+    async function loadResumeForEditing() {
+        if (!editingResumeId) return;
+
+        try {
+            const data = await jfApiRequest(
+                "/api/resumes/" + encodeURIComponent(editingResumeId) + "/",
+                { auth: true }
+            );
+
+            let values = data.summary || {};
+
+            if (typeof values === "string") {
+                try {
+                    values = JSON.parse(values);
+                } catch {
+                    values = {};
+                }
+            }
+
+            Object.entries(values).forEach(function ([id, value]) {
+                const field = document.getElementById(id);
+                if (field) field.value = value || "";
+            });
+
+            openResume();
+            updateResume();
+
+            const saveButton = document.getElementById("resumeSave");
+            if (saveButton) saveButton.textContent = "ذخیره تغییرات";
+
+        } catch (error) {
+            console.error("Resume loading error:", error);
+            alert("بارگذاری اطلاعات رزومه ناموفق بود: " + (error.message || ""));
+        }
+    }
+
+    if (editingResumeId) {
+        loadResumeForEditing();
+    }
+
 
 
     /* ===== FIELD CONNECTIONS ===== */
@@ -1944,6 +1862,124 @@ form.addEventListener("keydown", function (e) {
     });
 
 
+    // ===== SAVE RESUME TO BACKEND =====
+
+    const saveButton = document.getElementById("resumeSave");
+
+    if (saveButton) {
+        saveButton.addEventListener("click", async function () {
+            const name = document.getElementById("resumeName").value.trim();
+            const job = document.getElementById("resumeJob").value.trim();
+
+            if (!name) {
+                alert("لطفاً نام و نام خانوادگی را وارد کن.");
+                document.getElementById("resumeName").focus();
+                return;
+            }
+
+            if (!jfGetToken("access")) {
+                alert("برای ذخیره رزومه ابتدا وارد حساب کاربری خودت شو.");
+                return;
+            }
+
+            if (typeof html2pdf !== "function") {
+                alert("کتابخانه ساخت PDF بارگذاری نشده است. اتصال اینترنت را بررسی و صفحه را دوباره باز کن.");
+                return;
+            }
+
+            const oldText = saveButton.textContent;
+            saveButton.disabled = true;
+            saveButton.textContent = "در حال ساخت و ذخیره PDF...";
+
+            try {
+                updateResume();
+
+                const formData = new FormData();
+                const resumeData = {};
+
+                [
+                    "resumeName", "resumeJob", "resumePhone", "resumeEmail",
+                    "resumeCity", "resumeLink", "resumeAbout", "resumeEducation",
+                    "resumeExperience", "resumeSkills", "resumeLanguages"
+                ].forEach(function (id) {
+                    const field = document.getElementById(id);
+                    resumeData[id] = field ? field.value.trim() : "";
+                });
+
+                const pdfBlob = await html2pdf()
+                    .set({
+                        margin: 8,
+                        filename: "resume.pdf",
+                        image: { type: "jpeg", quality: 0.98 },
+                        html2canvas: { scale: 2, useCORS: true },
+                        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+                    })
+                    .from(document.getElementById("resumeCV"))
+                    .outputPdf("blob");
+
+                if (!pdfBlob || pdfBlob.size === 0) {
+                    throw new Error("ساخت فایل PDF ناموفق بود.");
+                }
+
+                const safeName = (name + "-" + (job || "resume"))
+                    .replace(/[\\/:*?"<>|]/g, "-")
+                    .slice(0, 80);
+
+                formData.append("title", safeName);
+                formData.append("summary", JSON.stringify(resumeData));
+                formData.append("file", pdfBlob, safeName + ".pdf");
+
+                async function uploadResume(retry = true) {
+                    const headers = { "Accept": "application/json" };
+                    const access = jfGetToken("access");
+
+                    if (access) {
+                        headers["Authorization"] = "Bearer " + access;
+                    }
+
+                    const endpoint = editingResumeId
+                        ? "/api/resumes/" + encodeURIComponent(editingResumeId) + "/"
+                        : "/api/resumes/";
+
+                    const response = await fetch(JF_API_BASE + endpoint, {
+                        method: editingResumeId ? "PATCH" : "POST",
+                        headers: headers,
+                        body: formData
+                    });
+
+                    const data = await jfParseResponse(response);
+
+                    if (response.status === 401 && retry && jfGetToken("refresh")) {
+                        await jfRefreshTokens();
+                        return uploadResume(false);
+                    }
+
+                    if (!response.ok) {
+                        throw new Error(
+                            jfPersianMessage(
+                                data.detail || data.file || data.title,
+                                "ذخیره رزومه انجام نشد. لطفاً اطلاعات و وضعیت ورود را بررسی کن."
+                            )
+                        );
+                    }
+
+                    return data;
+                }
+
+                const savedResume = await uploadResume();
+
+                alert(editingResumeId ? "تغییرات رزومه با موفقیت ذخیره شد." : "رزومه با موفقیت در حساب کاربری ذخیره شد.");
+                console.log("Saved resume:", savedResume);
+
+            } catch (error) {
+                console.error("Resume save error:", error);
+                alert(error.message || "خطا در ذخیره رزومه.");
+            } finally {
+                saveButton.disabled = false;
+                saveButton.textContent = oldText;
+            }
+        });
+    }
     // پیش‌نمایش اولیه
 
     updateResume();
@@ -1993,17 +2029,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
 /* =========================================================
    JF — هسته‌ی ورود، هدر و پروفایل (برای همه‌ی صفحه‌ها)
-   - حساب‌ها: jf_users و jf_session  | ویرایش‌های پروفایل: jf_profiles
+   - احراز هویت: توکن‌های JWT از بک‌اند  | ویرایش‌های محلی پروفایل: jf_profiles
    ========================================================= */
 const JF = (() => {
-  const SESSION = 'jf_session', USERS = 'jf_users', PROFILES = 'jf_profiles';
+  const PROFILES = 'jf_profiles';
 
   const read = (store, key, fallback) => {
     try { const v = JSON.parse(store.getItem(key)); return v == null ? fallback : v; }
     catch (e) { return fallback; }
   };
-  const readSession = () => read(sessionStorage, SESSION, null) || read(localStorage, SESSION, null);
-  const readUsers = () => read(localStorage, USERS, []);
   const readProfiles = () => read(localStorage, PROFILES, {});
 
   const PROVINCES = [
@@ -2024,42 +2058,21 @@ const JF = (() => {
 
   const profilePage = (role) => (role === 'employer' ? 'profile-employer.html' : 'profile-seeker.html');
 
-  // همان هش ثبت‌نام/ورود
-  async function hash(text) {
-    if (window.crypto && crypto.subtle) {
-      const buffer = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-      return [...new Uint8Array(buffer)].map((b) => b.toString(16).padStart(2, '0')).join('');
-    }
-    let h = 0;
-    for (const ch of text) h = (h * 31 + ch.charCodeAt(0)) | 0;
-    return 'x' + h;
-  }
-
-  // رکوردهای حساب این کاربر (با موبایل و ایمیل)
-  const mine = (list, u) => list.filter((x) =>
-    x.id === u.mobile || (u.email && x.id === u.email) || (u.mobile && x.mobile === u.mobile));
-
   return {
     PROVINCES, ACTIVITIES, esc, profilePage,
 
+    /* نشست واقعی فقط با توکن معتبر از بک‌اند hoạt می‌کند؛ جزئیات محلی از jf_profiles تکمیل می‌شود */
     get() {
-      const s = readSession();
+      if (!jfGetToken('access') && !jfGetToken('refresh')) return null;
+      const s = jfReadSession();
       if (!s) return null;
-      const rec = readUsers().find((x) => x.id === s.id);
-      if (!rec) return null;
 
-      const isMail = String(rec.id).includes('@');
-      const mobile = rec.mobile || (isMail ? '' : rec.id);
-      const email = rec.email || (isMail ? rec.id : '');
-      const key = mobile || rec.id;
-      const p = rec.profile || {};
+      const mobile = s.mobile || '';
+      const email = s.email || '';
+      const key = mobile || email || s.id || '';
 
-      const fromSignup = rec.role === 'employer'
-        ? { city: p.province, org: p.organization, brand: p.brand, activity: p.activity, website: p.website }
-        : { degree: p.education, major: p.major, city: p.province };
-
-      return Object.assign({}, fromSignup, { name: rec.name }, readProfiles()[key] || {},
-        { role: rec.role, mobile, email, _key: key });
+      return Object.assign({}, { name: s.name || '', id: s.id || '' }, readProfiles()[key] || {},
+        { role: s.role || 'seeker', mobile, email, _key: key });
     },
 
     save(u) {
@@ -2074,15 +2087,11 @@ const JF = (() => {
       catch (e) { return false; }
 
       if (u.name) {
-        const list = readUsers();
-        list.forEach((x) => { if (x.mobile === key || x.id === key) x.name = u.name; });
-        localStorage.setItem(USERS, JSON.stringify(list));
-        [sessionStorage, localStorage].forEach((st) => {
-          const s = read(st, SESSION, null);
-          if (!s) return;
-          const rec = list.find((x) => x.id === s.id);
-          if (rec && (rec.mobile === key || rec.id === key)) { s.name = u.name; st.setItem(SESSION, JSON.stringify(s)); }
-        });
+        const s = jfReadSession();
+        if (s) {
+          s.name = u.name;
+          jfSaveSession(s, jfIsRemembered());
+        }
       }
       return true;
     },
@@ -2116,22 +2125,12 @@ const JF = (() => {
       });
     },
 
-    /* تغییر رمز: true یا پیام خطا */
+    /* تغییر رمز فعلاً در بک‌اند پیاده‌سازی نشده؛ رمز در مرورگر ذخیره نمی‌شود */
     async changePassword(u, oldPass, newPass) {
-      const list = readUsers();
-      const rows = mine(list, u);
-      if (!rows.length) return 'حساب پیدا نشد. دوباره وارد شو.';
-      if (rows[0].pass !== await hash(oldPass)) return 'رمز عبور فعلی درست نیست.';
-      const h = await hash(newPass);
-      rows.forEach((x) => { x.pass = h; });
-      localStorage.setItem(USERS, JSON.stringify(list));
-      return true;
+      return 'تغییر رمز عبور فعلاً از طریق سرور فعال نیست.';
     },
 
     deleteAccount(u) {
-      const list = readUsers();
-      const gone = mine(list, u);
-      localStorage.setItem(USERS, JSON.stringify(list.filter((x) => !gone.includes(x))));
       const all = readProfiles();
       delete all[u._key];
       localStorage.setItem(PROFILES, JSON.stringify(all));
@@ -2139,8 +2138,7 @@ const JF = (() => {
     },
 
     logout() {
-      sessionStorage.removeItem(SESSION);
-      localStorage.removeItem(SESSION);
+      jfClearAuth();
       location.href = 'index.html';
     }
   };
@@ -2392,6 +2390,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* بررسی می‌کند کاربر کارجوی واردشده است؛ اگر نبود پیام می‌دهد و null برمی‌گرداند */
   function requireSeeker(loginText, employerText) {
+    loginText = loginText || 'برای انجام این کار، لطفاً ابتدا وارد حساب کاربری خود شوید.';
+    employerText = employerText || 'این کار فقط با حساب کارجو انجام می‌شود.';
     const user = JF.get();
     if (!user) {
       openGate('اول وارد حساب خود شوید', loginText, true);
@@ -2403,6 +2403,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     return user;
   }
+  window.JFJobsRequireSeeker = requireSeeker;
 
   const cardInfo = (card) => ({
     id: ((card.querySelector('h3')?.textContent || '') + '|' +
@@ -2431,18 +2432,12 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    /* ۲) «ارسال رزومه» در index.html (مشاغل ویژه) و jobs.html */
+    /* ۲) «ارسال رزومه» در index.html (مشاغل ویژه) و jobs.html → بک‌اند */
     const apply = e.target.closest('.jobs-section .job-action button, .jb-apply');
     if (apply && !apply.closest('.career-page')) {
       e.stopPropagation();
-      const card = apply.closest('.job-card, .jb-card');
-      const job = card ? card.querySelector('h3').textContent.trim() : '';
-      if (requireSeeker(
-        'برای ارسال رزومه جهت موقعیت «' + job + '»، لطفاً ابتدا وارد حساب کاربری خود شوید.',
-        'شما با حساب کارفرما وارد شده‌اید. برای ارسال رزومه با حساب کارجو وارد شوید.'
-      )) {
-        window.location.href = 'resume.html';
-      }
+      e.preventDefault();
+      if (window.JFJobs) window.JFJobs.openApplyForCard(apply);
       return;
     }
 
@@ -3276,193 +3271,1104 @@ document.addEventListener('DOMContentLoaded', () => {
 /* اصلاحات صفحه‌های دسته‌بندی شغلی — بعد از script.js لود شود */
 (function () {
     const $1 = (s, r = document) => r.querySelector(s);
-    const notify = (t, m) => window.JFNotify?.(t, m);
-    const favId = (j) => j.title + "|" + j.company;
 
-    /* فقط کارجوی واردشده؛ وگرنه پیام ورود */
-    function seeker() {
-        const u = JF.get();
-        if (u && u.role === "seeker") return u;
-        const d = document.createElement("dialog");
-        d.className = "jf-gate";
-        d.innerHTML = '<div class="jf-gate-box"><h2>' + (u ? "مخصوص کارجویان" : "اول وارد حساب خود شوید") +
-            '</h2><p>این کار با حساب کارجو انجام می‌شود.</p><div class="jf-gate-actions">' +
-            (u ? "" : '<a class="jf-gate-go" href="login.html">ادامه و ورود</a>') +
-            '<button type="button" class="jf-gate-skip">بستن</button></div></div>';
-        document.body.appendChild(d);
-        $1("button", d).onclick = () => d.close();
-        d.onclose = () => d.remove();
-        d.showModal();
-        return null;
-    }
-
-    /* عدد روی قلب بالای صفحه: شغل‌ها + شرکت‌ها */
     function badge() {
         const u = JF.get();
-        const heart = $1('.header-left .icon-btn[aria-label="علاقه‌مندی‌ها"]');
+        const heart = $1('.header-left .icon-btn[aria-label="?????????????"]');
         if (!u || !heart) return;
-        let companies = [];
-        try {
-            companies = JSON.parse(localStorage.getItem("jf_company_favorites_" + u._key)) || [];
-        } catch {}
-        const n = (u.favorites || []).length + companies.length;
-        let b = $1(".company-fav-count", heart);
+        let companies = [], career = [];
+        try { companies = JSON.parse(localStorage.getItem('jf_company_favorites_' + u._key) || '[]'); } catch {}
+        try { career = JSON.parse(localStorage.getItem('careerFavorites') || '[]'); } catch {}
+        const careerJobFavs = career.filter((id) => typeof id === 'string').length;
+        const n = (u.favorites || []).length + companies.length + careerJobFavs;
+        let b = $1('.company-fav-count', heart);
         if (!b && n) {
-            b = document.createElement("span");
-            b.className = "company-fav-count";
+            b = document.createElement('span');
+            b.className = 'company-fav-count';
             heart.appendChild(b);
         }
         if (b) {
-            b.textContent = n.toLocaleString("fa-IR");
+            b.textContent = n.toLocaleString('fa-IR');
             b.hidden = !n;
         }
     }
-    document.addEventListener("DOMContentLoaded", badge);
 
-    /* درخواست‌های ارسالی در پروفایل کارجو */
-    document.addEventListener("DOMContentLoaded", () => {
-        const pane = document.getElementById("sent");
-        const list = JF.get()?.applications;
-        if (!pane || !list?.length) return;
-        [...pane.children].forEach((el) => {
-            if (el.tagName !== "H2") el.remove();
-        });
-        pane.insertAdjacentHTML("beforeend", '<div class="pf-list">' + list.map((a) =>
-            '<div class="pf-item"><div><b>' + JF.esc(a.title) + "</b><small>" + JF.esc(a.company) +
-            " • مصاحبه: " + JF.esc(a.when) + "</small></div></div>").join("") + "</div>");
+    document.addEventListener('DOMContentLoaded', badge);
+    document.addEventListener('jf:favorites-changed', badge);
+})();
+
+/* =========================================================
+   JFJobs — آگهی‌ها، جزئیات، درخواست و پنل کارفرما (بک‌اند واقعی)
+   ========================================================= */
+window.JFJobs = (() => {
+  const MILLION = 1000000;
+  const CARD_COLORS = ['jb-pink', 'jb-green', 'jb-blue', 'jb-peach', 'jb-grey', 'jb-lilac'];
+  const EMPLOYMENT = {
+    full_time: 'تمام وقت',
+    part_time: 'پاره وقت',
+    remote: 'دورکاری',
+    contract: 'قراردادی'
+  };
+  const APP_STATUS = {
+    pending: 'در انتظار بررسی',
+    reviewed: 'بررسی شده',
+    accepted: 'پذیرفته شده',
+    rejected: 'رد شده'
+  };
+  const JOB_STATUS = { active: 'فعال', draft: 'پیش‌نویس', closed: 'بسته شده' };
+
+  const esc = (s) => JF.esc(s);
+  const toFa = (n) => String(n == null ? '' : n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  const employmentLabel = (v) => EMPLOYMENT[v] || v || '';
+  const fmtSalary = (min, max) => {
+    if (min == null && max == null) return 'حقوق توافقی';
+    const m = (v) => {
+      const x = Number(v) / MILLION;
+      return toFa(Number.isInteger(x) ? x : Number(x.toFixed(1)));
+    };
+    if (min != null && max != null && Number(min) !== Number(max)) {
+      return `${m(min)} تا ${m(max)} میلیون تومان`;
+    }
+    return `${m(min != null ? min : max)} میلیون تومان`;
+  };
+  const fmtDate = (iso) => {
+    if (!iso) return '';
+    try {
+      return new Intl.DateTimeFormat('fa-IR', { year: 'numeric', month: 'short', day: 'numeric' })
+        .format(new Date(iso));
+    } catch (e) { return ''; }
+  };
+  const relativeDate = (iso) => {
+    if (!iso) return '';
+    const diff = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
+    if (!Number.isFinite(diff) || diff < 0) return fmtDate(iso);
+    if (diff === 0) return 'امروز';
+    return `${toFa(diff)} روز پیش`;
+  };
+  const requireSeeker = () => window.JFJobsRequireSeeker ? window.JFJobsRequireSeeker() : JF.get();
+  const notify = (title, text) => { if (typeof window.JFNotify === 'function') window.JFNotify(title, text); };
+
+  const appliedIds = new Set();
+  let pageState = { nextPage: null, seq: 0, promo: null };
+  let detailModal = null;
+  let detailBody = null;
+
+  function ensureDetailModal() {
+    if (detailModal) return detailModal;
+    detailModal = document.createElement('div');
+    detailModal.className = 'career-modal';
+    detailModal.innerHTML =
+      '<div class="career-modal-content">' +
+        '<button class="career-modal-close" type="button">×</button>' +
+        '<div id="jfJobDetailBody"></div>' +
+      '</div>';
+    document.body.appendChild(detailModal);
+    detailBody = detailModal.querySelector('#jfJobDetailBody');
+    detailModal.querySelector('.career-modal-close').addEventListener('click', closeDetailModal);
+    detailModal.addEventListener('click', (e) => { if (e.target === detailModal) closeDetailModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDetailModal(); });
+    return detailModal;
+  }
+  function openDetailModal(html) {
+    ensureDetailModal();
+    detailBody.innerHTML = html;
+    detailModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDetailModal() {
+    if (!detailModal) return;
+    detailModal.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function openDialog(html) {
+    const d = document.createElement('dialog');
+    d.className = 'jf-gate jf-job-dialog';
+    d.innerHTML = '<div class="jf-gate-box">' + html + '</div>';
+    document.body.appendChild(d);
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+    d.addEventListener('close', () => d.remove());
+    d.showModal();
+    return d;
+  }
+
+  function paintAppliedButtons() {
+    document.querySelectorAll('[data-job-apply]').forEach((btn) => {
+      const applied = appliedIds.has(btn.dataset.jobApply);
+      btn.disabled = applied;
+      btn.textContent = applied ? 'درخواست ارسال شده' : 'ارسال رزومه';
+      btn.classList.toggle('is-applied', applied);
     });
+  }
 
-    const list = document.getElementById("jobs-list");
-    if (!list || !$1('[data-page="career"]')) return;
+  async function loadApplied() {
+    const user = JF.get();
+    appliedIds.clear();
+    if (!user || user.role !== 'seeker') { paintAppliedButtons(); return; }
+    try {
+      const data = await jfApiRequest('/api/jobs/my-applications/?page_size=100', { auth: true });
+      (data.results || []).forEach((a) => {
+        const id = a.job && typeof a.job === 'object' ? a.job.id : a.job;
+        if (id) appliedIds.add(String(id));
+      });
+      paintAppliedButtons();
+    } catch (err) {
+      /* نشست منقضی توسط jfSyncSession رسیدگی می‌شود */
+    }
+  }
 
-    /* اطلاعات هر کارت */
-    const modal = $1(".career-modal");
-    const body = document.getElementById("career-modal-body");
-    const items = [...list.querySelectorAll(".career-job-card")].map((card, index) => {
-        $1("[data-details]", card).click();
-        const skills = body.querySelector("h3 ~ h3 + p")?.textContent || "";
-        $1(".career-modal-close", modal).click();
-        const info = [...card.querySelectorAll(".career-job-info span")].map((s) => s.textContent.slice(2).trim());
-        const job = {
-            title: $1("h3", card).textContent.trim(),
-            company: $1(".career-company", card).textContent.trim(),
-            city: info[0],
-            salary: $1(".career-salary", card).textContent.replace("حقوق:", "").trim()
-        };
-        return {
-            card,
-            index,
-            job,
-            type: info[1],
-            skills,
-            pay: parseInt(fa2en(job.salary), 10) || 0
-        };
+  function paintFavorites() {
+    const user = JF.get();
+    const favs = (user && user.role === 'seeker' && Array.isArray(user.favorites)) ? user.favorites : [];
+    document.querySelectorAll('.jb-like').forEach((btn) => {
+      const card = btn.closest('.jb-card');
+      if (!card) return;
+      const key = ((card.querySelector('h3')?.textContent || '') + '|' +
+        (card.querySelector('.jb-role p')?.textContent || '')).trim();
+      btn.classList.toggle('is-liked', favs.some((f) => f.id === key));
     });
+  }
 
-    /* ---------- قلب ---------- */
-    function paint() {
-        const favs = JF.get()?.favorites || [];
-        items.forEach(({ card, job }) => {
-            const on = favs.some((f) => f.id === favId(job));
-            const h = $1(".career-favorite", card);
-            h.classList.toggle("active", on);
-            h.textContent = on ? "♥" : "♡";
-        });
+  function createJobCard(job, index) {
+    const card = document.createElement('article');
+    const company = job.company || job.company_name || 'شرکت';
+    const logo = job.company_logo ? `<img src="${esc(job.company_logo)}" alt="${esc(company)}">` : '';
+    const salary = fmtSalary(job.salary_min, job.salary_max);
+    const deadline = job.deadline ? `<li class="clock">مهلت: ${esc(fmtDate(job.deadline))}</li>` : '';
+    const tags = [
+      employmentLabel(job.employment_type),
+      job.work_style,
+      job.work_schedule,
+      job.experience_required ? `حداقل ${toFa(job.experience_required)} سال سابقه` : 'بدون سابقه'
+    ].filter(Boolean).map((t) => `<span>${esc(t)}</span>`).join('');
+
+    card.className = 'jb-card ' + CARD_COLORS[index % CARD_COLORS.length];
+    card.dataset.jobId = esc(job.id || '');
+    card.dataset.category = esc(job.category || '');
+    card.tabIndex = 0;
+    card.setAttribute('aria-label', esc(job.title || 'آگهی شغلی'));
+    card.innerHTML = `
+      <div class="jb-salary">${esc(salary)} <small>/ ماه</small></div>
+      <div class="jb-role">
+        <div><h3>${esc(job.title || '')}</h3><p>${esc(company)}</p></div>
+        <div class="jb-logo">${logo}</div>
+      </div>
+      <ul class="jb-meta">
+        <li class="pin">${esc(job.city || job.location || '')}</li>
+        <li class="clock">${esc(relativeDate(job.created_at))}</li>
+        ${deadline}
+      </ul>
+      <div class="jb-tags">${tags}</div>
+      <div class="jb-actions">
+        <button class="jb-apply" type="button" data-job-apply="${esc(job.id || '')}">ارسال رزومه</button>
+        <button class="jb-like" type="button" aria-label="ذخیره آگهی"></button>
+      </div>
+    `;
+    return card;
+  }
+
+  function showBannerError(emptyEl, message) {
+    emptyEl.hidden = false;
+    emptyEl.textContent = '';
+    const text = document.createElement('div');
+    text.textContent = message || JF_MESSAGES.generic;
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'jb-search-submit';
+    retry.style.marginTop = '14px';
+    retry.textContent = 'تلاش دوباره';
+    retry.addEventListener('click', () => load(1));
+    emptyEl.append(text, retry);
+  }
+
+  function ensureLoadMoreButton() {
+    let wrap = document.getElementById('jbMoreWrap');
+    if (!wrap) {
+      const grid = document.querySelector('.jb-grid');
+      if (!grid || !grid.parentElement) return null;
+      wrap = document.createElement('div');
+      wrap.id = 'jbMoreWrap';
+      wrap.style.cssText = 'text-align:center;margin-top:22px';
+      wrap.innerHTML = '<button type="button" class="jb-search-submit" id="jbLoadMore" hidden>نمایش آگهی‌های بیشتر</button>';
+      grid.parentElement.appendChild(wrap);
+      wrap.querySelector('button').addEventListener('click', () => {
+        if (pageState.nextPage) load(pageState.nextPage);
+      });
+    }
+    return wrap.querySelector('button');
+  }
+
+  function setLoadMore(nextPage) {
+    pageState.nextPage = nextPage || null;
+    const btn = ensureLoadMoreButton();
+    if (!btn) return;
+    btn.hidden = !pageState.nextPage;
+    btn.disabled = false;
+    btn.textContent = 'نمایش آگهی‌های بیشتر';
+  }
+
+  async function load(page) {
+    const grid = document.querySelector('.jb-grid');
+    const countEl = document.getElementById('jbCount');
+    const emptyEl = document.getElementById('jbEmpty');
+    if (!grid || !emptyEl || !window.JFJobsFilters) return;
+
+    const seq = ++pageState.seq;
+    const first = page === 1;
+    if (first) {
+      grid.querySelectorAll('.jb-card').forEach((c) => c.remove());
+      if (pageState.promo && pageState.promo.parentNode) pageState.promo.remove();
+      emptyEl.hidden = false;
+      emptyEl.textContent = 'در حال بارگذاری آگهی‌ها...';
+      if (countEl) countEl.textContent = 'در حال بارگذاری...';
+      setLoadMore(null);
+    } else {
+      const btn = document.getElementById('jbLoadMore');
+      if (btn) { btn.disabled = true; btn.textContent = 'در حال بارگذاری...'; }
     }
 
-    function toggle(job) {
-        const u = seeker();
-        if (!u) return;
-        const favs = u.favorites || [];
-        const had = favs.some((f) => f.id === favId(job));
-        u.favorites = had
-            ? favs.filter((f) => f.id !== favId(job))
-            : favs.concat({ id: favId(job), logo: "", ...job });
+    const params = window.JFJobsFilters.collect(page);
+    try {
+      const data = await jfApiRequest('/api/jobs/list/?' + params.toString(), { auth: false });
+      if (seq !== pageState.seq) return;
+      const results = data.results || [];
+      const offset = (page - 1) * 10;
+      const frag = document.createDocumentFragment();
 
-        if (!JF.save(u)) return notify("ذخیره نشد", "حافظه‌ی مرورگر پر است.");
-        paint();
-        badge();
+      results.forEach((job, i) => {
+        frag.appendChild(createJobCard(job, offset + i));
+        if (first && i === 1 && pageState.promo) frag.appendChild(pageState.promo);
+      });
+      if (first && results.length === 1 && pageState.promo) frag.appendChild(pageState.promo);
+      grid.insertBefore(frag, emptyEl);
+      emptyEl.hidden = true;
+
+      if (countEl) countEl.textContent = (data.count || results.length || !first)
+        ? `${toFa(data.count)} شغل پیدا شد`
+        : 'شغلی پیدا نشد';
+      if (first && !results.length) {
+        emptyEl.hidden = false;
+        emptyEl.textContent = 'شغلی با این مشخصات پیدا نشد.';
+      }
+      setLoadMore(data.next ? page + 1 : null);
+      paintFavorites();
+      paintAppliedButtons();
+    } catch (err) {
+      if (seq !== pageState.seq) return;
+      if (countEl) countEl.textContent = 'خطا در بارگذاری آگهی‌ها';
+      showBannerError(emptyEl, err.message);
+      setLoadMore(null);
+    }
+  }
+
+  async function showJobDetail(id) {
+    if (!id) return;
+    openDetailModal('<p>در حال بارگذاری جزئیات آگهی...</p>');
+    try {
+      const job = await jfApiRequest('/api/jobs/detail/' + encodeURIComponent(id) + '/', { auth: false });
+      const company = job.company || job.company_name || '';
+      const applied = appliedIds.has(String(job.id));
+      openDetailModal(`
+        <h2>${esc(job.title || '')}</h2>
+        <p><strong>شرکت:</strong> ${esc(company)}</p>
+        <p><strong>شهر:</strong> ${esc(job.city || job.location || '')}</p>
+        <p><strong>نوع استخدام:</strong> ${esc(employmentLabel(job.employment_type))}</p>
+        <p><strong>برنامه کاری:</strong> ${esc(job.work_schedule || '—')}</p>
+        <p><strong>سبک کار:</strong> ${esc(job.work_style || '—')}</p>
+        <p><strong>حقوق:</strong> ${esc(fmtSalary(job.salary_min, job.salary_max))}</p>
+        <p><strong>سابقه مورد نیاز:</strong> ${toFa(job.experience_required || 0)} سال</p>
+        ${job.deadline ? `<p><strong>مهلت ارسال:</strong> ${esc(fmtDate(job.deadline))}</p>` : ''}
+        <h3>درباره موقعیت شغلی</h3>
+        <p>${esc(job.description || '').replace(/\n/g, '<br>')}</p>
+        <button class="career-apply-button" type="button" data-jf-apply="${esc(job.id)}" ${applied ? 'disabled' : ''}>
+          ${applied ? 'درخواست ارسال شده' : 'ارسال رزومه'}
+        </button>
+      `);
+      const btn = detailBody.querySelector('[data-jf-apply]');
+      if (btn && !applied) {
+        btn.addEventListener('click', () => {
+          closeDetailModal();
+          openApply({ id: job.id, title: job.title, company });
+        });
+      }
+    } catch (err) {
+      openDetailModal('<h2>خطا در نمایش آگهی</h2><p>' + esc(err.message || JF_MESSAGES.notFound) + '</p>');
+    }
+  }
+
+  function openApplyForCard(btn) {
+    const card = btn.closest('.job-card, .jb-card');
+    const id = btn.dataset.jobApply || (card && card.dataset.jobId);
+    const title = (card && card.querySelector('h3')?.textContent.trim()) || 'این آگهی';
+    if (!window.JFJobsRequireSeeker(
+      'برای ارسال رزومه جهت موقعیت «' + title + '»، لطفاً ابتدا وارد حساب کاربری خود شوید.',
+      'شما با حساب کارفرما وارد شده‌اید. برای ارسال رزومه با حساب کارجو وارد شوید.'
+    )) return;
+    if (id && appliedIds.has(String(id))) {
+      notify('درخواست قبلاً ثبت شده', 'شما قبلاً برای این آگهی درخواست ثبت کرده‌اید.');
+      return;
+    }
+    openApply(id ? { id, title } : null);
+  }
+
+  async function openApply(job) {
+    if (!requireSeeker()) return;
+    if (!job || !job.id) { notify('خطا', 'آگهی مورد نظر یافت نشد.'); return; }
+    if (appliedIds.has(String(job.id))) {
+      notify('درخواست قبلاً ثبت شده', 'شما قبلاً برای این آگهی درخواست ثبت کرده‌اید.');
+      return;
+    }
+
+    let title = job.title || '';
+    let company = job.company || '';
+    if (!title) {
+      try {
+        const detail = await jfApiRequest('/api/jobs/detail/' + encodeURIComponent(job.id) + '/', { auth: false });
+        title = detail.title;
+        company = detail.company || detail.company_name || '';
+      } catch (err) {
+        notify('خطا', err.message);
+        return;
+      }
+    }
+
+    let resumes = [];
+    let resumeNote = '';
+    try {
+      const data = await jfApiRequest('/api/resumes/?page_size=100', { auth: true });
+      resumes = (data.results || []).filter((r) => r.is_active !== false);
+    } catch (err) {
+      if (err.kind === 'auth') return;
+      resumeNote = 'رزومه پیش‌فرض شما به‌طور خودکار استفاده می‌شود.';
+    }
+    const defaultResume = resumes.find((r) => r.is_default) || resumes[0];
+
+    const d = openDialog(`
+      <h2>ارسال رزومه</h2>
+      <p class="pf-note">آگهی: <b>${esc(title)}</b>${company ? ' — ' + esc(company) : ''}</p>
+      ${resumeNote ? `<p class="pf-note">${esc(resumeNote)}</p>` : ''}
+      <form id="jfApplyForm" class="pf-grid" style="margin-top:16px">
+        ${resumes.length ? `
+          <label class="pf-field full">رزومه
+            <select name="resume">
+              ${resumes.map((r) => `<option value="${esc(r.id)}" ${defaultResume && r.id === defaultResume.id ? 'selected' : ''}>${esc(r.title || 'رزومه')}${r.is_default ? ' (پیش‌فرض)' : ''}</option>`).join('')}
+            </select>
+          </label>` : ''}
+        <label class="pf-field full">متن معرفی (اختیاری)
+          <textarea name="cover_letter" placeholder="چند جمله درباره خودتان و تجربه‌تان بنویسید..."></textarea>
+        </label>
+        <div class="pf-field full pf-row" style="margin-top:6px">
+          <button class="pf-btn" type="submit" id="jfApplySubmit">ارسال درخواست</button>
+          <button class="pf-btn ghost" type="button" data-close>انصراف</button>
+        </div>
+        <p class="pf-err full" id="jfApplyErr" hidden></p>
+      </form>
+    `);
+
+    const form = d.querySelector('#jfApplyForm');
+    const submit = d.querySelector('#jfApplySubmit');
+    const errEl = d.querySelector('#jfApplyErr');
+    d.querySelector('[data-close]').addEventListener('click', () => d.close());
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errEl.hidden = true;
+      submit.disabled = true;
+      submit.textContent = 'در حال ارسال...';
+
+      const body = {
+        job: job.id,
+        cover_letter: (form.elements.cover_letter.value || '').trim()
+      };
+      const resumeSelect = form.elements.resume;
+      if (resumeSelect && resumeSelect.value) body.resume = resumeSelect.value;
+
+      try {
+        await jfApiRequest('/api/jobs/apply/', { method: 'POST', body, auth: true });
+        appliedIds.add(String(job.id));
+        paintAppliedButtons();
+        d.close();
+        notify('درخواست ارسال شد', 'درخواست شما برای «' + title + '» با موفقیت ثبت شد.');
+        document.dispatchEvent(new Event('jf:applications-changed'));
+      } catch (err) {
+        if (err.kind === 'auth') { d.close(); return; }
+        errEl.hidden = false;
+        errEl.textContent = err.message;
+        const jobErr = err.data && err.data.job ? jfFirstMessage(err.data.job) : '';
+        if (/قبلاً/.test(jobErr)) {
+          appliedIds.add(String(job.id));
+          paintAppliedButtons();
+        } else {
+          submit.disabled = false;
+          submit.textContent = 'ارسال درخواست';
+        }
+      }
+    });
+  }
+
+  function initJobsPage() {
+    const grid = document.querySelector('.jb-grid');
+    const form = document.getElementById('jbFilters');
+    if (!grid || !form) return;
+
+    if (!pageState.promo) {
+      const promo = grid.querySelector('.jb-promo');
+      if (promo) { promo.remove(); pageState.promo = promo; }
+    }
+    grid.addEventListener('click', (e) => {
+      if (e.target.closest('button, a, input, label')) return;
+      const card = e.target.closest('.jb-card');
+      if (card && card.dataset.jobId) showJobDetail(card.dataset.jobId);
+    });
+    grid.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const card = e.target.closest('.jb-card');
+      if (!card || !card.dataset.jobId) return;
+      e.preventDefault();
+      showJobDetail(card.dataset.jobId);
+    });
+    load(1);
+    loadApplied();
+  }
+
+  function createFeaturedCard(job, index) {
+    const card = document.createElement('div');
+    card.className = 'job-card ' + ['co-digikala', 'co-snapp', 'co-fanava', 'co-tapsi', 'co-divar'][index % 5];
+    card.dataset.jobId = esc(job.id || '');
+    const company = job.company || job.company_name || 'شرکت';
+    const logo = job.company_logo ? `<img src="${esc(job.company_logo)}" alt="${esc(company)}">` : '';
+    const tags = [esc(job.work_style || ''), esc(job.category || ''), job.experience_required ? `${toFa(job.experience_required)} سال سابقه` : 'بدون سابقه']
+      .filter(Boolean).map((t) => `<span>${t}</span>`).join('');
+    card.innerHTML = `
+      <div class="company">
+        <div class="company-logo">${logo}</div>
+        <span class="company-name">${esc(company)}</span>
+      </div>
+      <div class="job-info">
+        <h3>${esc(job.title || '')}</h3>
+        <div class="job-meta">
+          <span>📍 ${esc(job.city || job.location || '')}</span>
+          <span class="chip chip-fulltime">${esc(employmentLabel(job.employment_type))}</span>
+          <span class="chip chip-onsite">${esc(job.work_style || '')}</span>
+        </div>
+        <div class="job-salary">${esc(fmtSalary(job.salary_min, job.salary_max))}</div>
+        <div class="job-tags">${tags}</div>
+      </div>
+      <div class="job-action">
+        <button type="button" data-job-apply="${esc(job.id || '')}">ارسال رزومه</button>
+        <small>${esc(relativeDate(job.created_at))}</small>
+      </div>
+    `;
+    return card;
+  }
+
+  async function initFeatured() {
+    const section = document.querySelector('.jobs-section');
+    if (!section || !section.querySelector('.section-title')) return;
+
+    // فقط کارت‌های API قبلی را حذف می‌کنیم؛ کارت‌های ثابت باقی می‌مانند.
+    section.querySelectorAll('[data-api-featured="true"]').forEach((card) => card.remove());
+
+    const firstStaticCard = section.querySelector('.job-card');
+    const note = document.createElement('p');
+    note.className = 'pf-note';
+    note.style.cssText = 'margin:10px 15px';
+    note.textContent = 'در حال بارگذاری مشاغل ویژه...';
+
+    if (firstStaticCard) {
+      section.insertBefore(note, firstStaticCard);
+    } else {
+      section.appendChild(note);
+    }
+
+    try {
+      const data = await jfApiRequest('/api/jobs/list/?page_size=5', { auth: false });
+      note.remove();
+
+      const results = data.results || [];
+
+      results.forEach((job, i) => {
+        const card = createFeaturedCard(job, i);
+        card.dataset.apiFeatured = 'true';
+
+        if (firstStaticCard) {
+          section.insertBefore(card, firstStaticCard);
+        } else {
+          section.appendChild(card);
+        }
+      });
+
+      if (results.length) {
+        loadApplied();
+      }
+    } catch (err) {
+      note.remove();
+      console.warn('Featured jobs API unavailable; keeping static cards.', err);
+    }
+  }
+  function paintMyJobs(list) {
+    const box = document.getElementById('pfAdsList');
+    if (!box) return;
+    if (!list.length) {
+      box.innerHTML = '<p class="pf-note">هنوز آگهی‌ای ثبت نکرده‌اید.</p>';
+      return;
+    }
+    box.innerHTML = list.map((job) => {
+      const status = JOB_STATUS[job.status] || job.status || '';
+      const isActive = job.status === 'active';
+      const action = isActive
+        ? `<button type="button" class="pf-btn ghost" data-job-status="${esc(job.id)}" data-next="closed">بستن آگهی</button>`
+        : `<button type="button" class="pf-btn" data-job-status="${esc(job.id)}" data-next="active">فعال‌سازی</button>`;
+      return `
+        <div class="pf-item">
+          <div>
+            <b>${esc(job.title || '')}</b>
+            <small>${esc(job.city || job.location || '')} · ${esc(fmtSalary(job.salary_min, job.salary_max))} · ${esc(fmtDate(job.created_at))}</small>
+          </div>
+          <div class="pf-row">
+            <span class="pf-chip ${isActive ? '' : 'wait'}">${esc(status)}</span>
+            ${action}
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  async function loadMyJobs() {
+    const errEl = document.getElementById('pfAdsErr');
+    if (errEl) errEl.hidden = true;
+    const box = document.getElementById('pfAdsList');
+    if (box) box.innerHTML = '<p class="pf-note">در حال بارگذاری آگهی‌ها...</p>';
+    try {
+      const data = await jfApiRequest('/api/jobs/my-jobs/?page_size=100', { auth: true });
+      const jobs = data.results || [];
+      paintMyJobs(jobs);
+      await loadReceivedApplications(jobs);
+    } catch (err) {
+      if (err.kind === 'auth') return;
+      if (box) box.innerHTML = '';
+      if (errEl) { errEl.hidden = false; errEl.textContent = err.message; }
+    }
+  }
+
+  function paintReceivedApplications(applications, jobs) {
+    const box = document.getElementById('pfReceivedAppsList');
+    if (!box) return;
+
+    if (!applications.length) {
+      box.innerHTML = '<p class="pf-note">\u0647\u0646\u0648\u0632 \u062f\u0631\u062e\u0648\u0627\u0633\u062a\u06cc \u0628\u0631\u0627\u06cc \u0622\u06af\u0647\u06cc\u200c\u0647\u0627\u06cc \u0634\u0645\u0627 \u062b\u0628\u062a \u0646\u0634\u062f\u0647 \u0627\u0633\u062a.</p>';
+      return;
+    }
+
+    const labels = {
+      pending: '\u062f\u0631 \u0627\u0646\u062a\u0638\u0627\u0631 \u0628\u0631\u0631\u0633\u06cc',
+      reviewed: '\u0628\u0631\u0631\u0633\u06cc \u0634\u062f\u0647',
+      accepted: '\u067e\u0630\u06cc\u0631\u0641\u062a\u0647 \u0634\u062f\u0647',
+      rejected: '\u0631\u062f \u0634\u062f\u0647'
+    };
+
+    box.innerHTML = applications.map((app) => {
+      const jobId = typeof app.job === 'object' ? app.job.id : app.job;
+      const job = jobs.find((item) => String(item.id) === String(jobId));
+      const status = labels[app.status] || app.status || '\u0646\u0627\u0645\u0634\u062e\u0635';
+
+      const actionButton = (next, label, style = '') =>
+        `<button type="button" class="pf-btn ${style}" data-application-status="${esc(app.id)}" data-next="${next}">${label}</button>`;
+
+      let actions = '';
+      if (app.status === 'pending') {
+        actions = actionButton('reviewed', '\u0628\u0631\u0631\u0633\u06cc \u0634\u062f', 'ghost')
+          + actionButton('accepted', '\u067e\u0630\u06cc\u0631\u0641\u062a\u0646')
+          + actionButton('rejected', '\u0631\u062f \u06a9\u0631\u062f\u0646', 'ghost');
+      } else if (app.status === 'reviewed') {
+        actions = actionButton('accepted', '\u067e\u0630\u06cc\u0631\u0641\u062a\u0646')
+          + actionButton('rejected', '\u0631\u062f \u06a9\u0631\u062f\u0646', 'ghost');
+      }
+
+      return `
+        <div class="pf-item" style="align-items:flex-start; flex-direction:column; gap:10px">
+          <div>
+            <b>${esc(app.candidate_name || '\u0646\u0627\u0645\u0634\u062e\u0635')}</b>
+            <small>${esc(app.candidate_email || '')}</small>
+            <small>\u0622\u06af\u0647\u06cc: ${esc(job ? job.title : '\u0622\u06af\u0647\u06cc \u062b\u0628\u062a\u200c\u0634\u062f\u0647')}</small>
+            <small>\u062a\u0627\u0631\u06cc\u062e \u062f\u0631\u062e\u0648\u0627\u0633\u062a: ${esc(fmtDate(app.applied_at))}</small>
+          </div>
+          <div>
+            <b>\u0645\u062a\u0646 \u062f\u0631\u062e\u0648\u0627\u0633\u062a:</b>
+            <p style="white-space:pre-wrap; margin:6px 0">${esc(app.cover_letter || '\u0645\u062a\u0646\u06cc \u062b\u0628\u062a \u0646\u0634\u062f\u0647 \u0627\u0633\u062a.')}</p>
+          </div>
+          <div class="pf-row" style="flex-wrap:wrap">
+            <span class="pf-chip ${app.status === 'pending' ? 'wait' : ''}">${esc(status)}</span>
+            ${actions}
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  async function loadReceivedApplications(jobs) {
+    const box = document.getElementById('pfReceivedAppsList');
+    const errEl = document.getElementById('pfReceivedAppsErr');
+    if (!box) return;
+
+    if (errEl) errEl.hidden = true;
+    box.innerHTML = '<p class="pf-note">\u062f\u0631 \u062d\u0627\u0644 \u0628\u0627\u0631\u06af\u0630\u0627\u0631\u06cc \u062f\u0631\u062e\u0648\u0627\u0633\u062a\u200c\u0647\u0627...</p>';
+
+    try {
+      const data = await jfApiRequest(
+        '/api/jobs/applications/received/?page_size=100',
+        { auth: true }
+      );
+      paintReceivedApplications(data.results || [], jobs);
+    } catch (err) {
+      if (err.kind === 'auth') return;
+      box.innerHTML = '';
+      if (errEl) {
+        errEl.hidden = false;
+        errEl.textContent = err.message;
+      }
+    }
+  }
+
+  function openCreateJobDialog() {
+    const user = JF.get();
+    if (!user || user.role !== 'employer') {
+      notify('دسترسی محدود', 'فقط حساب کارفرما به این بخش دسترسی دارد.');
+      return;
+    }
+    const categories = [
+      ['', 'انتخاب کنید'], ['programming', 'برنامه‌نویسی و IT'], ['marketing', 'بازاریابی و فروش'],
+      ['design', 'طراحی و گرافیک'], ['finance', 'مالی و حسابداری'], ['engineering', 'مهندسی'],
+      ['management', 'مدیریت و منابع انسانی'], ['economics', 'اقتصاد و مدیریت'],
+      ['architecture', 'معماری و عمران'], ['education', 'آموزش و پژوهش'],
+      ['photography', 'عکاسی و تصویربرداری'], ['other', 'سایر دسته‌ها']
+    ];
+    const selectOptions = (items) => items.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('');
+
+    const d = openDialog(`
+      <h2>ثبت آگهی جدید</h2>
+      <form id="jfCreateJobForm" class="pf-grid" style="margin-top:18px">
+        <label class="pf-field full">عنوان آگهی<input name="title" required maxlength="200" placeholder="مثلاً توسعه‌دهنده فرانت‌اند"></label>
+        <label class="pf-field full">توضیحات آگهی<textarea name="description" required placeholder="وظایف، شرایط و مزایای این موقعیت شغلی را بنویسید..."></textarea></label>
+        <label class="pf-field">نوع استخدام
+          <select name="employment_type">
+            ${selectOptions([['full_time', 'تمام وقت'], ['part_time', 'پاره وقت'], ['remote', 'دورکاری'], ['contract', 'قراردادی']])}
+          </select>
+        </label>
+        <label class="pf-field">دسته‌بندی شغلی
+          <select name="category">${selectOptions(categories)}</select>
+        </label>
+        <label class="pf-field">برنامه کاری
+          <select name="work_schedule">
+            ${selectOptions([['', 'انتخاب کنید'], ['تمام وقت', 'تمام وقت'], ['پاره وقت', 'پاره وقت'], ['کارآموزی', 'کارآموزی'], ['پروژه‌ای', 'پروژه‌ای'], ['داوطلبانه', 'داوطلبانه']])}
+          </select>
+        </label>
+        <label class="pf-field">سبک کار
+          <select name="work_style">
+            ${selectOptions([['', 'انتخاب کنید'], ['حضوری', 'حضوری'], ['دورکاری', 'دورکاری'], ['ترکیبی', 'ترکیبی']])}
+          </select>
+        </label>
+        <label class="pf-field">حداقل حقوق (میلیون تومان)<input name="salary_min" type="number" min="0" step="0.5" inputmode="decimal" placeholder="اختیاری"></label>
+        <label class="pf-field">حداکثر حقوق (میلیون تومان)<input name="salary_max" type="number" min="0" step="0.5" inputmode="decimal" placeholder="اختیاری"></label>
+        <label class="pf-field">محل کار<input name="location" required maxlength="200" placeholder="مثلاً تهران"></label>
+        <label class="pf-field">سابقه مورد نیاز (سال)<input name="experience_required" type="number" min="0" value="0"></label>
+        <label class="pf-field full">تاریخ انقضا (اختیاری)<input name="deadline" type="date"></label>
+        <div class="pf-field full pf-row" style="margin-top:6px">
+          <button class="pf-btn" type="submit" id="jfCreateJobSubmit">ثبت آگهی</button>
+          <button class="pf-btn ghost" type="button" data-close>انصراف</button>
+        </div>
+        <p class="pf-err full" id="jfCreateJobErr" hidden></p>
+      </form>
+    `);
+
+    const form = d.querySelector('#jfCreateJobForm');
+    const submit = d.querySelector('#jfCreateJobSubmit');
+    const errEl = d.querySelector('#jfCreateJobErr');
+    d.querySelector('[data-close]').addEventListener('click', () => d.close());
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errEl.hidden = true;
+      const val = (name) => (form.elements[name].value || '').trim();
+      const min = val('salary_min');
+      const max = val('salary_max');
+
+      if (min !== '' && max !== '' && Number(min) > Number(max)) {
+        errEl.hidden = false;
+        errEl.textContent = 'حداکثر حقوق نمی‌تواند کمتر از حداقل حقوق باشد.';
+        return;
+      }
+
+      const body = {
+        title: val('title'),
+        description: val('description'),
+        employment_type: val('employment_type'),
+        category: val('category'),
+        work_schedule: val('work_schedule'),
+        work_style: val('work_style'),
+        location: val('location'),
+        experience_required: Number(val('experience_required')) || 0
+      };
+      if (min !== '') body.salary_min = String(Math.round(Number(min) * MILLION));
+      if (max !== '') body.salary_max = String(Math.round(Number(max) * MILLION));
+      if (val('deadline')) body.deadline = val('deadline');
+
+      submit.disabled = true;
+      submit.textContent = 'در حال ثبت...';
+      try {
+        const created = await jfApiRequest('/api/jobs/create/', { method: 'POST', body, auth: true });
+        /* آگهی‌های تازه پیش‌نویس‌اند؛ فعال‌سازی تا در فهرست عمومی نمایش داده شوند */
+        let activeError = '';
+        try {
+          await jfApiRequest(`/api/jobs/my-jobs/${encodeURIComponent(created.id)}/status/`, {
+            method: 'PATCH', body: { status: 'active' }, auth: true
+          });
+        } catch (e) { activeError = e.message; }
+        d.close();
+        await loadMyJobs();
         notify(
-            had ? "از علاقه‌مندی‌ها حذف شد" : "به علاقه‌مندی‌ها اضافه شد ❤️",
-            job.title + " - " + job.company
+          'آگهی ثبت شد',
+          activeError
+            ? 'آگهی ذخیره شد، اما فعال‌سازی آن با خطا مواجه شد: ' + activeError
+            : 'آگهی شما فعال شد و در فهرست مشاغل نمایش داده می‌شود.'
         );
+      } catch (err) {
+        if (err.kind === 'auth') { d.close(); return; }
+        errEl.hidden = false;
+        errEl.textContent = err.message;
+      } finally {
+        submit.disabled = false;
+        submit.textContent = 'ثبت آگهی';
+      }
+    });
+  }
+
+  function initEmployerPanel() {
+    const pane = document.getElementById('ads');
+    if (!pane) return;
+    pane.querySelectorAll('.pf-item, .pf-note').forEach((el) => el.remove());
+    let list = document.getElementById('pfAdsList');
+    if (!list) {
+      list = document.createElement('div');
+      list.id = 'pfAdsList';
+      list.className = 'pf-list';
+      pane.appendChild(list);
     }
-    paint();
+    let errEl = document.getElementById('pfAdsErr');
+    if (!errEl) {
+      errEl = document.createElement('p');
+      errEl.id = 'pfAdsErr';
+      errEl.className = 'pf-err';
+      errEl.hidden = true;
+      pane.appendChild(errEl);
+    }
+    let receivedTitle = document.getElementById('pfReceivedAppsTitle');
+    if (!receivedTitle) {
+      receivedTitle = document.createElement('h3');
+      receivedTitle.id = 'pfReceivedAppsTitle';
+      receivedTitle.textContent = '\u062f\u0631\u062e\u0648\u0627\u0633\u062a\u200c\u0647\u0627\u06cc \u062f\u0631\u06cc\u0627\u0641\u062a\u06cc';
+      receivedTitle.style.margin = '28px 0 12px';
+      pane.appendChild(receivedTitle);
+    }
 
-    /* ---------- جستجو و فیلتر ---------- */
-    const search = document.getElementById("job-search");
-    const type = document.getElementById("job-type");
-    const sort = document.getElementById("salary-sort");
-    const norm = (t) => t.toLowerCase()
-        .replace(/ي/g, "ی")
-        .replace(/ك/g, "ک")
-        .replace(/[\s\u200c]/g, "");
+    let receivedList = document.getElementById('pfReceivedAppsList');
+    if (!receivedList) {
+      receivedList = document.createElement('div');
+      receivedList.id = 'pfReceivedAppsList';
+      receivedList.className = 'pf-list';
+      pane.appendChild(receivedList);
+    }
 
-    const none = document.createElement("div");
-    none.className = "career-no-result";
-    none.innerHTML = "<p>متأسفانه شغلی با این مشخصات پیدا نشد.</p>";
+    let receivedErr = document.getElementById('pfReceivedAppsErr');
+    if (!receivedErr) {
+      receivedErr = document.createElement('p');
+      receivedErr.id = 'pfReceivedAppsErr';
+      receivedErr.className = 'pf-err';
+      receivedErr.hidden = true;
+      pane.appendChild(receivedErr);
+    }
 
-    function apply() {
-        const word = norm(search.value);
-        const typeName = type.value === "all" ? "" : type.options[type.selectedIndex].text.trim();
-        const dir = { high: -1, low: 1 }[sort.value];
-        let shown = 0;
+    const newBtn = pane.querySelector('.pf-row .pf-btn');
+    if (newBtn) newBtn.addEventListener('click', openCreateJobDialog);
 
-        [...items].sort((a, b) => (dir ? dir * (a.pay - b.pay) : a.index - b.index)).forEach((x) => {
-            const ok = norm([x.job.title, x.job.company, x.job.city, x.skills].join("|")).includes(word) &&
-                (!typeName || x.type === typeName);
-            x.card.hidden = !ok;
-            if (ok) shown++;
-            list.appendChild(x.card);
+    list.addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-job-status]');
+      if (!btn) return;
+      btn.disabled = true;
+      try {
+        await jfApiRequest(`/api/jobs/my-jobs/${encodeURIComponent(btn.dataset.jobStatus)}/status/`, {
+          method: 'PATCH',
+          body: { status: btn.dataset.next },
+          auth: true
+        });
+        await loadMyJobs();
+        notify('وضعیت آگهی به‌روز شد', btn.dataset.next === 'active' ? 'آگهی فعال شد.' : 'آگهی بسته شد.');
+      } catch (err) {
+        btn.disabled = false;
+        errEl.hidden = false;
+        errEl.textContent = err.message;
+      }
+    });
+    const receivedAppsContainer = document.getElementById('pfReceivedAppsList');
+    if (receivedAppsContainer) {
+      receivedAppsContainer.addEventListener('click', async (e) => {
+        const btn = e.target.closest('[data-application-status]');
+        if (!btn) return;
+
+        btn.disabled = true;
+        const next = btn.dataset.next;
+
+        try {
+          await jfApiRequest(
+            `/api/jobs/applications/${encodeURIComponent(btn.dataset.applicationStatus)}/status/`,
+            {
+              method: 'PATCH',
+              body: { status: next },
+              auth: true
+            }
+          );
+
+          await loadMyJobs();
+          notify(
+            '\u0648\u0636\u0639\u06cc\u062a \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0628\u0647\u200c\u0631\u0648\u0632 \u0634\u062f',
+            next === 'accepted' ? '\u062f\u0631\u062e\u0648\u0627\u0633\u062a \u067e\u0630\u06cc\u0631\u0641\u062a\u0647 \u0634\u062f.'
+              : next === 'rejected' ? '\u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0631\u062f \u0634\u062f.'
+              : '\u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0628\u0631\u0631\u0633\u06cc\u200c\u0634\u062f\u0647 \u0639\u0644\u0627\u0645\u062a \u062e\u0648\u0631\u062f.'
+          );
+        } catch (err) {
+          btn.disabled = false;
+          const error = document.getElementById('pfReceivedAppsErr');
+          if (error) {
+            error.hidden = false;
+            error.textContent = err.message;
+          }
+        }
+      });
+    }
+
+    loadMyJobs();
+  }
+
+  function paintMyApplications(list) {
+    const box = document.getElementById('pfSentList');
+    if (!box) return;
+    list.forEach((a) => {
+      const id = a.job && typeof a.job === 'object' ? a.job.id : a.job;
+      if (id) appliedIds.add(String(id));
+    });
+    if (!list.length) {
+      box.innerHTML = '<p class="pf-note">هنوز درخواستی ارسال نکرده‌اید.</p>';
+      return;
+    }
+    box.innerHTML = list.map((a) => {
+      const job = a.job || {};
+      const status = APP_STATUS[a.status] || a.status || '';
+      const cancel = a.status === 'pending'
+        ? `<button type="button" class="pf-btn ghost" data-cancel-app="${esc(a.id)}">لغو درخواست</button>`
+        : '';
+      return `
+        <div class="pf-item">
+          <div>
+            <b>${esc(job.title || 'آگهی')}</b>
+            <small>${esc(job.company || job.company_name || '')} · ارسال: ${esc(fmtDate(a.applied_at))}</small>
+          </div>
+          <div class="pf-row">
+            <span class="pf-chip ${a.status === 'pending' ? 'wait' : ''}">${esc(status)}</span>
+            ${cancel}
+          </div>
+        </div>`;
+    }).join('');
+    paintAppliedButtons();
+  }
+
+  async function loadMyApplications() {
+    const errEl = document.getElementById('pfSentErr');
+    if (errEl) errEl.hidden = true;
+    const box = document.getElementById('pfSentList');
+    if (box) box.innerHTML = '<p class="pf-note">در حال بارگذاری درخواست‌ها...</p>';
+    try {
+      const data = await jfApiRequest('/api/jobs/my-applications/?page_size=100', { auth: true });
+      paintMyApplications(data.results || []);
+    } catch (err) {
+      if (err.kind === 'auth') return;
+      if (box) box.innerHTML = '';
+      if (errEl) { errEl.hidden = false; errEl.textContent = err.message; }
+    }
+  }
+
+  function initSeekerSent() {
+    const pane = document.getElementById('sent');
+    if (!pane) return;
+    pane.querySelectorAll('.pf-item, .pf-note').forEach((el) => el.remove());
+    let list = document.getElementById('pfSentList');
+    if (!list) {
+      list = document.createElement('div');
+      list.id = 'pfSentList';
+      list.className = 'pf-list';
+      pane.appendChild(list);
+    }
+    let errEl = document.getElementById('pfSentErr');
+    if (!errEl) {
+      errEl = document.createElement('p');
+      errEl.id = 'pfSentErr';
+      errEl.className = 'pf-err';
+      errEl.hidden = true;
+      pane.appendChild(errEl);
+    }
+    list.addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-cancel-app]');
+      if (!btn) return;
+      if (!confirm('از لغو این درخواست مطمئن هستید؟')) return;
+      btn.disabled = true;
+      try {
+        await jfApiRequest(`/api/jobs/my-applications/${encodeURIComponent(btn.dataset.cancelApp)}/cancel/`, {
+          method: 'DELETE', auth: true
+        });
+        await loadMyApplications();
+        notify('درخواست لغو شد', 'درخواست شما با موفقیت لغو شد.');
+      } catch (err) {
+        btn.disabled = false;
+        errEl.hidden = false;
+        errEl.textContent = err.message;
+      }
+    });
+    loadMyApplications();
+  }
+
+  // ===== Seeker Resume Manager =====
+  function initSeekerResumes() {
+    const select = document.getElementById('mainResume');
+    const downloadButton = document.getElementById('downloadMainResume');
+    const editButton = document.getElementById('editMainResume');
+    const message = document.getElementById('resumeManagerMessage');
+
+    if (!select || !downloadButton || !editButton) return;
+
+    let resumes = [];
+
+    function showMessage(text) {
+      if (message) message.textContent = text;
+    }
+
+    function selectedResume() {
+      return resumes.find((resume) => String(resume.id) === select.value);
+    }
+
+    async function fetchResumeFile(resume, retry = true) {
+      const detailResponse = await fetch(
+        JF_API_BASE + '/api/resumes/' + encodeURIComponent(resume.id) + '/',
+        {
+          headers: {
+            'Accept': 'application/json',
+            ...(jfGetToken('access') ? {
+              'Authorization': 'Bearer ' + jfGetToken('access')
+            } : {})
+          }
+        }
+      );
+
+      if (detailResponse.status === 401 && retry && jfGetToken('refresh')) {
+        await jfRefreshTokens();
+        return fetchResumeFile(resume, false);
+      }
+
+      const detail = await jfParseResponse(detailResponse);
+      if (!detailResponse.ok) {
+        throw new Error(detail.detail || 'دریافت اطلاعات رزومه ناموفق بود.');
+      }
+      if (!detail.file) throw new Error('برای این رزومه فایل PDF ثبت نشده است.');
+
+      const fileUrl = new URL(detail.file, JF_API_BASE).href;
+      const fileResponse = await fetch(fileUrl, {
+        headers: jfGetToken('access') ? {
+          'Authorization': 'Bearer ' + jfGetToken('access')
+        } : {}
+      });
+
+      if (!fileResponse.ok) throw new Error('دانلود فایل PDF ناموفق بود.');
+
+      const blob = await fileResponse.blob();
+      const objectUrl = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = objectUrl;
+      link.download = (detail.title || 'resume') + '.pdf';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
+    }
+
+    async function loadResumes() {
+      select.innerHTML = '<option value="">در حال بارگذاری...</option>';
+      try {
+        const data = await jfApiRequest('/api/resumes/?page_size=100', { auth: true });
+        resumes = data.results || [];
+
+        select.innerHTML = '';
+        if (!resumes.length) {
+          select.innerHTML = '<option value="">هنوز رزومه‌ای ذخیره نکرده‌اید</option>';
+          showMessage('برای شروع، از رزومه‌ساز یک رزومه بسازید و ذخیره کنید.');
+          return;
+        }
+
+        resumes.forEach((resume) => {
+          const option = document.createElement('option');
+          option.value = resume.id;
+          option.textContent = resume.title || 'رزومه بدون عنوان';
+          select.appendChild(option);
         });
 
-        if (shown) none.remove();
-        else list.appendChild(none);
+        const preferred = resumes.find((resume) => resume.is_default) || resumes[0];
+        select.value = String(preferred.id);
+        showMessage(resumes.length + ' رزومه ذخیره‌شده در حساب شما وجود دارد.');
+      } catch (error) {
+        select.innerHTML = '<option value="">خطا در دریافت رزومه‌ها</option>';
+        showMessage(error.message || 'دریافت رزومه‌ها ناموفق بود.');
+      }
+    }
 
-        const count = document.getElementById("job-count");
-        if (count) count.textContent = shown.toLocaleString("fa-IR") + " فرصت شغلی پیدا شد";
-    } 
-
-    /* فاز capture: جلوی کد قدیمی script.js گرفته می‌شود */
-    document.addEventListener("click", (e) => {
-        const heart = e.target.closest(".career-favorite");
-        const send = e.target.closest("[data-apply]");
-        const reset = e.target.closest("#reset-filters");
-
-        if (!heart && !send && !reset && !e.target.closest("#search-btn")) return;
-
-        e.stopPropagation();
-
-        if (heart) {
-            return toggle(items.find((x) => x.card.contains(heart)).job);
-        }
-
-        /* دکمه‌ی «ارسال رزومه» در پنجره‌ی جزئیات */
-        if (send) {
-            if (seeker()) window.location.href = "resume.html";
-            else $1(".career-modal-close", modal).click();
-            return;
-        }
-
-        if (reset) {
-            search.value = "";
-            type.value = "all";
-            sort.value = "default";
-
-            [type, sort].forEach((s) => {
-                s.dispatchEvent(new Event("cs-sync"));
-            });
-        }
-
-        apply();
-    }, true);
-
-    ["input", "change"].forEach((name) => {
-        document.addEventListener(name, (e) => {
-            if (![search, type, sort].includes(e.target)) return;
-            e.stopPropagation();
-            apply();
-        }, true);
+    downloadButton.addEventListener('click', async () => {
+      const resume = selectedResume();
+      if (!resume) {
+        showMessage('ابتدا یک رزومه انتخاب کنید.');
+        return;
+      }
+      downloadButton.disabled = true;
+      try {
+        await fetchResumeFile(resume);
+      } catch (error) {
+        showMessage(error.message || 'دانلود رزومه ناموفق بود.');
+      } finally {
+        downloadButton.disabled = false;
+      }
     });
 
+    editButton.addEventListener('click', () => {
+      const resume = selectedResume();
+      if (!resume) {
+        showMessage('ابتدا یک رزومه انتخاب کنید.');
+        return;
+      }
+      window.location.href = 'resume.html?resume=' + encodeURIComponent(resume.id);
+    });
+
+    loadResumes();
+  }
+
+  function init() {
+    initJobsPage();
+    initFeatured();
+    initEmployerPanel();
+    initSeekerSent();
+    initSeekerResumes();
+    document.addEventListener('jf:applications-changed', () => {
+      loadApplied();
+      if (document.getElementById('pfSentList')) loadMyApplications();
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+
+  return {
+    esc, toFa, fmtSalary, employmentLabel, requireSeeker,
+    load, loadApplied, showJobDetail, openApply, openApplyForCard, openCreateJobDialog
+  };
 })();

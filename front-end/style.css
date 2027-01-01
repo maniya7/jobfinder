@@ -11716,4 +11716,17 @@ body { background: var(--bg); }
 .site-footer .sf-social a.in:hover {
     background: #0A66C2;
     box-shadow: 0 10px 20px rgba(10, 102, 194, 0.40);
-}
+}
+
+/* ????????? ??? ???? ? ????? ????? (???? ?????) */
+.jf-job-dialog {
+    width: min(560px, calc(100% - 24px));
+    max-height: 90vh;
+    overflow-y: auto;
+}
+.jf-job-dialog .jf-gate-box { text-align: right; }
+.jf-job-dialog .jf-gate-box h2 { text-align: center; }
+.jb-apply:disabled, .career-apply-button:disabled {
+    opacity: .7;
+    cursor: default;
+}
